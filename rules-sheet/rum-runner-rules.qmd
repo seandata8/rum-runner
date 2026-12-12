@@ -1,0 +1,174 @@
+---
+format:
+  typst:
+    papersize: us-letter
+    margin:
+      x: 0.5in
+      y: 0.45in
+    fontsize: 10.2pt
+    mainfont: "Palatino"
+    keep-typ: false
+    include-in-header:
+      - text: |
+          #set document(title: "Rum-Runner: the rules")
+          #let ink = rgb("#3b2414")
+          #let rum = rgb("#b5651d")
+          #let blood = rgb("#8b1e1e")
+          #let sea = rgb("#1f4e5f")
+          #let parchment = rgb("#f7ecd2")
+          // a little playing card, for the meld examples
+          #let card(rank, suit) = box(baseline: 30%, inset: 0pt)[
+            #box(width: 1.55em, height: 2.1em, radius: 2.5pt, stroke: 0.7pt + ink, fill: white, inset: 1.5pt)[
+              #set align(center + horizon)
+              #set text(size: 8.5pt, weight: "bold", fill: if suit in ("♥", "♦") { blood } else { rgb("#1d1d1d") })
+              #stack(spacing: 1pt, rank, suit)
+            ]
+          ]
+          #let cards(..xs) = box(xs.pos().map(c => card(c.at(0), c.at(1))).join(h(1.5pt)))
+          #let panel(fill: parchment, body) = block(width: 100%, fill: fill, inset: (x: 9pt, y: 7pt), radius: 5pt, stroke: 0.8pt + rum, body)
+---
+
+```{=typst}
+#set page(numbering: none, background: rect(width: 100% - 0.5in, height: 100% - 0.5in, stroke: (paint: ink, thickness: 1.2pt), radius: 6pt))
+#set text(fill: ink)
+#set par(justify: false, leading: 0.5em, spacing: 0.62em)
+#set list(indent: 0.4em, body-indent: 0.5em, spacing: 0.6em, marker: box(baseline: -0.05em, rotate(45deg, square(size: 3.6pt, fill: rum))))
+#set enum(indent: 0.4em, body-indent: 0.45em, spacing: 0.6em, numbering: n => text(fill: rum, weight: "bold")[#n.])
+#show heading.where(level: 1): it => block(above: 0.85em, below: 0.45em, width: 100%)[
+  #text(font: "Luminari", size: 15pt, fill: blood)[#it.body]
+  #v(-0.55em)
+  #line(length: 100%, stroke: (paint: rum, thickness: 1pt, dash: "dashed"))
+]
+#show heading.where(level: 2): it => block(above: 0.6em, below: 0.3em)[#text(font: "Luminari", size: 11pt, fill: sea)[#it.body]]
+#grid(
+  columns: (auto, 1fr, auto),
+  align: (left + bottom, center + horizon, right + bottom),
+  column-gutter: 10pt,
+  image("images/bottle.svg", height: 1.15in),
+  [
+    #text(font: "Luminari", size: 40pt, fill: blood)[Rum-Runner]
+    #v(-1.1em)
+    #text(font: "Luminari", size: 11.5pt, fill: sea)[A rummy race for two to four scoundrels]
+    #v(0.1em)
+    #block(width: 92%)[#set text(size: 9.6pt, style: "italic"); Race to unload your cargo before your rivals unload theirs. Pack it into casks, but beware: any rival can top up your cask with their own rum and roll it away. Your treasure is never truly yours, the tide turns fast, and no lead is ever safe.]
+  ],
+  image("images/ship.svg", height: 1.25in),
+)
+#v(0.3em)
+#line(length: 100%, stroke: 1.2pt + ink)
+#v(0.15em)
+#columns(2, gutter: 16pt)[
+```
+
+## Set Up
+
+- Shuffle **two ordinary decks** together (104 cards, no jokers).
+- Deal **7 cards** to each player.
+- Put the rest face down as the **stock**, and turn its top card face up to start the **discard pile**.
+- Whoever was most recently on a boat goes first. After that, the last game's winner goes first. Play goes clockwise.
+
+## How to Win
+
+```{=typst}
+#panel[
+```
+
+Be the first to **get rid of all your cards**.
+
+- If your final play leaves you one card, discard it and you're out.
+- You can only go out if you **already** have **at least 2 casks** in front of you.
+
+```{=typst}
+]
+```
+
+## The Rules
+
+### Casks
+
+A **cask** is a group of cards you lay down in front of you: a set or a run. (Rummy players call it a meld.)
+
+```{=typst}
+#grid(columns: (1fr, auto), column-gutter: 8pt, row-gutter: 7pt, align: (left + horizon, right + horizon),
+  [*Set:* 3 or more of one rank. The same card twice is OK.],
+  [#cards(("7", "♣"), ("7", "♥"), ("7", "♦")) #h(4pt) #cards(("9", "♠"), ("9", "♠"), ("9", "♥"))],
+  [*Run:* 3 or more in a row, one suit.],
+  [#cards(("4", "♠"), ("5", "♠"), ("6", "♠"), ("7", "♠"))],
+  [Aces are high or low, but runs don't wrap around (no #box[K-A-2]).],
+  [#cards(("A", "♥"), ("2", "♥"), ("3", "♥")) #h(4pt) #cards(("Q", "♦"), ("K", "♦"), ("A", "♦"))],
+)
+```
+
+### Your target
+
+Your target is **7 minus the casks in front of you**, never below 3. No casks: 7. Two casks: 5. Four or more: 3.
+
+### Your turn
+
+1. **Draw** one card at a time, each from the stock or the top of the discard pile, until you hold **one more than your target**.
+2. **Then do one thing:**
+   - **Discard** a card (but not one you took from the discard pile this turn), *or*
+   - **Lay down one cask** in front of you, *or*
+   - **Steal:** add 1 or more cards from your hand to any opponent's cask, such as an 8♠ onto their 5♠ 6♠ 7♠. **The whole cask moves to your side.**
+3. **After laying down a cask or stealing, match your new target** by discarding or drawing new cards as needed.
+
+```{=typst}
+#colbreak()
+```
+
+### Good to know
+
+- You can't add cards to your own casks. You can only extend an opponent's cask, and that steals it.
+- A new cask is always its own cask, even if it matches one you already have (a second set of 6s stands alone, and gets stolen separately).
+- If the stock runs out, shuffle the discard pile (all but its top card) to make a new stock.
+
+```{=typst}
+#v(0.3em)
+#panel(fill: white)[
+  #text(font: "Luminari", size: 10.5pt, fill: sea)[A steal, step by step]
+  #v(0.2em)
+  // each label floats above its cards without widening the column, so the + and → sit midway between the cards
+  #let labelled(label, body) = box(inset: (top: 1.25em))[#place(top + center, dy: -1.25em, box(width: 6em, align(center, text(size: 8pt, label))))#body]
+  #align(center, grid(columns: 5, column-gutter: 9pt, align: center + horizon,
+    labelled[Their cask][#cards(("5", "♠"), ("6", "♠"), ("7", "♠"))],
+    pad(top: 1.25em, text(size: 14pt, fill: rum)[+]),
+    labelled[Your card][#cards(("8", "♠"),)],
+    pad(top: 1.25em, text(size: 14pt, fill: rum)[→]),
+    labelled[Now *yours*][#cards(("5", "♠"), ("6", "♠"), ("7", "♠"), ("8", "♠"))],
+  ))
+  #v(0.15em)
+  #text(size: 8.6pt)[They lose a cask (their target goes *up* one), you gain one (yours goes *down* one). Then draw up to your new target.]
+]
+#v(0.1em)
+#align(center)[#image("images/cask.svg", height: 0.62in)]
+```
+
+## Extra Rules (Just in Case)
+
+```{=typst}
+#panel(fill: rgb("#eaf1f2"))[
+```
+
+- **No hoarding.** When the stock runs out, before you reshuffle, everyone who holds a cask must lay one down (their choice of cask, but not their whole hand). It stops players sitting on their casks for fear of being robbed.
+- **Five players.** It works, but expect a longer game where luck plays a bigger part.
+
+```{=typst}
+]
+```
+
+## A Pirate's Wisdom
+
+- **Stealing is also defense.** If a rival has 2 casks and is close to going out, steal one: they're back to 1 cask and can't go out.
+- **Watch the discard pile.** What your rivals pick up tells you what they're building.
+- **Mind your discards.** A card that fits one of your own casks lets the next player steal the whole thing.
+- **Know when to lay it down.** A cask in your hand can't be stolen, but it won't help you go out until it's on the table.
+
+```{=typst}
+#v(1fr)
+#align(center)[
+  #image("images/anchor.svg", height: 0.42in)
+  #v(-0.4em)
+  #text(font: "Luminari", size: 10pt, fill: sea)[Fair winds, and may your hand run dry first!]
+]
+]
+```

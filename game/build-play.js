@@ -1,0 +1,18 @@
+// Builds play.html (a page to play Rum-Runner against the computer) from play-template.html, with the game's rules
+// (rules.js) and the computer players (greedy.js, smart.js, learned.js and its model, ai.js) inlined, so the page works when opened straight from disk.
+// Run with: node game/build-play.js
+const fs = require('fs');
+const path = require('path');
+const wrap = file => `(function () {
+  const module = { exports: {} };
+  const require = name => __modules[name];
+${fs.readFileSync(path.join(__dirname, file), 'utf8')}
+  __modules['./${file}'] = module.exports;
+})();`;
+// the learned player's model (game/results/learned-fun.json, from train-learned.js)
+const model = JSON.parse(fs.readFileSync(path.join(__dirname, 'results', 'learned-fun.json'), 'utf8')).model;
+const modules = `const __modules = {};\n__modules['./learned-model.json'] = ${JSON.stringify(model)};\n${
+  ['rules.js', 'readiness.js', 'greedy.js', 'smart.js', 'learned.js', 'ai.js'].map(wrap).join('\n')}`;
+const html = fs.readFileSync(path.join(__dirname, 'play-template.html'), 'utf8').replace('/*MODULES*/', () => modules);
+fs.writeFileSync(path.join(__dirname, 'play.html'), html);
+console.log('wrote game/play.html');

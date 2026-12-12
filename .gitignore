@@ -1,0 +1,8 @@
+.DS_Store
+.idea/
+_site/
+game/play.html
+game/results/**/*.jsonl
+game/results/ei-data-*.json
+game/results/learned-*-[0-9]*.json
+rules-sheet/.quarto/

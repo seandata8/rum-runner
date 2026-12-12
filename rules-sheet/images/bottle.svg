@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 240" width="110" height="240">
+  <defs>
+    <linearGradient id="glass" x1="0" x2="1">
+      <stop offset="0" stop-color="#5a2a08"/><stop offset="0.35" stop-color="#b8661c"/>
+      <stop offset="0.6" stop-color="#d98a2b"/><stop offset="1" stop-color="#6b3209"/>
+    </linearGradient>
+  </defs>
+  <!-- cork -->
+  <rect x="42" y="6" width="26" height="26" rx="4" fill="#c9a26b" stroke="#3b2414" stroke-width="2.5"/>
+  <line x1="46" y1="14" x2="64" y2="14" stroke="#8a6a3a" stroke-width="1.5"/>
+  <line x1="46" y1="22" x2="64" y2="22" stroke="#8a6a3a" stroke-width="1.5"/>
+  <!-- neck, shoulders and body -->
+  <path d="M44 30 L66 30 L66 70 C66 86 96 92 96 118 L96 218 C96 228 90 234 80 234 L30 234 C20 234 14 228 14 218 L14 118 C14 92 44 86 44 70 Z"
+        fill="url(#glass)" stroke="#3b2414" stroke-width="3"/>
+  <rect x="44" y="38" width="22" height="8" fill="#8b1e1e" stroke="#3b2414" stroke-width="1.5"/>
+  <!-- shine -->
+  <path d="M24 120 C24 106 32 100 38 98 L38 210 C30 210 24 206 24 200 Z" fill="#ffffff" opacity="0.18"/>
+  <!-- label -->
+  <rect x="20" y="132" width="70" height="62" rx="5" fill="#f4e4bc" stroke="#3b2414" stroke-width="2.5"/>
+  <rect x="24" y="136" width="62" height="54" rx="3" fill="none" stroke="#8b1e1e" stroke-width="1.2"/>
+  <text x="55" y="163" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="22" fill="#8b1e1e">RUM</text>
+  <text x="55" y="183" text-anchor="middle" font-family="Georgia" font-size="13" fill="#3b2414" letter-spacing="3">XXX</text>
+</svg>

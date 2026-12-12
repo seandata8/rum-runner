@@ -1,0 +1,9 @@
+{
+  "name": "m4-noblock-8",
+  "lookahead": {
+    "games": 200,
+    "playouts": 30,
+    "score": 20,
+    "margin": 5.5
+  }
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230" width="300" height="230">
+  <!-- masts -->
+  <line x1="105" y1="168" x2="105" y2="48" stroke="#3b2414" stroke-width="4"/>
+  <line x1="160" y1="168" x2="160" y2="22" stroke="#3b2414" stroke-width="4.5"/>
+  <line x1="215" y1="168" x2="215" y2="56" stroke="#3b2414" stroke-width="4"/>
+  <!-- bowsprit and rigging -->
+  <line x1="262" y1="152" x2="296" y2="128" stroke="#3b2414" stroke-width="3"/>
+  <path d="M296 128 L215 60 M160 26 L105 52 M160 26 L215 60 M105 52 L38 150" stroke="#3b2414" stroke-width="1.2" fill="none"/>
+  <!-- sails -->
+  <path d="M80 60 Q105 54 130 60 Q136 84 130 104 Q105 98 80 104 Q74 82 80 60 Z" fill="#f4e4bc" stroke="#3b2414" stroke-width="2"/>
+  <path d="M82 110 Q105 104 128 110 Q134 132 128 150 Q105 145 82 150 Q76 130 82 110 Z" fill="#f4e4bc" stroke="#3b2414" stroke-width="2"/>
+  <path d="M130 38 Q160 31 190 38 Q197 66 190 90 Q160 83 130 90 Q123 64 130 38 Z" fill="#f4e4bc" stroke="#3b2414" stroke-width="2"/>
+  <path d="M132 96 Q160 90 188 96 Q195 124 188 150 Q160 144 132 150 Q125 124 132 96 Z" fill="#f4e4bc" stroke="#3b2414" stroke-width="2"/>
+  <path d="M192 68 Q215 62 238 68 Q244 90 238 108 Q215 103 192 108 Q186 88 192 68 Z" fill="#f4e4bc" stroke="#3b2414" stroke-width="2"/>
+  <path d="M194 114 Q215 109 236 114 Q241 134 236 150 Q215 146 194 150 Q189 132 194 114 Z" fill="#f4e4bc" stroke="#3b2414" stroke-width="2"/>
+  <path d="M232 150 L292 130 L262 92 Z" fill="#f4e4bc" stroke="#3b2414" stroke-width="2"/>
+  <!-- the flag: a skull and crossbones -->
+  <rect x="160" y="6" width="38" height="24" fill="#1d1d1d" stroke="#1d1d1d"/>
+  <path d="M170 25 L188 11 M170 11 L188 25" stroke="#f4e4bc" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="179" cy="15" r="5.2" fill="#f4e4bc"/>
+  <rect x="176" y="18" width="6" height="4" fill="#f4e4bc"/>
+  <circle cx="177" cy="15" r="1.3" fill="#1d1d1d"/><circle cx="181" cy="15" r="1.3" fill="#1d1d1d"/>
+  <!-- hull -->
+  <path d="M34 150 L270 150 L250 196 L66 196 Z" fill="#5b3216" stroke="#3b2414" stroke-width="3"/>
+  <path d="M40 160 L266 160" stroke="#c9a26b" stroke-width="3"/>
+  <g fill="#2a1608"><circle cx="90" cy="176" r="5"/><circle cx="125" cy="176" r="5"/><circle cx="160" cy="176" r="5"/><circle cx="195" cy="176" r="5"/><circle cx="230" cy="176" r="5"/></g>
+  <path d="M34 150 L24 132 L56 138 Z" fill="#5b3216" stroke="#3b2414" stroke-width="2.5"/>
+  <!-- waves -->
+  <path d="M0 196 Q20 184 40 196 T80 196 T120 196 T160 196 T200 196 T240 196 T280 196 T320 196 L320 230 L0 230 Z" fill="#1f4e5f"/>
+  <path d="M0 208 Q20 198 40 208 T80 208 T120 208 T160 208 T200 208 T240 208 T280 208 T320 208" fill="none" stroke="#8fb8c4" stroke-width="2"/>
+  <path d="M10 220 Q30 212 50 220 T90 220 T130 220 T170 220 T210 220 T250 220 T290 220" fill="none" stroke="#8fb8c4" stroke-width="1.5" opacity="0.7"/>
+</svg>

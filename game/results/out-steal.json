@@ -1,0 +1,46 @@
+{
+  "name": "out-steal",
+  "label": "Go out only by stealing",
+  "rules": 9,
+  "changes": {
+    "goOut": "steal"
+  },
+  "greedy": {
+    "stalls": 42.7,
+    "turns": 242,
+    "firstWins": 51.3,
+    "steals": 0.91
+  },
+  "bestVsGreedy": 49,
+  "temperatures": {
+    "expert": 0.9780842141299534,
+    "strong": 1.1362899605102232,
+    "casual": 1.3877345347148373
+  },
+  "strongStalls": 99.5,
+  "strongTurns": 399,
+  "strongSteals": 0.02,
+  "calibration": 58.7,
+  "drama": {
+    "Games": 3000,
+    "Draws": "99.5%",
+    "Moves (average)": 399,
+    "Excitement (points of swing)": 106,
+    "Excitement in the last quarter": 29,
+    "Biggest single swing (average)": "23.5 pts",
+    "Lead changes": 1.1,
+    "Lead changes in the last quarter": 0.1,
+    "Winner behind in the last 10%": "7.1%",
+    "Lost after reaching 90%": "0.6%",
+    "Winner was at 20% or less": "42.9%",
+    "Doubt at 90% of the way": "62%"
+  },
+  "excitement": 105.6,
+  "lateExcitement": 28.9,
+  "skill": {
+    "expert-strong": 50,
+    "strong-casual": 49.9,
+    "expert-casual": 49.9
+  },
+  "seconds": 414
+}

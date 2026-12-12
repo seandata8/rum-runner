@@ -1,0 +1,65 @@
+{
+  "variant": "current",
+  "label": "8 cards, steal with 2+, no discard after a meld",
+  "changes": {
+    "handMax": 8,
+    "stealMin": 2,
+    "noDiscardAfterPlay": true
+  },
+  "expertPlayouts": 100,
+  "same": {
+    "casual": {
+      "games": 6000,
+      "turns": 73.2,
+      "steals": 2.34,
+      "melds": 10.2,
+      "stalls": 2.6,
+      "firstWins": 50.4,
+      "calibration": 2.1,
+      "measured": 2917,
+      "drama": {
+        "Games": 2917,
+        "Draws": "0%",
+        "Moves (average)": 64,
+        "Excitement (points of swing)": 149,
+        "Excitement in the last quarter": 66,
+        "Biggest single swing (average)": "26.1 pts",
+        "Lead changes": 1.4,
+        "Lead changes in the last quarter": 0.6,
+        "Winner behind in the last 10%": "29.2%",
+        "Lost after reaching 90%": "16.5%",
+        "Winner was at 20% or less": "15.6%",
+        "Doubt at 90% of the way": "61%"
+      },
+      "excitement": 149.1,
+      "lateExcitement": 65.9
+    },
+    "advanced": {
+      "games": 6000,
+      "turns": 58,
+      "steals": 3.95,
+      "melds": 10.22,
+      "stalls": 0,
+      "firstWins": 50.7,
+      "calibration": 6.6,
+      "measured": 3000,
+      "drama": {
+        "Games": 3000,
+        "Draws": "0%",
+        "Moves (average)": 58,
+        "Excitement (points of swing)": 139,
+        "Excitement in the last quarter": 69,
+        "Biggest single swing (average)": "32.9 pts",
+        "Lead changes": 2,
+        "Lead changes in the last quarter": 0.8,
+        "Winner behind in the last 10%": "35.4%",
+        "Lost after reaching 90%": "NaN%",
+        "Winner was at 20% or less": "3.3%",
+        "Doubt at 90% of the way": "70.1%"
+      },
+      "excitement": 139.1,
+      "lateExcitement": 69.3
+    }
+  },
+  "skill": {}
+}

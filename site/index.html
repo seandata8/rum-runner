@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rum-Runner: learn to play in 45 seconds</title>
+<meta name="description" content="Rum-Runner is a rummy race card game for two to four players. Watch a 45-second walkthrough, then play.">
+<style>
+  :root {
+    --ink: #3b2414; --rum: #b5651d; --blood: #8b1e1e; --sea: #1f4e5f; --parchment: #f7ecd2; --gold: #f2c94c;
+    --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--parchment); color: var(--ink); font: 17px/1.5 var(--serif); }
+  a { color: var(--sea); }
+  .page { max-width: 940px; margin: 0 auto; padding: 18px 16px 48px; }
+
+  header { display: flex; align-items: center; gap: 14px; }
+  header img { height: 70px; flex: none; }
+  header h1 { margin: 0; font-size: 44px; line-height: 1; color: var(--blood); letter-spacing: .5px; }
+  header p { margin: 4px 0 0; font-style: italic; color: var(--sea); }
+  @media (max-width: 560px) { header h1 { font-size: 32px; } header img { height: 48px; } }
+
+  /* the table */
+  .wrap { position: relative; margin: 16px auto 0; width: min(100%, max(340px, calc((100vh - 300px) * 1.2))); border-radius: 16px; overflow: hidden;
+          box-shadow: 0 6px 24px rgba(59, 36, 20, .35); border: 3px solid var(--ink); }
+  .stage { position: absolute; left: 0; top: 0; width: 720px; height: 600px; transform-origin: 0 0; overflow: hidden;
+           background: radial-gradient(ellipse at 55% 45%, #2b6a7e 0%, #1f4e5f 55%, #153945 100%); font-family: var(--serif); }
+  .stage.instant *, .stage.instant { transition: none !important; }
+  .layer { position: absolute; inset: 0; transition: opacity .35s; }
+  .stage.dim .layer { opacity: 0; }
+
+  .zone-label { position: absolute; color: rgba(247, 236, 210, .55); font-size: 13px; letter-spacing: .5px; text-transform: uppercase; }
+
+  .card { position: absolute; left: 0; top: 0; width: 58px; height: 82px;
+          transition: transform .7s cubic-bezier(.3, .75, .3, 1), opacity .4s; will-change: transform; }
+  .card .inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+                 transform: perspective(600px) rotateY(0deg); transition: transform .55s ease; }
+  .card.down .inner { transform: perspective(600px) rotateY(180deg); }
+  .face, .back { position: absolute; inset: 0; border-radius: 6px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .face { background: #fffdf7; border: 1.5px solid #2a1a0e; color: #1d1d1d; box-shadow: 0 2px 4px rgba(0, 0, 0, .35); }
+  .face.red { color: #b3141c; }
+  .face .r { position: absolute; left: 5px; top: 2px; font: bold 19px/1 var(--serif); }
+  .face .s { position: absolute; left: 5px; top: 21px; font-size: 15px; line-height: 1; }
+  .face .big { position: absolute; right: 5px; bottom: 3px; font-size: 32px; line-height: 1; }
+  .back { transform: rotateY(180deg); border: 1.5px solid #2a1a0e; box-shadow: 0 2px 4px rgba(0, 0, 0, .35);
+          background: repeating-linear-gradient(45deg, #8b1e1e 0 5px, #a5332a 5px 10px); }
+  .back::after { content: ""; position: absolute; inset: 5px; border: 1.5px solid rgba(242, 201, 76, .7); border-radius: 3px; }
+  .card.glow .face, .card.glow .back { box-shadow: 0 0 0 3px var(--gold), 0 0 18px 6px rgba(242, 201, 76, .85); }
+
+  .caskbg { position: absolute; left: 0; top: 0; height: 96px; border-radius: 12px; background: rgba(181, 101, 29, .28);
+            border: 2px dashed rgba(242, 201, 76, .45); transition: transform .7s cubic-bezier(.3, .75, .3, 1), width .7s, box-shadow .4s; }
+  .caskbg.glow { box-shadow: 0 0 0 3px var(--gold), 0 0 22px 6px rgba(242, 201, 76, .6); }
+
+  .panel { position: absolute; z-index: 1000; left: 14px; width: 162px; padding: 8px 11px 9px; border-radius: 10px;
+           background: rgba(247, 236, 210, .95); color: var(--ink); border: 2px solid transparent; transition: border-color .3s, box-shadow .3s; }
+  .panel.active { border-color: var(--gold); box-shadow: 0 0 16px rgba(242, 201, 76, .7); }
+  .panel .who { font-size: 19px; font-weight: bold; color: var(--blood); display: flex; justify-content: space-between; align-items: baseline; }
+  .panel .who small { font-size: 12px; font-weight: normal; color: var(--sea); opacity: 0; transition: opacity .3s; }
+  .panel.active .who small { opacity: 1; }
+  .panel .row { display: flex; justify-content: space-between; font-size: 15px; padding: 1px 4px; border-radius: 5px; transition: background .3s; }
+  .panel .row b { font-size: 16px; }
+  .panel .row.target { margin-top: 2px; background: rgba(181, 101, 29, .15); }
+  .panel .row.target .f { font-size: 12px; color: #6b4a33; margin-left: 6px; }
+  .panel .row.glow { background: var(--gold); }
+
+  .callout { position: absolute; z-index: 1500; left: 538px; top: 272px; width: 168px; padding: 7px 10px; border-radius: 9px; text-align: center;
+             background: var(--gold); color: var(--ink); font-weight: bold; font-size: 17px; line-height: 1.2;
+             box-shadow: 0 3px 10px rgba(0, 0, 0, .35); transition: opacity .3s, transform .3s; opacity: 0; transform: scale(.85); }
+  .callout small { display: block; font-size: 12px; font-weight: normal; letter-spacing: 1px; text-transform: uppercase; }
+  .callout.on { opacity: 1; transform: none; }
+
+  .banner { position: absolute; z-index: 2000; left: 150px; top: 222px; width: 420px; padding: 18px; text-align: center; border-radius: 14px;
+            background: var(--parchment); border: 3px solid var(--gold); box-shadow: 0 8px 30px rgba(0, 0, 0, .5);
+            font-size: 38px; color: var(--blood); font-weight: bold; transition: opacity .4s, transform .4s; opacity: 0; transform: scale(.7); pointer-events: none; }
+  .banner small { display: block; font-size: 17px; color: var(--sea); font-weight: normal; font-style: italic; }
+  .banner.on { opacity: 1; transform: none; }
+
+  .start { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+           background: rgba(21, 57, 69, .72); z-index: 1000; }
+  .start button.big { font: bold 22px var(--serif); padding: 14px 26px; border-radius: 40px; border: 3px solid var(--ink);
+                      background: var(--gold); color: var(--ink); cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
+  .start button.link { font: 16px var(--serif); background: none; border: none; color: var(--parchment); text-decoration: underline; cursor: pointer; }
+  .start.gone { display: none; }
+
+  /* caption and controls */
+  .chapters { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 8px; }
+  .chapters button { font: 14px var(--serif); padding: 4px 11px; border-radius: 20px; border: 1.5px solid var(--rum);
+                     background: transparent; color: var(--ink); cursor: pointer; }
+  .chapters button.on { background: var(--rum); color: #fff; }
+  .caption { min-height: 112px; }
+  .caption h2 { margin: 0; font-size: 26px; line-height: 1.2; color: var(--blood); }
+  .caption p { margin: 4px 0 0; font-size: 18px; }
+  .controls { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .controls button { font: 16px var(--serif); padding: 7px 14px; border-radius: 8px; border: 1.5px solid var(--ink);
+                     background: #fffdf7; color: var(--ink); cursor: pointer; min-width: 44px; }
+  .controls button.play { background: var(--gold); font-weight: bold; min-width: 96px; }
+  .controls button:disabled { opacity: .4; cursor: default; }
+  .controls .count { margin-left: auto; font-size: 14px; color: #6b4a33; }
+  .bar { height: 6px; border-radius: 3px; background: rgba(59, 36, 20, .15); margin-top: 10px; overflow: hidden; }
+  .bar div { height: 100%; width: 0; background: var(--rum); transition: width .4s; }
+
+  /* below */
+  .next { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 8px; }
+  .next a { text-decoration: none; font-weight: bold; padding: 10px 18px; border-radius: 10px; border: 2px solid var(--ink); color: var(--ink); background: #fffdf7; }
+  .next a.primary { background: var(--blood); color: var(--parchment); border-color: var(--blood); }
+  h3 { font-size: 24px; color: var(--sea); margin: 28px 0 6px; border-bottom: 1.5px dashed var(--rum); padding-bottom: 3px; }
+  .brief { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 28px; }
+  .brief h4 { margin: 12px 0 2px; color: var(--blood); font-size: 18px; }
+  .brief p, .brief ul { margin: 0; }
+  .brief ul { padding-left: 20px; }
+  footer { margin-top: 30px; font-size: 14px; color: #6b4a33; text-align: center; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <img src="images/ship.svg" alt="">
+    <div>
+      <h1>Rum-Runner</h1>
+      <p>A rummy race for two to four scoundrels. Learn it in 45 seconds.</p>
+    </div>
+  </header>
+
+  <div class="wrap" id="wrap">
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="layer" id="layer">
+        <div class="zone-label" style="left:24px; top:166px; width:166px; text-align:right">Rival’s casks</div>
+        <div class="zone-label" style="left:24px; top:408px; width:166px; text-align:right">Your casks</div>
+        <div class="zone-label" style="left:331px; top:346px; width:118px; text-align:center">Stock</div>
+        <div class="zone-label" style="left:431px; top:346px; width:118px; text-align:center">Discard pile</div>
+      </div>
+      <div class="panel" id="pRival" style="top:14px">
+        <div class="who">Rival <small>to play</small></div>
+        <div class="row"><span>Casks</span><b data-k="casks"></b></div>
+        <div class="row target"><span>Target<span class="f" data-k="formula"></span></span><b data-k="target"></b></div>
+        <div class="row"><span>Holding</span><b data-k="holding"></b></div>
+      </div>
+      <div class="panel" id="pYou" style="top:461px">
+        <div class="who">You <small>to play</small></div>
+        <div class="row"><span>Casks</span><b data-k="casks"></b></div>
+        <div class="row target"><span>Target<span class="f" data-k="formula"></span></span><b data-k="target"></b></div>
+        <div class="row"><span>Holding</span><b data-k="holding"></b></div>
+      </div>
+      <div class="callout" id="callout"></div>
+      <div class="banner" id="banner">You win!<small>First to an empty hand</small></div>
+    </div>
+    <div class="start" id="start">
+      <button class="big" id="watch">▶ Watch how to play</button>
+      <button class="link" id="stepper">or step through it at your own pace</button>
+    </div>
+  </div>
+
+  <div class="chapters" id="chapters"></div>
+  <div class="caption" aria-live="polite">
+    <h2 id="title">Rum-Runner in 45 seconds</h2>
+    <p id="text">Watch it all the way through, or step through it one move at a time.</p>
+  </div>
+  <div class="controls">
+    <button id="restart" title="Start again">Restart</button>
+    <button id="back" title="Back one step (←)">◀ Back</button>
+    <button id="play" class="play" title="Play or pause (space)">▶ Play</button>
+    <button id="fwd" title="Next step (→)">Next ▶</button>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="bar"><div id="bar"></div></div>
+
+  <div class="next">
+    <a class="primary" href="play.html">Play against the computer</a>
+    <a href="rum-runner-rules.pdf">Printable rules (one page)</a>
+    <a href="https://github.com/seandata8/rum-runner">The code on GitHub</a>
+  </div>
+
+  <h3>The rules on one screen</h3>
+  <div class="brief">
+    <div>
+      <h4>Set up</h4>
+      <p>Shuffle two ordinary decks together (104 cards, no jokers). Deal 7 cards each. The rest is the stock; turn its top card face up to start the discard pile.</p>
+      <h4>Casks</h4>
+      <p>A <b>set</b> (3 or more of one rank; the same card twice is fine) or a <b>run</b> (3 or more in a row in one suit; aces high or low, no wrapping around).</p>
+      <h4>Your target</h4>
+      <p><b>7 minus the casks in front of you</b>, never below 3.</p>
+    </div>
+    <div>
+      <h4>Your turn</h4>
+      <ul>
+        <li><b>Draw</b> one card at a time, from the stock or the discard pile, until you hold <b>one more than your target</b>.</li>
+        <li>Then <b>discard</b> (not a card you took from the pile this turn), <b>lay down a cask</b>, or <b>steal</b>: add 1 or more cards to a rival’s cask and the whole cask moves to your side.</li>
+        <li>After a cask or a steal, <b>match your new target</b> by drawing or discarding.</li>
+      </ul>
+      <h4>Winning</h4>
+      <p>Be the first with an empty hand. You can only go out if you <b>already</b> have at least 2 casks in front of you. If your last play leaves one card, discard it and you’re out.</p>
+    </div>
+  </div>
+  <p>A few more details (what happens when the stock runs out, who goes first) are in the <a href="rum-runner-rules.pdf">printable rules</a>.</p>
+
+  <footer>Fair winds, and may your hand run dry first!</footer>
+</div>
+
+<script>
+'use strict';
+// ---- the cards in the story -------------------------------------------------------------------------------------
+const CW = 58, CH = 82, SUIT = { S: '♠', H: '♥', C: '♣', D: '♦' }, SUIT_ORDER = 'SHCD';
+const RANK = { A: 1, J: 11, Q: 12, K: 13 };
+const CARDS = {};
+const def = (id, r, s, hi = false) => { CARDS[id] = { id, r, s, v: hi ? 14 : RANK[r] ?? Number(r) }; return id; };
+// dealt, alternately, to you and to the rival
+const DEAL = [
+  def('y4S', '4', 'S'), def('r9C', '9', 'C'), def('y5S', '5', 'S'), def('r9H', '9', 'H'), def('y9S', '9', 'S'), def('r9D', '9', 'D'),
+  def('yJH', 'J', 'H'), def('r2C', '2', 'C'), def('yQH', 'Q', 'H'), def('r8D', '8', 'D'), def('yKC', 'K', 'C'), def('rAC', 'A', 'C'),
+  def('y3D', '3', 'D'), def('r5H', '5', 'H'),
+];
+// then off the top of the stock, in this order
+const LATER = [
+  def('d6S', '6', 'S'), def('s1', 'Q', 'C'), def('s2', '7', 'D'), def('s3', '10', 'H'), def('s4', '7', 'C'), def('s5', '4', 'D'),
+  def('f7S', '7', 'S'), def('fKH', 'K', 'H'), def('f3C', '3', 'C'), def('f7H', '7', 'H'), def('fJS', 'J', 'S'), def('f2D', '2', 'D'),
+  def('fAH', 'A', 'H', true),
+];
+
+// ---- the state of the table --------------------------------------------------------------------------------------
+const fresh = () => ({
+  stock: [...DEAL, ...LATER].reverse(), discard: [], you: [], rival: [], casks: [],
+  shuffled: false, turn: null, glow: new Set(), callout: null, banner: false,
+});
+const bySuit = (a, b) => SUIT_ORDER.indexOf(CARDS[a].s) - SUIT_ORDER.indexOf(CARDS[b].s) || CARDS[a].v - CARDS[b].v;
+const byRank = (a, b) => CARDS[a].v - CARDS[b].v || SUIT_ORDER.indexOf(CARDS[a].s) - SUIT_ORDER.indexOf(CARDS[b].s);
+function take(st, id) {
+  for (const k of ['stock', 'discard', 'you', 'rival']) { const i = st[k].indexOf(id); if (i >= 0) { st[k].splice(i, 1); return; } }
+  for (const c of st.casks) { const i = c.cards.indexOf(id); if (i >= 0) { c.cards.splice(i, 1); return; } }
+}
+function put(st, id, pile) { take(st, id); st[pile].push(id); if (pile === 'you') st.you.sort(bySuit); }
+function lay(st, cask, owner, ids) { ids.forEach(id => take(st, id)); st.casks.push({ id: cask, owner, cards: ids.slice().sort(byRank) }); }
+function addTo(st, cask, id) { take(st, id); const c = st.casks.find(c => c.id === cask); c.cards.push(id); c.cards.sort(byRank); }
+function roll(st, cask, owner) { const i = st.casks.findIndex(c => c.id === cask), c = st.casks.splice(i, 1)[0]; c.owner = owner; st.casks.push(c); }
+const casks = (st, who) => st.casks.filter(c => c.owner === who).length;
+const target = (st, who) => Math.max(3, 7 - casks(st, who));
+const glow = (...ids) => st => ids.forEach(id => st.glow.add(id));
+
+// ---- the story ---------------------------------------------------------------------------------------------------
+// Each step has a caption and beats; a beat changes the table, then waits (ms). `hold` is reading time after the beats.
+const b = (fn, wait = 700) => ({ fn, wait });
+const STEPS = [
+  { ch: 0, title: 'Shuffle two decks together', text: 'Two ordinary decks: 104 cards, no jokers. For two to four players.',
+    beats: [b(st => { st.shuffled = true; }, 800)], hold: 700 },
+  { ch: 0, title: 'Deal 7 cards to each player', text: 'The rest of the deck is the stock.',
+    beats: DEAL.map((id, i) => b(st => put(st, id, id[0] === 'y' ? 'you' : 'rival'), i === DEAL.length - 1 ? 600 : 110)), hold: 700 },
+  { ch: 0, title: 'Turn over the top card of the stock', text: 'That starts the discard pile.',
+    beats: [b(st => put(st, 'd6S', 'discard'), 700)], hold: 900 },
+  { ch: 0, title: 'Your target: 7 minus your casks', text: 'A cask is a set or a run you’ve laid down in front of you. Nobody has one yet, so both targets are 7. (A target never goes below 3.)',
+    beats: [b(glow('target-you', 'target-rival'), 400)], hold: 2400 },
+  { ch: 1, title: 'Draw until you hold one more than your target', text: 'Your target is 7, so you draw up to 8: one card at a time, each from the stock or the top of the discard pile. You take the 6♠.',
+    beats: [b(st => { st.turn = 'you'; glow('d6S', 'holding-you')(st); }, 800), b(st => put(st, 'd6S', 'you'), 900)], hold: 1400 },
+  { ch: 2, title: 'Then do one thing. 1: discard', text: 'Throw one card onto the discard pile (but not one you took from it this turn). You’re back to 7. That’s the end of your turn.',
+    callout: ['Option 1 of 3', 'Discard'],
+    beats: [b(glow('y3D'), 700), b(st => put(st, 'y3D', 'discard'), 900)], hold: 1300 },
+  { ch: 3, title: 'Rival’s turn: they draw up to 8', text: 'Their target is 7 too, so they draw one card.',
+    beats: [b(st => { st.turn = 'rival'; }, 300), b(st => put(st, 's1', 'rival'), 800)], hold: 600 },
+  { ch: 3, title: '2: lay down a cask', text: 'A set (3 or more of one rank) or a run (3 or more in a row, one suit). Rival lays down three 9s.',
+    callout: ['Option 2 of 3', 'Lay down a cask'],
+    beats: [b(st => { lay(st, 'c1', 'rival', ['r9C', 'r9H', 'r9D']); glow('r9C', 'r9H', 'r9D')(st); }, 1000)], hold: 1400 },
+  { ch: 3, title: 'Then match the new target', text: 'With 1 cask, Rival’s target drops to 6 (7 − 1). They hold 5 cards, so they draw 1 more.',
+    beats: [b(glow('target-rival', 'holding-rival'), 1100), b(st => put(st, 's2', 'rival'), 900)], hold: 1200 },
+  { ch: 4, title: 'Your turn: draw up to 8', text: 'Your target is still 7. You draw the 10♥ from the stock.',
+    beats: [b(st => { st.turn = 'you'; }, 300), b(st => put(st, 's3', 'you'), 900)], hold: 300 },
+  { ch: 4, title: '3: steal', text: 'Add 1 or more cards to any rival’s cask. Your 9♠ joins their 9s, and the whole cask rolls over to your side.',
+    callout: ['Option 3 of 3', 'Steal'],
+    beats: [b(glow('y9S'), 700), b(st => { addTo(st, 'c1', 'y9S'); glow('y9S', 'cask-c1')(st); }, 1000), b(st => roll(st, 'c1', 'you'), 1100)], hold: 1000 },
+  { ch: 4, title: 'Both targets change', text: 'You gained a cask, so your target drops to 6. Rival lost theirs, so their target goes back up to 7.',
+    beats: [b(glow('target-you', 'target-rival'), 400)], hold: 2100 },
+  { ch: 4, title: 'Match your new target', text: 'You hold 7 cards but your target is 6, so you discard 1. (If you held too few, you’d draw.)',
+    beats: [b(glow('yKC', 'holding-you', 'target-you'), 800), b(st => put(st, 'yKC', 'discard'), 900)], hold: 1000 },
+  { ch: 4, title: 'Rival draws back up to their target + 1', text: 'Rival’s target is 7 again and they hold 6, so on their turn they draw 2 cards to reach 8. Then they discard.',
+    beats: [b(st => { st.turn = 'rival'; glow('target-rival', 'holding-rival')(st); }, 500), b(st => put(st, 's4', 'rival'), 500),
+            b(st => put(st, 's5', 'rival'), 900), b(st => put(st, 'r2C', 'discard'), 900)], hold: 900 },
+  { ch: 5, title: 'A few turns later…', text: 'You have 2 casks in front of you, so your target is 5. Rival has 1 cask.',
+    beats: [{ fade: true, wait: 900, fn: st => {
+      st.turn = null;
+      take(st, 'f7S'); lay(st, 'c2', 'you', ['y4S', 'y5S', 'd6S', 'f7S']);
+      put(st, 'fKH', 'you'); put(st, 'f3C', 'you');
+      lay(st, 'c3', 'rival', ['s2', 's4', 'f7H']); put(st, 'fJS', 'rival');
+      put(st, 'f2D', 'discard');
+    } }], hold: 1200 },
+  { ch: 5, title: 'Already have 2 casks? You can go out', text: 'To win, empty your hand. You may only go out if you already have at least 2 casks in front of you. You do! Draw to 6: the A♥.',
+    beats: [b(st => { st.turn = 'you'; glow('cask-c1', 'cask-c2')(st); }, 1300), b(st => put(st, 'fAH', 'you'), 900)], hold: 1000 },
+  { ch: 5, title: 'Empty your hand', text: 'Lay down 10♥ J♥ Q♥ K♥ A♥ (aces can be high). If your last play leaves you one card, discard it and you’re out.',
+    beats: [b(st => { lay(st, 'c4', 'you', ['s3', 'yJH', 'yQH', 'fKH', 'fAH']); glow('cask-c4')(st); }, 1300), b(st => put(st, 'f3C', 'discard'), 900)], hold: 400 },
+  { ch: 5, title: 'Your hand is empty: you win!', text: 'That’s the whole game. Watch what your rivals pick up, and guard your casks: any of them can be stolen.',
+    beats: [b(st => { st.banner = true; }, 600)], hold: 2500 },
+];
+const CHAPTERS = ['Set up', 'Your turn', '1 · Discard', '2 · Lay down a cask', '3 · Steal', 'Winning'];
+
+// ---- drawing the table -------------------------------------------------------------------------------------------
+const stage = document.getElementById('stage'), layer = document.getElementById('layer');
+const STOCK = { x: 390, y: 300 }, DISCARD = { x: 490, y: 300 };
+const els = {};
+function cardEl(id) {
+  const c = CARDS[id], red = c.s === 'H' || c.s === 'D';
+  const el = document.createElement('div');
+  el.className = 'card down';
+  el.innerHTML = `<div class="inner"><div class="face${red ? ' red' : ''}"><span class="r">${c.r}</span><span class="s">${SUIT[c.s]}</span><span class="big">${SUIT[c.s]}</span></div><div class="back"></div></div>`;
+  layer.appendChild(el);
+  return el;
+}
+for (const id of Object.keys(CARDS)) els[id] = cardEl(id);
+// two half-decks of backs that slide together into the stock
+const decor = Array.from({ length: 10 }, () => { const el = document.createElement('div'); el.className = 'card down'; el.innerHTML = '<div class="inner"><div class="face"></div><div class="back"></div></div>'; layer.appendChild(el); return el; });
+const caskEls = {};
+const hash = s => [...s].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) | 0, 7);
+const place = (el, x, y, rot = 0) => { el.style.transform = `translate(${x - CW / 2}px, ${y - CH / 2}px) rotate(${rot}deg)`; };
+
+function render(st) {
+  decor.forEach((el, i) => {
+    const half = i < 5 ? -1 : 1, k = i % 5;
+    if (st.shuffled) place(el, STOCK.x - k * 0.7, STOCK.y - k * 0.7);
+    else place(el, STOCK.x + half * 70 - k * 0.7, STOCK.y - k * 0.7, half * 6);
+    el.style.zIndex = 1 + k;
+  });
+  const pos = {};
+  st.stock.forEach((id, i) => { pos[id] = { x: STOCK.x - 4, y: STOCK.y - 4, z: 20 + i, down: true, hide: !st.shuffled }; });
+  st.discard.forEach((id, i) => { const h = hash(id); pos[id] = { x: DISCARD.x + (h % 5), y: DISCARD.y + ((h >> 3) % 5), rot: (h >> 5) % 9 - 4, z: 300 + i }; });
+  const fan = (ids, cy, spacing, down, maxW) => {
+    const n = ids.length, gap = n > 1 ? Math.min(spacing, maxW / (n - 1)) : 0, mid = (n - 1) / 2;
+    ids.forEach((id, i) => { pos[id] = { x: 450 + (i - mid) * gap, y: cy + Math.abs(i - mid) ** 2 * 0.9, rot: (i - mid) * (down ? 2.5 : 1.6), z: 100 + i, down }; });
+  };
+  fan(st.rival, 62, 30, true, 260);
+  fan(st.you, 530, 60, false, 460);
+  const present = new Set();
+  for (const who of ['rival', 'you']) {
+    let x = 210;
+    const y = who === 'you' ? 420 : 178;
+    for (const c of st.casks.filter(c => c.owner === who)) {
+      present.add(c.id);
+      c.cards.forEach((id, j) => { pos[id] = { x: x + CW / 2 + j * 24, y, z: 60 + j }; });
+      const w = CW + (c.cards.length - 1) * 24 + 14;
+      let bg = caskEls[c.id];
+      if (!bg) {
+        bg = caskEls[c.id] = document.createElement('div'); bg.className = 'caskbg';
+        bg.style.transition = 'none'; layer.appendChild(bg);
+        bg.style.transform = `translate(${x - 7}px, ${y - 48}px)`; bg.style.width = w + 'px'; bg.offsetWidth; bg.style.transition = '';
+      }
+      bg.style.transform = `translate(${x - 7}px, ${y - 48}px)`; bg.style.width = w + 'px';
+      bg.classList.toggle('glow', st.glow.has('cask-' + c.id));
+      x += w + 12;
+    }
+  }
+  for (const [id, bg] of Object.entries(caskEls)) if (!present.has(id)) { bg.remove(); delete caskEls[id]; }
+  for (const [id, el] of Object.entries(els)) {
+    const p = pos[id];
+    place(el, p.x, p.y, p.rot ?? 0);
+    el.style.zIndex = p.z;
+    el.style.opacity = p.hide ? 0 : 1;
+    el.classList.toggle('down', !!p.down);
+    el.classList.toggle('glow', st.glow.has(id));
+  }
+  for (const who of ['you', 'rival']) {
+    const panel = document.getElementById(who === 'you' ? 'pYou' : 'pRival'), n = casks(st, who), t = target(st, who);
+    const set = (k, v) => { panel.querySelector(`[data-k="${k}"]`).textContent = v; };
+    set('casks', n); set('target', t); set('formula', 7 - n >= 3 ? `7 − ${n}` : 'never below 3'); set('holding', st[who].length);
+    panel.classList.toggle('active', st.turn === who);
+    panel.querySelector('.target').classList.toggle('glow', st.glow.has('target-' + who));
+    panel.querySelectorAll('.row')[2].classList.toggle('glow', st.glow.has('holding-' + who));
+  }
+  const callout = document.getElementById('callout');
+  if (st.callout) callout.innerHTML = `<small>${st.callout[0]}</small>${st.callout[1]}`;
+  callout.classList.toggle('on', !!st.callout);
+  document.getElementById('banner').classList.toggle('on', st.banner);
+}
+function renderInstant(st) { stage.classList.add('instant'); render(st); stage.offsetWidth; stage.classList.remove('instant'); }
+
+// fit the 720 × 600 table to the page
+const wrap = document.getElementById('wrap');
+function fit() { const s = wrap.clientWidth / 720; stage.style.transform = `scale(${s})`; wrap.style.height = 600 * s + 'px'; }
+addEventListener('resize', fit); fit();
+
+// ---- playing the story -------------------------------------------------------------------------------------------
+let st = fresh(), cur = -1, gen = 0, playing = false, running = false;
+const $ = id => document.getElementById(id);
+const startStep = (s, k) => { s.glow = new Set(); s.callout = STEPS[k].callout ?? null; };
+function stateBefore(k) {
+  const s = fresh();
+  for (let i = 0; i < k; i++) { startStep(s, i); for (const beat of STEPS[i].beats) beat.fn(s); }
+  return s;
+}
+function show(k) {
+  cur = k;
+  $('title').textContent = STEPS[k].title;
+  $('text').textContent = STEPS[k].text;
+  $('count').textContent = `Step ${k + 1} of ${STEPS.length}`;
+  $('bar').style.width = `${100 * (k + 1) / STEPS.length}%`;
+  [...$('chapters').children].forEach((el, i) => el.classList.toggle('on', i === STEPS[k].ch));
+  $('back').disabled = k === 0;
+  $('fwd').disabled = k === STEPS.length - 1;
+}
+// Show step k: the table as it was before it, then its beats (animated, or all at once)
+function go(k, animate = true) {
+  const my = ++gen;
+  $('start').classList.add('gone');
+  stage.classList.remove('dim');
+  st = stateBefore(k);
+  renderInstant(st);
+  startStep(st, k);
+  show(k);
+  if (!animate) { for (const beat of STEPS[k].beats) beat.fn(st); renderInstant(st); running = false; return; }
+  running = true;
+  render(st);
+  const beats = STEPS[k].beats;
+  const next = j => {
+    if (my !== gen) return;
+    if (j === beats.length) {
+      running = false;
+      if (playing) setTimeout(() => { if (my === gen && playing) advance(); }, STEPS[k].hold);
+      return;
+    }
+    const beat = beats[j];
+    if (beat.fade) {
+      stage.classList.add('dim');
+      setTimeout(() => {
+        if (my !== gen) return;
+        beat.fn(st); renderInstant(st); stage.classList.remove('dim');
+        setTimeout(() => next(j + 1), beat.wait);
+      }, 380);
+    } else {
+      beat.fn(st); render(st);
+      setTimeout(() => next(j + 1), beat.wait);
+    }
+  };
+  setTimeout(() => next(0), 60);
+}
+function advance() {
+  if (cur < STEPS.length - 1) go(cur + 1);
+  else setPlaying(false);
+}
+function setPlaying(on) {
+  playing = on;
+  $('play').textContent = on ? '❚❚ Pause' : (cur === STEPS.length - 1 && !running ? '▶ Replay' : '▶ Play');
+}
+function togglePlay() {
+  if (playing) { setPlaying(false); return; }
+  setPlaying(true);
+  if (cur === -1 || (cur === STEPS.length - 1 && !running)) go(0);
+  else if (!running) advance();
+}
+// Stepping by hand pauses the autoplay
+function step(d) { setPlaying(false); const k = Math.max(0, Math.min(STEPS.length - 1, (cur < 0 ? -1 : cur) + d)); go(k); setPlaying(false); }
+
+CHAPTERS.forEach((name, i) => {
+  const btn = document.createElement('button');
+  btn.textContent = name;
+  btn.onclick = () => { setPlaying(false); go(STEPS.findIndex(s => s.ch === i)); setPlaying(false); };
+  $('chapters').appendChild(btn);
+});
+$('watch').onclick = () => { setPlaying(true); go(0); };
+$('stepper').onclick = () => { setPlaying(false); go(0); setPlaying(false); };
+$('play').onclick = togglePlay;
+$('restart').onclick = () => { setPlaying(true); go(0); };
+$('back').onclick = () => step(-1);
+$('fwd').onclick = () => step(1);
+addEventListener('keydown', e => {
+  if (e.target.closest('a, button') && (e.key === ' ' || e.key === 'Enter')) return;
+  if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
+  else if (e.key === ' ') { togglePlay(); e.preventDefault(); }
+});
+
+// #step=N opens at the end of step N (1-based), e.g. to link to the steal
+const m = location.hash.match(/step=(\d+)/);
+// and #autoplay starts the walkthrough straight away
+if (m) go(Math.max(0, Math.min(STEPS.length - 1, Number(m[1]) - 1)), false), setPlaying(false);
+else if (/autoplay/.test(location.hash)) { setPlaying(true); go(0); }
+else { renderInstant(st); $('count').textContent = `${STEPS.length} steps · about 45 seconds`; $('back').disabled = true; }
+</script>
+</body>
+</html>

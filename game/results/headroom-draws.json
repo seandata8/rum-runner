@@ -1,0 +1,6005 @@
+{
+ "n": 4000,
+ "rows": [
+  {
+   "usual": "stock",
+   "turn": 26,
+   "need": 1,
+   "chance": 0.7915,
+   "gainFull": 0,
+   "diff": -0.03025,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 30,
+   "need": 2,
+   "chance": 0.498625,
+   "gainFull": 0,
+   "diff": -0.03662499999999996,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 27,
+   "need": 1,
+   "chance": 0.455,
+   "gainFull": 0.0022499999999999742,
+   "diff": 0.0022499999999999742,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 40,
+   "need": 1,
+   "chance": 0.489875,
+   "gainFull": 0,
+   "diff": -0.005875000000000019,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 17,
+   "need": 1,
+   "chance": 0.599625,
+   "gainFull": 0,
+   "diff": -0.03337499999999993,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.58275,
+   "gainFull": 0,
+   "diff": -0.03474999999999995,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 38,
+   "need": 1,
+   "chance": 0.723875,
+   "gainFull": 0,
+   "diff": -0.03750000000000009,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 4,
+   "need": 1,
+   "chance": 0.4325,
+   "gainFull": 0.005749999999999977,
+   "diff": 0.005749999999999977,
+   "honest": 0.006000000000000005,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.514125,
+   "gainFull": 0.013749999999999929,
+   "diff": 0.013749999999999929,
+   "honest": 0.010500000000000065,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 0,
+   "need": 1,
+   "chance": 0.49625,
+   "gainFull": 0,
+   "diff": -0.00012500000000004174,
+   "honest": -0.017749999999999988,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.483375,
+   "gainFull": 0.005375000000000019,
+   "diff": 0.005375000000000019,
+   "honest": -0.01150000000000001,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 35,
+   "need": 1,
+   "chance": 0.54675,
+   "gainFull": 0,
+   "diff": -0.02574999999999994,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 26,
+   "need": 1,
+   "chance": 0.57875,
+   "gainFull": 0,
+   "diff": -0.04200000000000004,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 35,
+   "need": 2,
+   "chance": 0.601375,
+   "gainFull": 0,
+   "diff": -0.0007500000000000284,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 5,
+   "need": 1,
+   "chance": 0.510375,
+   "gainFull": 0.004124999999999934,
+   "diff": 0.004124999999999934,
+   "honest": 0.0025000000000000577,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.510875,
+   "gainFull": 0.0026249999999999885,
+   "diff": 0.0026249999999999885,
+   "honest": 0.0030000000000000027,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 10,
+   "need": 1,
+   "chance": 0.519625,
+   "gainFull": 0.0007500000000000284,
+   "diff": 0.0007500000000000284,
+   "honest": -0.02400000000000002,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.50775,
+   "gainFull": 0,
+   "diff": -0.00550000000000006,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 29,
+   "need": 1,
+   "chance": 0.54475,
+   "gainFull": 0,
+   "diff": -0.032749999999999946,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 11,
+   "need": 1,
+   "chance": 0.581,
+   "gainFull": 0.012250000000000094,
+   "diff": 0.012250000000000094,
+   "honest": 0.007500000000000062,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 13,
+   "need": 1,
+   "chance": 0.40975,
+   "gainFull": 0.008000000000000007,
+   "diff": 0.008000000000000007,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 20,
+   "need": 1,
+   "chance": 0.56525,
+   "gainFull": 0.00737500000000002,
+   "diff": 0.00737500000000002,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 17,
+   "need": 1,
+   "chance": 0.5475,
+   "gainFull": 0,
+   "diff": -0.011750000000000038,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.532,
+   "gainFull": 0,
+   "diff": -0.0050000000000000044,
+   "honest": -0.010499999999999954,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.478875,
+   "gainFull": 0,
+   "diff": -0.018125000000000002,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 13,
+   "need": 1,
+   "chance": 0.529625,
+   "gainFull": 0,
+   "diff": -0.0035000000000000586,
+   "honest": -0.01924999999999999,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 11,
+   "need": 1,
+   "chance": 0.4925,
+   "gainFull": 0,
+   "diff": -0.02437499999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 0,
+   "need": 1,
+   "chance": 0.48725,
+   "gainFull": 0.007500000000000007,
+   "diff": 0.007500000000000007,
+   "honest": 0.01150000000000001,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 10,
+   "need": 1,
+   "chance": 0.47275,
+   "gainFull": 0,
+   "diff": -0.006249999999999978,
+   "honest": -0.015499999999999958,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 15,
+   "need": 2,
+   "chance": 0.495,
+   "gainFull": 0.005375000000000019,
+   "diff": 0.005375000000000019,
+   "honest": -0.0022499999999999742,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 35,
+   "need": 1,
+   "chance": 0.6795,
+   "gainFull": 0,
+   "diff": -0.12824999999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 17,
+   "need": 1,
+   "chance": 0.54075,
+   "gainFull": 0,
+   "diff": -0.0012499999999999734,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 4,
+   "need": 1,
+   "chance": 0.525375,
+   "gainFull": 0,
+   "diff": -0.003250000000000086,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 36,
+   "need": 2,
+   "chance": 0.822125,
+   "gainFull": 0.002874999999999961,
+   "diff": 0.002874999999999961,
+   "honest": -0.0025000000000000577,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 29,
+   "need": 1,
+   "chance": 0.65075,
+   "gainFull": 0.030749999999999944,
+   "diff": 0.030749999999999944,
+   "honest": 0.013500000000000068,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 20,
+   "need": 1,
+   "chance": 0.47675,
+   "gainFull": 0.01100000000000001,
+   "diff": 0.01100000000000001,
+   "honest": 0.017000000000000015,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 24,
+   "need": 1,
+   "chance": 0.610375,
+   "gainFull": 0,
+   "diff": -0.01012500000000005,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 25,
+   "need": 1,
+   "chance": 0.62825,
+   "gainFull": 0,
+   "diff": -0.04762500000000003,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 10,
+   "need": 1,
+   "chance": 0.58375,
+   "gainFull": 0.006624999999999992,
+   "diff": 0.006624999999999992,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.574875,
+   "gainFull": 0.003874999999999962,
+   "diff": 0.003874999999999962,
+   "honest": 0.0030000000000000027,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 13,
+   "need": 1,
+   "chance": 0.48425,
+   "gainFull": 0,
+   "diff": -0.02300000000000002,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 7,
+   "need": 1,
+   "chance": 0.542125,
+   "gainFull": 0,
+   "diff": -0.02400000000000002,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.5035,
+   "gainFull": 0,
+   "diff": -0.05224999999999996,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 28,
+   "need": 1,
+   "chance": 0.56475,
+   "gainFull": 0.015000000000000013,
+   "diff": 0.015000000000000013,
+   "honest": 0.01100000000000001,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 23,
+   "need": 1,
+   "chance": 0.57225,
+   "gainFull": 0,
+   "diff": -0.01837500000000003,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 30,
+   "need": 1,
+   "chance": 0.553,
+   "gainFull": 0,
+   "diff": -0.012750000000000039,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 8,
+   "need": 1,
+   "chance": 0.58825,
+   "gainFull": 0,
+   "diff": -0.01550000000000007,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 21,
+   "need": 1,
+   "chance": 0.612125,
+   "gainFull": 0,
+   "diff": -0.01287500000000008,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 23,
+   "need": 1,
+   "chance": 0.6375,
+   "gainFull": 0,
+   "diff": -0.023374999999999924,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 6,
+   "need": 1,
+   "chance": 0.47675,
+   "gainFull": 0.00412499999999999,
+   "diff": 0.00412499999999999,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.478,
+   "gainFull": 0,
+   "diff": -0.0023749999999999605,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 16,
+   "need": 1,
+   "chance": 0.4985,
+   "gainFull": 0,
+   "diff": -0.0027499999999999747,
+   "honest": -0.007500000000000007,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 10,
+   "need": 1,
+   "chance": 0.423,
+   "gainFull": 0,
+   "diff": -0.006249999999999978,
+   "honest": -0.02699999999999997,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 29,
+   "need": 1,
+   "chance": 0.488875,
+   "gainFull": 0,
+   "diff": -0.08725,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.520875,
+   "gainFull": 0,
+   "diff": -0.006000000000000005,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 35,
+   "need": 1,
+   "chance": 0.5955,
+   "gainFull": 0,
+   "diff": -0.12187500000000001,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 18,
+   "need": 1,
+   "chance": 0.54525,
+   "gainFull": 0,
+   "diff": -0.03925000000000001,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 7,
+   "need": 1,
+   "chance": 0.52625,
+   "gainFull": 0.0010000000000000009,
+   "diff": 0.0010000000000000009,
+   "honest": -0.018000000000000016,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.540875,
+   "gainFull": 0,
+   "diff": -0.010249999999999981,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 21,
+   "need": 1,
+   "chance": 0.54575,
+   "gainFull": 0,
+   "diff": -0.02474999999999994,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 13,
+   "need": 1,
+   "chance": 0.516875,
+   "gainFull": 0,
+   "diff": -0.004375000000000018,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 8,
+   "need": 1,
+   "chance": 0.554875,
+   "gainFull": 0,
+   "diff": -0.03562500000000002,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.51025,
+   "gainFull": 0.0008750000000000702,
+   "diff": 0.0008750000000000702,
+   "honest": -0.006500000000000061,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 36,
+   "need": 1,
+   "chance": 0.65625,
+   "gainFull": 0,
+   "diff": -0.02400000000000002,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 21,
+   "need": 1,
+   "chance": 0.48125,
+   "gainFull": 0,
+   "diff": -0.010250000000000037,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 22,
+   "need": 1,
+   "chance": 0.73425,
+   "gainFull": 0,
+   "diff": -0.02774999999999994,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 24,
+   "need": 2,
+   "chance": 0.6385,
+   "gainFull": 0,
+   "diff": -0.023749999999999938,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 0,
+   "need": 1,
+   "chance": 0.496625,
+   "gainFull": 0.0031250000000000444,
+   "diff": 0.0031250000000000444,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 2,
+   "need": 1,
+   "chance": 0.503125,
+   "gainFull": 0.0004999999999999449,
+   "diff": 0.0004999999999999449,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 18,
+   "need": 1,
+   "chance": 0.5585,
+   "gainFull": 0.010624999999999996,
+   "diff": 0.010624999999999996,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 34,
+   "need": 1,
+   "chance": 0.6515,
+   "gainFull": 0,
+   "diff": -0.04325000000000001,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 7,
+   "need": 1,
+   "chance": 0.472125,
+   "gainFull": 0,
+   "diff": -0.016250000000000042,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 30,
+   "need": 1,
+   "chance": 0.513125,
+   "gainFull": 0.0598749999999999,
+   "diff": 0.0598749999999999,
+   "honest": 0.05874999999999997,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 11,
+   "need": 1,
+   "chance": 0.53625,
+   "gainFull": 0.015750000000000042,
+   "diff": 0.015750000000000042,
+   "honest": 0.02375000000000005,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 11,
+   "need": 1,
+   "chance": 0.572,
+   "gainFull": 0,
+   "diff": -0.04537499999999994,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 2,
+   "need": 1,
+   "chance": 0.486375,
+   "gainFull": 0.014874999999999972,
+   "diff": 0.014874999999999972,
+   "honest": 0.028500000000000025,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 18,
+   "need": 1,
+   "chance": 0.660875,
+   "gainFull": 0,
+   "diff": -0.012375000000000025,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 15,
+   "need": 1,
+   "chance": 0.4775,
+   "gainFull": 0,
+   "diff": -0.03937499999999999,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 26,
+   "need": 1,
+   "chance": 0.580875,
+   "gainFull": 0,
+   "diff": -0.016875000000000084,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 24,
+   "need": 2,
+   "chance": 0.579875,
+   "gainFull": 0,
+   "diff": -0.013875000000000082,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 16,
+   "need": 1,
+   "chance": 0.68325,
+   "gainFull": 0,
+   "diff": -0.11750000000000005,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 16,
+   "need": 1,
+   "chance": 0.518625,
+   "gainFull": 0,
+   "diff": -0.005624999999999991,
+   "honest": -0.014250000000000096,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 30,
+   "need": 1,
+   "chance": 0.49625,
+   "gainFull": 0,
+   "diff": -0.007500000000000007,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 27,
+   "need": 1,
+   "chance": 0.5515,
+   "gainFull": 0,
+   "diff": -0.044749999999999956,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 31,
+   "need": 1,
+   "chance": 0.497875,
+   "gainFull": 0.009124999999999994,
+   "diff": 0.009124999999999994,
+   "honest": 0.009500000000000008,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 2,
+   "need": 1,
+   "chance": 0.508875,
+   "gainFull": 0.002375000000000016,
+   "diff": 0.002375000000000016,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 22,
+   "need": 1,
+   "chance": 0.618125,
+   "gainFull": 0,
+   "diff": -0.027874999999999983,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 24,
+   "need": 1,
+   "chance": 0.553875,
+   "gainFull": 0,
+   "diff": -0.006500000000000061,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 19,
+   "need": 1,
+   "chance": 0.46525,
+   "gainFull": 0.014000000000000012,
+   "diff": 0.014000000000000012,
+   "honest": 0.023499999999999965,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 27,
+   "need": 1,
+   "chance": 0.565625,
+   "gainFull": 0,
+   "diff": -0.009624999999999995,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.53025,
+   "gainFull": 0,
+   "diff": -0.014249999999999985,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.515,
+   "gainFull": 0,
+   "diff": -0.012624999999999997,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 21,
+   "need": 1,
+   "chance": 0.56125,
+   "gainFull": 0.04049999999999998,
+   "diff": 0.04049999999999998,
+   "honest": 0.04700000000000004,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 20,
+   "need": 1,
+   "chance": 0.4985,
+   "gainFull": 0,
+   "diff": -0.014500000000000013,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 17,
+   "need": 1,
+   "chance": 0.547625,
+   "gainFull": 0,
+   "diff": -0.018750000000000044,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 32,
+   "need": 1,
+   "chance": 0.7645,
+   "gainFull": 0,
+   "diff": -0.102375,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 4,
+   "need": 1,
+   "chance": 0.551625,
+   "gainFull": 0.0011249999999999316,
+   "diff": 0.0011249999999999316,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 18,
+   "need": 1,
+   "chance": 0.537,
+   "gainFull": 0,
+   "diff": -0.004250000000000087,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 29,
+   "need": 1,
+   "chance": 0.696,
+   "gainFull": 0,
+   "diff": -0.07874999999999999,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 10,
+   "need": 1,
+   "chance": 0.55025,
+   "gainFull": 0,
+   "diff": -0.020874999999999977,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 2,
+   "need": 1,
+   "chance": 0.494375,
+   "gainFull": 0,
+   "diff": -0.010124999999999995,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 27,
+   "need": 1,
+   "chance": 0.731875,
+   "gainFull": 0,
+   "diff": -0.05537500000000006,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 4,
+   "need": 1,
+   "chance": 0.51425,
+   "gainFull": 0,
+   "diff": -0.01649999999999996,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.481625,
+   "gainFull": 0,
+   "diff": -0.013500000000000012,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.5295,
+   "gainFull": 0,
+   "diff": -0.011499999999999955,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 6,
+   "need": 1,
+   "chance": 0.488875,
+   "gainFull": 0,
+   "diff": -0.028874999999999984,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 32,
+   "need": 1,
+   "chance": 0.54125,
+   "gainFull": 0,
+   "diff": -0.01475000000000004,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 2,
+   "need": 1,
+   "chance": 0.5515,
+   "gainFull": 0,
+   "diff": -0.030000000000000027,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 33,
+   "need": 1,
+   "chance": 0.581,
+   "gainFull": 0,
+   "diff": -0.07950000000000002,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 20,
+   "need": 1,
+   "chance": 0.5175,
+   "gainFull": 0,
+   "diff": -0.035999999999999976,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 15,
+   "need": 2,
+   "chance": 0.466125,
+   "gainFull": 0,
+   "diff": -0.024375000000000036,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 28,
+   "need": 1,
+   "chance": 0.68475,
+   "gainFull": 0,
+   "diff": -0.03749999999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 4,
+   "need": 1,
+   "chance": 0.48925,
+   "gainFull": 0.004374999999999962,
+   "diff": 0.004374999999999962,
+   "honest": 0.007500000000000007,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 35,
+   "need": 1,
+   "chance": 0.4455,
+   "gainFull": 0,
+   "diff": -0.03562500000000002,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 25,
+   "need": 1,
+   "chance": 0.60275,
+   "gainFull": 0.018750000000000044,
+   "diff": 0.018750000000000044,
+   "honest": 0.020000000000000018,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.499875,
+   "gainFull": 0.0017499999999999738,
+   "diff": 0.0017499999999999738,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 8,
+   "need": 1,
+   "chance": 0.514625,
+   "gainFull": 0.012125000000000052,
+   "diff": 0.012125000000000052,
+   "honest": 0.01200000000000001,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 22,
+   "need": 1,
+   "chance": 0.45775,
+   "gainFull": 0,
+   "diff": -0.06724999999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 30,
+   "need": 1,
+   "chance": 0.540375,
+   "gainFull": 0,
+   "diff": -0.030000000000000027,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.5435,
+   "gainFull": 0.0040000000000000036,
+   "diff": 0.0040000000000000036,
+   "honest": -0.010499999999999954,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 27,
+   "need": 1,
+   "chance": 0.47325,
+   "gainFull": 0.014374999999999971,
+   "diff": 0.014374999999999971,
+   "honest": -0.0017499999999999738,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 28,
+   "need": 1,
+   "chance": 0.38525,
+   "gainFull": 0,
+   "diff": -0.074125,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 15,
+   "need": 1,
+   "chance": 0.48625,
+   "gainFull": 0.025749999999999995,
+   "diff": 0.025749999999999995,
+   "honest": 0.016000000000000014,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 23,
+   "need": 1,
+   "chance": 0.5605,
+   "gainFull": 0.01475000000000004,
+   "diff": 0.01475000000000004,
+   "honest": 0.016249999999999987,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 23,
+   "need": 1,
+   "chance": 0.524,
+   "gainFull": 0,
+   "diff": -0.012624999999999997,
+   "honest": -0.027000000000000024,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 14,
+   "need": 1,
+   "chance": 0.579125,
+   "gainFull": 0,
+   "diff": -0.000500000000000056,
+   "honest": -0.015750000000000042,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 31,
+   "need": 1,
+   "chance": 0.7555,
+   "gainFull": 0,
+   "diff": -0.03862499999999991,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 11,
+   "need": 1,
+   "chance": 0.53575,
+   "gainFull": 0,
+   "diff": -0.07474999999999993,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 10,
+   "need": 1,
+   "chance": 0.520375,
+   "gainFull": 0,
+   "diff": -0.004750000000000032,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.519125,
+   "gainFull": 0.012500000000000067,
+   "diff": 0.012500000000000067,
+   "honest": 0.007249999999999979,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 18,
+   "need": 1,
+   "chance": 0.604,
+   "gainFull": 0,
+   "diff": -0.02024999999999999,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 10,
+   "need": 1,
+   "chance": 0.52175,
+   "gainFull": 0,
+   "diff": -0.02625000000000005,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 8,
+   "need": 1,
+   "chance": 0.555625,
+   "gainFull": 0,
+   "diff": -0.022750000000000048,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 21,
+   "need": 1,
+   "chance": 0.569625,
+   "gainFull": 0,
+   "diff": -0.018500000000000072,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 37,
+   "need": 2,
+   "chance": 0.58275,
+   "gainFull": 0,
+   "diff": -0.010624999999999996,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 20,
+   "need": 1,
+   "chance": 0.531125,
+   "gainFull": 0,
+   "diff": -0.012124999999999941,
+   "honest": -0.028749999999999942,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 11,
+   "need": 1,
+   "chance": 0.542375,
+   "gainFull": 0.00024999999999997247,
+   "diff": 0.00024999999999997247,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 23,
+   "need": 1,
+   "chance": 0.584375,
+   "gainFull": 0,
+   "diff": -0.04399999999999993,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 10,
+   "need": 1,
+   "chance": 0.467125,
+   "gainFull": 0.00012499999999998623,
+   "diff": 0.00012499999999998623,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.5895,
+   "gainFull": 0,
+   "diff": -0.009624999999999995,
+   "honest": -0.02300000000000002,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 19,
+   "need": 2,
+   "chance": 0.4345,
+   "gainFull": 0,
+   "diff": 0,
+   "honest": -0.0015000000000000013,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 2,
+   "need": 1,
+   "chance": 0.47425,
+   "gainFull": 0.0017499999999999738,
+   "diff": 0.0017499999999999738,
+   "honest": -0.007500000000000007,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 18,
+   "need": 1,
+   "chance": 0.54075,
+   "gainFull": 0.008624999999999994,
+   "diff": 0.008624999999999994,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 7,
+   "need": 1,
+   "chance": 0.51925,
+   "gainFull": 0,
+   "diff": -0.0030000000000000027,
+   "honest": -0.012249999999999983,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 31,
+   "need": 2,
+   "chance": 0.621125,
+   "gainFull": 0,
+   "diff": -0.0002500000000000835,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 21,
+   "need": 1,
+   "chance": 0.505,
+   "gainFull": 0,
+   "diff": -0.0003750000000000142,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 27,
+   "need": 1,
+   "chance": 0.49175,
+   "gainFull": 0.009000000000000008,
+   "diff": 0.009000000000000008,
+   "honest": 0.014500000000000013,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 0,
+   "need": 1,
+   "chance": 0.49575,
+   "gainFull": 0,
+   "diff": -0.011750000000000038,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 24,
+   "need": 1,
+   "chance": 0.56375,
+   "gainFull": 0,
+   "diff": -0.017625000000000002,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.491,
+   "gainFull": 0,
+   "diff": -0.0015000000000000013,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 27,
+   "need": 1,
+   "chance": 0.5755,
+   "gainFull": 0,
+   "diff": -0.00924999999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 25,
+   "need": 1,
+   "chance": 0.60875,
+   "gainFull": 0,
+   "diff": -0.02124999999999999,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.4925,
+   "gainFull": 0,
+   "diff": -0.021625000000000005,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 17,
+   "need": 1,
+   "chance": 0.5275,
+   "gainFull": 0,
+   "diff": -0.012249999999999983,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 35,
+   "need": 1,
+   "chance": 0.63575,
+   "gainFull": 0,
+   "diff": -0.05775000000000008,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 31,
+   "need": 1,
+   "chance": 0.683375,
+   "gainFull": 0.0026250000000000995,
+   "diff": 0.0026250000000000995,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 6,
+   "need": 1,
+   "chance": 0.49825,
+   "gainFull": 0,
+   "diff": -0.0038750000000000173,
+   "honest": -0.010000000000000009,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.515875,
+   "gainFull": 0,
+   "diff": -0.01824999999999999,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 6,
+   "need": 1,
+   "chance": 0.5175,
+   "gainFull": 0,
+   "diff": -0.012249999999999983,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 18,
+   "need": 1,
+   "chance": 0.562625,
+   "gainFull": 0,
+   "diff": -0.009000000000000008,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.514375,
+   "gainFull": 0,
+   "diff": -0.0010000000000000009,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 18,
+   "need": 1,
+   "chance": 0.58475,
+   "gainFull": 0.00024999999999997247,
+   "diff": 0.00024999999999997247,
+   "honest": -0.007499999999999951,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 19,
+   "need": 1,
+   "chance": 0.5955,
+   "gainFull": 0,
+   "diff": -0.02475000000000005,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 8,
+   "need": 2,
+   "chance": 0.498375,
+   "gainFull": 0,
+   "diff": -0.03375,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 27,
+   "need": 1,
+   "chance": 0.562,
+   "gainFull": 0,
+   "diff": -0.013250000000000095,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 2,
+   "need": 1,
+   "chance": 0.485875,
+   "gainFull": 0,
+   "diff": -0.008500000000000008,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 29,
+   "need": 1,
+   "chance": 0.71925,
+   "gainFull": 0,
+   "diff": -0.019999999999999907,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 34,
+   "need": 1,
+   "chance": 0.76925,
+   "gainFull": 0,
+   "diff": -0.013375000000000026,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 2,
+   "need": 1,
+   "chance": 0.518875,
+   "gainFull": 0.001875000000000071,
+   "diff": 0.001875000000000071,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 32,
+   "need": 1,
+   "chance": 0.4925,
+   "gainFull": 0,
+   "diff": -0.02975,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 25,
+   "need": 1,
+   "chance": 0.535125,
+   "gainFull": 0.010624999999999996,
+   "diff": 0.010624999999999996,
+   "honest": 0.003249999999999975,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 25,
+   "need": 2,
+   "chance": 0.54775,
+   "gainFull": 0,
+   "diff": -0.019999999999999907,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 6,
+   "need": 1,
+   "chance": 0.541,
+   "gainFull": 0.0017499999999999183,
+   "diff": 0.0017499999999999183,
+   "honest": -0.0020000000000000018,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 12,
+   "need": 2,
+   "chance": 0.534625,
+   "gainFull": 0,
+   "diff": 0,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 21,
+   "need": 1,
+   "chance": 0.70475,
+   "gainFull": 0,
+   "diff": -0.020499999999999963,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 10,
+   "need": 1,
+   "chance": 0.457625,
+   "gainFull": 0,
+   "diff": -0.035999999999999976,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 4,
+   "need": 1,
+   "chance": 0.542625,
+   "gainFull": 0,
+   "diff": -0.03212500000000007,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 29,
+   "need": 1,
+   "chance": 0.56175,
+   "gainFull": 0.0025000000000000577,
+   "diff": 0.0025000000000000577,
+   "honest": -0.0045000000000000595,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 2,
+   "chance": 0.559875,
+   "gainFull": 0,
+   "diff": -0.005874999999999964,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 13,
+   "need": 1,
+   "chance": 0.530375,
+   "gainFull": 0,
+   "diff": -0.0006249999999999867,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 15,
+   "need": 1,
+   "chance": 0.496,
+   "gainFull": 0,
+   "diff": -0.0030000000000000027,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 18,
+   "need": 1,
+   "chance": 0.564375,
+   "gainFull": 0,
+   "diff": -0.016124999999999945,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 10,
+   "need": 1,
+   "chance": 0.5635,
+   "gainFull": 0,
+   "diff": -0.03474999999999995,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 25,
+   "need": 1,
+   "chance": 0.53525,
+   "gainFull": 0,
+   "diff": -0.00275000000000003,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 33,
+   "need": 1,
+   "chance": 0.555,
+   "gainFull": 0,
+   "diff": -0.03750000000000009,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 33,
+   "need": 1,
+   "chance": 0.58075,
+   "gainFull": 0,
+   "diff": -0.03374999999999995,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.5215,
+   "gainFull": 0,
+   "diff": -0.023749999999999938,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 4,
+   "need": 1,
+   "chance": 0.51,
+   "gainFull": 0.0010000000000000009,
+   "diff": 0.0010000000000000009,
+   "honest": 0.0012499999999999734,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 35,
+   "need": 2,
+   "chance": 0.50875,
+   "gainFull": 0,
+   "diff": -0.019250000000000045,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 33,
+   "need": 1,
+   "chance": 0.60875,
+   "gainFull": 0,
+   "diff": -0.05874999999999997,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 30,
+   "need": 1,
+   "chance": 0.619375,
+   "gainFull": 0.007874999999999965,
+   "diff": 0.007874999999999965,
+   "honest": 0.00824999999999998,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 13,
+   "need": 1,
+   "chance": 0.53725,
+   "gainFull": 0,
+   "diff": -0.025375000000000036,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 39,
+   "need": 1,
+   "chance": 0.56275,
+   "gainFull": 0.009375000000000022,
+   "diff": 0.009375000000000022,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 25,
+   "need": 1,
+   "chance": 0.5425,
+   "gainFull": 0,
+   "diff": -0.009624999999999995,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 20,
+   "need": 1,
+   "chance": 0.573,
+   "gainFull": 0,
+   "diff": -0.03649999999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 2,
+   "need": 1,
+   "chance": 0.502,
+   "gainFull": 0,
+   "diff": -0.023249999999999993,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 26,
+   "need": 1,
+   "chance": 0.605375,
+   "gainFull": 0,
+   "diff": -0.02112499999999995,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 11,
+   "need": 1,
+   "chance": 0.565,
+   "gainFull": 0,
+   "diff": -0.023249999999999993,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 6,
+   "need": 1,
+   "chance": 0.44725,
+   "gainFull": 0.004625000000000046,
+   "diff": 0.004625000000000046,
+   "honest": -0.014749999999999985,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 24,
+   "need": 1,
+   "chance": 0.47125,
+   "gainFull": 0.006000000000000005,
+   "diff": 0.006000000000000005,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 22,
+   "need": 1,
+   "chance": 0.72325,
+   "gainFull": 0,
+   "diff": -0.156875,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.52875,
+   "gainFull": 0.010874999999999968,
+   "diff": 0.010874999999999968,
+   "honest": 0.019500000000000073,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 17,
+   "need": 1,
+   "chance": 0.5335,
+   "gainFull": 0,
+   "diff": -0.006749999999999923,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 5,
+   "need": 1,
+   "chance": 0.51625,
+   "gainFull": 0,
+   "diff": -0.012750000000000039,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 18,
+   "need": 1,
+   "chance": 0.567125,
+   "gainFull": 0,
+   "diff": -0.026375000000000037,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 11,
+   "need": 1,
+   "chance": 0.49875,
+   "gainFull": 0,
+   "diff": -0.010000000000000009,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 18,
+   "need": 1,
+   "chance": 0.65675,
+   "gainFull": 0,
+   "diff": -0.01012499999999994,
+   "honest": -0.02124999999999999,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.550625,
+   "gainFull": 0,
+   "diff": -0.005375000000000019,
+   "honest": -0.011750000000000038,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 24,
+   "need": 1,
+   "chance": 0.594375,
+   "gainFull": 0,
+   "diff": -0.03662500000000002,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 13,
+   "need": 1,
+   "chance": 0.541375,
+   "gainFull": 0,
+   "diff": -0.011125000000000052,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 36,
+   "need": 1,
+   "chance": 0.619,
+   "gainFull": 0,
+   "diff": -0.03125,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 37,
+   "need": 1,
+   "chance": 0.58925,
+   "gainFull": 0,
+   "diff": -0.03700000000000003,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 4,
+   "need": 1,
+   "chance": 0.501625,
+   "gainFull": 0,
+   "diff": -0.01749999999999996,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 14,
+   "need": 1,
+   "chance": 0.63875,
+   "gainFull": 0.0022499999999999742,
+   "diff": 0.0022499999999999742,
+   "honest": -0.006000000000000005,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 32,
+   "need": 1,
+   "chance": 0.617125,
+   "gainFull": 0,
+   "diff": -0.016125000000000056,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.510625,
+   "gainFull": 0.004375000000000018,
+   "diff": 0.004375000000000018,
+   "honest": -0.0017500000000000293,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 19,
+   "need": 1,
+   "chance": 0.53225,
+   "gainFull": 0,
+   "diff": -0.02675000000000005,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 31,
+   "need": 1,
+   "chance": 0.5685,
+   "gainFull": 0.007874999999999965,
+   "diff": 0.007874999999999965,
+   "honest": 0.014249999999999985,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 0,
+   "need": 1,
+   "chance": 0.510125,
+   "gainFull": 0,
+   "diff": -0.03062500000000007,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.49575,
+   "gainFull": 0,
+   "diff": -0.02150000000000002,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.52375,
+   "gainFull": 0,
+   "diff": -0.015250000000000097,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.52,
+   "gainFull": 0,
+   "diff": -0.064,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 25,
+   "need": 1,
+   "chance": 1,
+   "gainFull": 0,
+   "diff": -0.3295,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 26,
+   "need": 1,
+   "chance": 0.548875,
+   "gainFull": 0,
+   "diff": -0.02575000000000005,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.5235,
+   "gainFull": 0,
+   "diff": -0.018625000000000003,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 30,
+   "need": 1,
+   "chance": 0.7115,
+   "gainFull": 0,
+   "diff": -0.003875000000000073,
+   "honest": -0.011499999999999955,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 11,
+   "need": 1,
+   "chance": 0.54225,
+   "gainFull": 0.00462499999999999,
+   "diff": 0.00462499999999999,
+   "honest": 0.005749999999999922,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 4,
+   "need": 1,
+   "chance": 0.525375,
+   "gainFull": 0,
+   "diff": -0.017625000000000002,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.503875,
+   "gainFull": 0,
+   "diff": -0.012124999999999941,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 34,
+   "need": 1,
+   "chance": 0.5335,
+   "gainFull": 0.025500000000000078,
+   "diff": 0.025500000000000078,
+   "honest": 0.0192500000000001,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 16,
+   "need": 1,
+   "chance": 0.7525,
+   "gainFull": 0,
+   "diff": -0.00824999999999998,
+   "honest": -0.025000000000000022,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.537625,
+   "gainFull": 0,
+   "diff": -0.017000000000000015,
+   "honest": -0.03874999999999995,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.516,
+   "gainFull": 0,
+   "diff": -0.02862500000000001,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 10,
+   "need": 1,
+   "chance": 0.532,
+   "gainFull": 0,
+   "diff": -0.006750000000000034,
+   "honest": -0.01924999999999999,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 18,
+   "need": 1,
+   "chance": 0.601,
+   "gainFull": 0.005624999999999991,
+   "diff": 0.005624999999999991,
+   "honest": 0.00374999999999992,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 35,
+   "need": 1,
+   "chance": 0.589,
+   "gainFull": 0,
+   "diff": -0.013374999999999915,
+   "honest": -0.03325,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.4965,
+   "gainFull": 0.007250000000000034,
+   "diff": 0.007250000000000034,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 21,
+   "need": 1,
+   "chance": 0.722,
+   "gainFull": 0,
+   "diff": -0.11399999999999999,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 36,
+   "need": 1,
+   "chance": 0.69225,
+   "gainFull": 0.028749999999999942,
+   "diff": 0.028749999999999942,
+   "honest": 0.026000000000000023,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 16,
+   "need": 2,
+   "chance": 0.562,
+   "gainFull": 0,
+   "diff": -0.02662500000000001,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 20,
+   "need": 1,
+   "chance": 0.58525,
+   "gainFull": 0,
+   "diff": -0.022250000000000103,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 17,
+   "need": 1,
+   "chance": 0.5575,
+   "gainFull": 0.0022499999999999742,
+   "diff": 0.0022499999999999742,
+   "honest": -0.004749999999999921,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 36,
+   "need": 1,
+   "chance": 0.499375,
+   "gainFull": 0,
+   "diff": -0.02300000000000002,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 28,
+   "need": 1,
+   "chance": 0.54425,
+   "gainFull": 0,
+   "diff": -0.012249999999999983,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 16,
+   "need": 1,
+   "chance": 0.507,
+   "gainFull": 0,
+   "diff": -0.015749999999999986,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 13,
+   "need": 1,
+   "chance": 0.448625,
+   "gainFull": 0,
+   "diff": -0.019625000000000004,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 15,
+   "need": 1,
+   "chance": 0.426625,
+   "gainFull": 0.04187500000000005,
+   "diff": 0.04187500000000005,
+   "honest": 0.03375,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 21,
+   "need": 1,
+   "chance": 0.716375,
+   "gainFull": 0,
+   "diff": -0.030124999999999957,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.588625,
+   "gainFull": 0,
+   "diff": -0.015999999999999903,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 40,
+   "need": 1,
+   "chance": 0.6855,
+   "gainFull": 0,
+   "diff": -0.012249999999999983,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 13,
+   "need": 1,
+   "chance": 0.511625,
+   "gainFull": 0,
+   "diff": -0.009000000000000008,
+   "honest": -0.02724999999999994,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 17,
+   "need": 1,
+   "chance": 0.50175,
+   "gainFull": 0,
+   "diff": -0.0002500000000000835,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 26,
+   "need": 1,
+   "chance": 0.57475,
+   "gainFull": 0.012624999999999997,
+   "diff": 0.012624999999999997,
+   "honest": 0.02024999999999999,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 16,
+   "need": 1,
+   "chance": 0.5415,
+   "gainFull": 0,
+   "diff": -0.008750000000000036,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 15,
+   "need": 1,
+   "chance": 0.52575,
+   "gainFull": 0,
+   "diff": -0.012750000000000039,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 11,
+   "need": 1,
+   "chance": 0.523,
+   "gainFull": 0,
+   "diff": -0.013249999999999984,
+   "honest": -0.030500000000000027,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 8,
+   "need": 1,
+   "chance": 0.53975,
+   "gainFull": 0,
+   "diff": -0.004249999999999976,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 15,
+   "need": 1,
+   "chance": 0.49375,
+   "gainFull": 0,
+   "diff": -0.0021250000000000435,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 5,
+   "need": 1,
+   "chance": 0.5175,
+   "gainFull": 0,
+   "diff": -0.00012499999999993072,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 17,
+   "need": 1,
+   "chance": 0.547625,
+   "gainFull": 0,
+   "diff": -0.017125000000000057,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 16,
+   "need": 1,
+   "chance": 0.542,
+   "gainFull": 0,
+   "diff": -0.013125000000000053,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.5125,
+   "gainFull": 0,
+   "diff": -0.018749999999999933,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 18,
+   "need": 1,
+   "chance": 0.5625,
+   "gainFull": 0.058374999999999955,
+   "diff": 0.058374999999999955,
+   "honest": 0.05600000000000005,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 6,
+   "need": 1,
+   "chance": 0.49925,
+   "gainFull": 0.003500000000000003,
+   "diff": 0.003500000000000003,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 26,
+   "need": 1,
+   "chance": 0.565375,
+   "gainFull": 0,
+   "diff": -0.014874999999999972,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 6,
+   "need": 1,
+   "chance": 0.5525,
+   "gainFull": 0,
+   "diff": -0.014874999999999972,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 7,
+   "need": 1,
+   "chance": 0.513625,
+   "gainFull": 0,
+   "diff": -0.010375000000000023,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 21,
+   "need": 1,
+   "chance": 0.47725,
+   "gainFull": 0,
+   "diff": -0.006750000000000034,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 24,
+   "need": 1,
+   "chance": 0.46275,
+   "gainFull": 0,
+   "diff": -0.0040000000000000036,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 29,
+   "need": 1,
+   "chance": 0.64925,
+   "gainFull": 0,
+   "diff": -0.03925000000000001,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 27,
+   "need": 1,
+   "chance": 0.6755,
+   "gainFull": 0,
+   "diff": -0.08050000000000002,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 6,
+   "need": 1,
+   "chance": 0.51375,
+   "gainFull": 0,
+   "diff": -0.006624999999999992,
+   "honest": -0.022249999999999992,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 23,
+   "need": 1,
+   "chance": 0.502,
+   "gainFull": 0,
+   "diff": -0.019625000000000004,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 7,
+   "need": 1,
+   "chance": 0.46075,
+   "gainFull": 0,
+   "diff": -0.0017499999999999738,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 16,
+   "need": 1,
+   "chance": 0.52325,
+   "gainFull": 0,
+   "diff": -0.02662500000000001,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 36,
+   "need": 1,
+   "chance": 0.55925,
+   "gainFull": 0,
+   "diff": -0.013249999999999984,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 22,
+   "need": 1,
+   "chance": 0.59125,
+   "gainFull": 0,
+   "diff": -0.0737500000000001,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 28,
+   "need": 1,
+   "chance": 0.58175,
+   "gainFull": 0,
+   "diff": -0.005375000000000019,
+   "honest": -0.016249999999999987,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 8,
+   "need": 1,
+   "chance": 0.524375,
+   "gainFull": 0,
+   "diff": -0.009500000000000064,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 13,
+   "need": 1,
+   "chance": 0.457875,
+   "gainFull": 0.022625000000000006,
+   "diff": 0.022625000000000006,
+   "honest": 0.036250000000000004,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 24,
+   "need": 1,
+   "chance": 0.5445,
+   "gainFull": 0,
+   "diff": -0.01574999999999993,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 26,
+   "need": 1,
+   "chance": 0.5155,
+   "gainFull": 0.001375000000000015,
+   "diff": 0.001375000000000015,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 26,
+   "need": 2,
+   "chance": 0.4695,
+   "gainFull": 0.0015000000000000013,
+   "diff": 0.0015000000000000013,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 38,
+   "need": 1,
+   "chance": 0.45075,
+   "gainFull": 0,
+   "diff": -0.07974999999999999,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 33,
+   "need": 1,
+   "chance": 0.55375,
+   "gainFull": 0,
+   "diff": -0.01474999999999993,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 19,
+   "need": 1,
+   "chance": 0.5475,
+   "gainFull": 0,
+   "diff": -0.017749999999999932,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.54575,
+   "gainFull": 0,
+   "diff": -0.004749999999999921,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 24,
+   "need": 1,
+   "chance": 0.644625,
+   "gainFull": 0,
+   "diff": -0.03237500000000004,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 14,
+   "need": 1,
+   "chance": 0.5015,
+   "gainFull": 0.029000000000000026,
+   "diff": 0.029000000000000026,
+   "honest": 0.04225000000000001,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 5,
+   "need": 1,
+   "chance": 0.55,
+   "gainFull": 0,
+   "diff": -0.007500000000000062,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 10,
+   "need": 1,
+   "chance": 0.520375,
+   "gainFull": 0.010874999999999968,
+   "diff": 0.010874999999999968,
+   "honest": 0.013499999999999956,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 7,
+   "need": 1,
+   "chance": 0.46375,
+   "gainFull": 0.02537499999999998,
+   "diff": 0.02537499999999998,
+   "honest": 0.02375000000000005,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 22,
+   "need": 1,
+   "chance": 0.56825,
+   "gainFull": 0,
+   "diff": -0.006750000000000034,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 22,
+   "need": 1,
+   "chance": 0.79725,
+   "gainFull": 0,
+   "diff": -0.02575000000000005,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 29,
+   "need": 1,
+   "chance": 0.66875,
+   "gainFull": 0,
+   "diff": -0.01824999999999999,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 15,
+   "need": 1,
+   "chance": 0.594125,
+   "gainFull": 0,
+   "diff": -0.00187499999999996,
+   "honest": -0.01375000000000004,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.53625,
+   "gainFull": 0,
+   "diff": -0.03300000000000003,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 20,
+   "need": 1,
+   "chance": 0.637375,
+   "gainFull": 0,
+   "diff": -0.02112500000000006,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 8,
+   "need": 1,
+   "chance": 0.51075,
+   "gainFull": 0.006749999999999923,
+   "diff": 0.006749999999999923,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 4,
+   "need": 1,
+   "chance": 0.568625,
+   "gainFull": 0.004124999999999934,
+   "diff": 0.004124999999999934,
+   "honest": 0.007000000000000006,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 4,
+   "need": 1,
+   "chance": 0.528125,
+   "gainFull": 0,
+   "diff": -0.020625000000000004,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 14,
+   "need": 1,
+   "chance": 0.56375,
+   "gainFull": 0,
+   "diff": -0.0012499999999999734,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.513875,
+   "gainFull": 0,
+   "diff": -0.020874999999999977,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.572375,
+   "gainFull": 0,
+   "diff": -0.006124999999999936,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.541,
+   "gainFull": 0,
+   "diff": -0.025249999999999995,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 27,
+   "need": 1,
+   "chance": 0.59225,
+   "gainFull": 0,
+   "diff": -0.017000000000000015,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 31,
+   "need": 2,
+   "chance": 0.5725,
+   "gainFull": 0.00024999999999997247,
+   "diff": 0.00024999999999997247,
+   "honest": 0,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 8,
+   "need": 1,
+   "chance": 0.4925,
+   "gainFull": 0,
+   "diff": -0.006000000000000005,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.518,
+   "gainFull": 0,
+   "diff": -0.013000000000000012,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 14,
+   "need": 1,
+   "chance": 0.561625,
+   "gainFull": 0,
+   "diff": -0.004125000000000045,
+   "honest": -0.015499999999999958,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 2,
+   "need": 1,
+   "chance": 0.513625,
+   "gainFull": 0,
+   "diff": -0.024500000000000022,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 33,
+   "need": 1,
+   "chance": 0.541875,
+   "gainFull": 0.022750000000000048,
+   "diff": 0.022750000000000048,
+   "honest": 0.03249999999999997,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 11,
+   "need": 1,
+   "chance": 0.530875,
+   "gainFull": 0,
+   "diff": -0.02287499999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 4,
+   "need": 1,
+   "chance": 0.511125,
+   "gainFull": 0,
+   "diff": -0.0036250000000001004,
+   "honest": -0.007499999999999951,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 26,
+   "need": 1,
+   "chance": 0.471375,
+   "gainFull": 0,
+   "diff": -0.014624999999999999,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.52925,
+   "gainFull": 0,
+   "diff": -0.008750000000000036,
+   "honest": -0.024500000000000077,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 21,
+   "need": 1,
+   "chance": 0.60725,
+   "gainFull": 0,
+   "diff": -0.050124999999999975,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 34,
+   "need": 1,
+   "chance": 0.57775,
+   "gainFull": 0,
+   "diff": -0.0040000000000000036,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 23,
+   "need": 1,
+   "chance": 0.8675,
+   "gainFull": 0,
+   "diff": -0.0050000000000000044,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 19,
+   "need": 1,
+   "chance": 0.55525,
+   "gainFull": 0,
+   "diff": -0.00024999999999997247,
+   "honest": -0.006500000000000061,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 21,
+   "need": 1,
+   "chance": 0.686,
+   "gainFull": 0,
+   "diff": -0.1282500000000001,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 39,
+   "need": 1,
+   "chance": 0.75075,
+   "gainFull": 0,
+   "diff": -0.03649999999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.51125,
+   "gainFull": 0,
+   "diff": -0.00924999999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 23,
+   "need": 1,
+   "chance": 0.6125,
+   "gainFull": 0,
+   "diff": -0.07862500000000006,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 11,
+   "need": 1,
+   "chance": 0.5835,
+   "gainFull": 0,
+   "diff": -0.017000000000000015,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 21,
+   "need": 1,
+   "chance": 0.46925,
+   "gainFull": 0.007249999999999979,
+   "diff": 0.007249999999999979,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.5265,
+   "gainFull": 0,
+   "diff": -0.020000000000000018,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.521375,
+   "gainFull": 0,
+   "diff": -0.019750000000000045,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 23,
+   "need": 1,
+   "chance": 0.58125,
+   "gainFull": 0,
+   "diff": -0.0002500000000000835,
+   "honest": -0.0010000000000000009,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 25,
+   "need": 2,
+   "chance": 0.52925,
+   "gainFull": 0,
+   "diff": -0.027750000000000052,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 31,
+   "need": 1,
+   "chance": 0.6265,
+   "gainFull": 0,
+   "diff": -0.016124999999999945,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 8,
+   "need": 1,
+   "chance": 0.588375,
+   "gainFull": 0,
+   "diff": -0.016124999999999945,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 34,
+   "need": 1,
+   "chance": 0.59475,
+   "gainFull": 0,
+   "diff": -0.022750000000000048,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 34,
+   "need": 1,
+   "chance": 0.552875,
+   "gainFull": 0,
+   "diff": -0.039124999999999965,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 34,
+   "need": 1,
+   "chance": 0.50975,
+   "gainFull": 0,
+   "diff": -0.0012500000000000844,
+   "honest": -0.007000000000000006,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 29,
+   "need": 1,
+   "chance": 0.76025,
+   "gainFull": 0,
+   "diff": -0.04949999999999999,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 17,
+   "need": 1,
+   "chance": 0.54,
+   "gainFull": 0,
+   "diff": -0.013500000000000068,
+   "honest": -0.030000000000000027,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 17,
+   "need": 1,
+   "chance": 0.54225,
+   "gainFull": 0,
+   "diff": -0.02100000000000002,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 25,
+   "need": 1,
+   "chance": 0.7485,
+   "gainFull": 0,
+   "diff": -0.11875000000000002,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.4645,
+   "gainFull": 0,
+   "diff": -0.012500000000000011,
+   "honest": -0.025999999999999968,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.5595,
+   "gainFull": 0,
+   "diff": -0.02012499999999995,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.520375,
+   "gainFull": 0,
+   "diff": -0.003875000000000073,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 16,
+   "need": 1,
+   "chance": 0.554375,
+   "gainFull": 0,
+   "diff": -0.019749999999999934,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.60825,
+   "gainFull": 0.055499999999999994,
+   "diff": 0.055499999999999994,
+   "honest": 0.04800000000000004,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 17,
+   "need": 2,
+   "chance": 0.538375,
+   "gainFull": 0,
+   "diff": -0.014000000000000012,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 21,
+   "need": 1,
+   "chance": 0.5255,
+   "gainFull": 0,
+   "diff": -0.02300000000000002,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 33,
+   "need": 1,
+   "chance": 0.578,
+   "gainFull": 0,
+   "diff": -0.08337499999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 31,
+   "need": 1,
+   "chance": 0.544375,
+   "gainFull": 0,
+   "diff": -0.01012500000000005,
+   "honest": -0.02475000000000005,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 17,
+   "need": 1,
+   "chance": 0.556375,
+   "gainFull": 0,
+   "diff": -0.008749999999999925,
+   "honest": -0.025499999999999967,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 7,
+   "need": 1,
+   "chance": 0.522125,
+   "gainFull": 0,
+   "diff": -0.00024999999999997247,
+   "honest": -0.013250000000000095,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 25,
+   "need": 1,
+   "chance": 0.467625,
+   "gainFull": 0.009374999999999967,
+   "diff": 0.009374999999999967,
+   "honest": -0.011499999999999955,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 17,
+   "need": 2,
+   "chance": 0.54175,
+   "gainFull": 0,
+   "diff": 0,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 18,
+   "need": 1,
+   "chance": 0.411375,
+   "gainFull": 0,
+   "diff": -0.02437499999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 27,
+   "need": 1,
+   "chance": 0.525,
+   "gainFull": 0,
+   "diff": -0.035250000000000004,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.481125,
+   "gainFull": 0.0011249999999999871,
+   "diff": 0.0011249999999999871,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 19,
+   "need": 1,
+   "chance": 0.59525,
+   "gainFull": 0,
+   "diff": -0.03624999999999989,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.504625,
+   "gainFull": 0.011499999999999955,
+   "diff": 0.011499999999999955,
+   "honest": 0.012750000000000039,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.571,
+   "gainFull": 0,
+   "diff": -0.03199999999999992,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 19,
+   "need": 1,
+   "chance": 0.59175,
+   "gainFull": 0,
+   "diff": -0.04225000000000001,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 5,
+   "need": 1,
+   "chance": 0.510375,
+   "gainFull": 0,
+   "diff": -0.0011250000000000426,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.486125,
+   "gainFull": 0.00687500000000002,
+   "diff": 0.00687500000000002,
+   "honest": -0.0032500000000000306,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 4,
+   "need": 1,
+   "chance": 0.43275,
+   "gainFull": 0.006374999999999964,
+   "diff": 0.006374999999999964,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 8,
+   "need": 1,
+   "chance": 0.48625,
+   "gainFull": 0,
+   "diff": -0.01200000000000001,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 25,
+   "need": 1,
+   "chance": 0.599,
+   "gainFull": 0,
+   "diff": -0.029124999999999956,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.513875,
+   "gainFull": 0,
+   "diff": -0.0024999999999999467,
+   "honest": -0.015499999999999958,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 22,
+   "need": 2,
+   "chance": 0.52225,
+   "gainFull": 0,
+   "diff": -0.010375000000000023,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 10,
+   "need": 1,
+   "chance": 0.5145,
+   "gainFull": 0,
+   "diff": -0.012124999999999941,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 0,
+   "need": 1,
+   "chance": 0.51675,
+   "gainFull": 0.016625,
+   "diff": 0.016625,
+   "honest": 0.01849999999999996,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 35,
+   "need": 1,
+   "chance": 0.5005,
+   "gainFull": 0,
+   "diff": -0.006749999999999923,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.531,
+   "gainFull": 0.0004999999999999449,
+   "diff": 0.0004999999999999449,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 15,
+   "need": 1,
+   "chance": 0.554,
+   "gainFull": 0,
+   "diff": -0.0328750000000001,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 17,
+   "need": 1,
+   "chance": 0.60325,
+   "gainFull": 0,
+   "diff": -0.029874999999999985,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 19,
+   "need": 1,
+   "chance": 0.596875,
+   "gainFull": 0,
+   "diff": -0.015000000000000013,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 30,
+   "need": 1,
+   "chance": 0.545625,
+   "gainFull": 0,
+   "diff": -0.021750000000000047,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 16,
+   "need": 1,
+   "chance": 0.550625,
+   "gainFull": 0,
+   "diff": -0.0035000000000000586,
+   "honest": -0.016249999999999987,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 15,
+   "need": 1,
+   "chance": 0.4565,
+   "gainFull": 0,
+   "diff": -0.0071249999999999925,
+   "honest": -0.018750000000000044,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 19,
+   "need": 2,
+   "chance": 0.59775,
+   "gainFull": 0,
+   "diff": -0.018000000000000016,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 6,
+   "need": 1,
+   "chance": 0.515375,
+   "gainFull": 0.013499999999999956,
+   "diff": 0.013499999999999956,
+   "honest": 0.008000000000000007,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 30,
+   "need": 1,
+   "chance": 0.6725,
+   "gainFull": 0,
+   "diff": -0.021499999999999964,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 34,
+   "need": 2,
+   "chance": 0.55,
+   "gainFull": 0.00024999999999997247,
+   "diff": 0.00024999999999997247,
+   "honest": -0.0014999999999999458,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.6575,
+   "gainFull": 0,
+   "diff": -0.034499999999999975,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 18,
+   "need": 1,
+   "chance": 0.3695,
+   "gainFull": 0.0028750000000000164,
+   "diff": 0.0028750000000000164,
+   "honest": -0.01200000000000001,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 15,
+   "need": 1,
+   "chance": 0.53525,
+   "gainFull": 0.01100000000000001,
+   "diff": 0.01100000000000001,
+   "honest": -0.010500000000000065,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 15,
+   "need": 1,
+   "chance": 0.509,
+   "gainFull": 0,
+   "diff": -0.019000000000000017,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 33,
+   "need": 1,
+   "chance": 0.57325,
+   "gainFull": 0,
+   "diff": -0.009000000000000008,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 32,
+   "need": 1,
+   "chance": 0.496625,
+   "gainFull": 0,
+   "diff": -0.0012499999999999734,
+   "honest": -0.014499999999999957,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.503625,
+   "gainFull": 0,
+   "diff": -0.008874999999999966,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 6,
+   "need": 1,
+   "chance": 0.5035,
+   "gainFull": 0,
+   "diff": -0.009124999999999939,
+   "honest": -0.026249999999999996,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 23,
+   "need": 1,
+   "chance": 0.558375,
+   "gainFull": 0,
+   "diff": -0.023749999999999938,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 8,
+   "need": 1,
+   "chance": 0.537375,
+   "gainFull": 0,
+   "diff": -0.005625000000000102,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 17,
+   "need": 1,
+   "chance": 0.583375,
+   "gainFull": 0,
+   "diff": -0.07474999999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.4865,
+   "gainFull": 0,
+   "diff": -0.0015000000000000013,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 14,
+   "need": 1,
+   "chance": 0.504375,
+   "gainFull": 0.0063750000000000195,
+   "diff": 0.0063750000000000195,
+   "honest": -0.006500000000000061,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 4,
+   "need": 1,
+   "chance": 0.5485,
+   "gainFull": 0,
+   "diff": -0.007124999999999937,
+   "honest": -0.017000000000000015,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 26,
+   "need": 2,
+   "chance": 0.427,
+   "gainFull": 0,
+   "diff": -0.010000000000000009,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 22,
+   "need": 1,
+   "chance": 0.6495,
+   "gainFull": 0.0010000000000000009,
+   "diff": 0.0010000000000000009,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 33,
+   "need": 1,
+   "chance": 0.587875,
+   "gainFull": 0,
+   "diff": -0.0050000000000000044,
+   "honest": -0.010750000000000037,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 26,
+   "need": 1,
+   "chance": 0.5495,
+   "gainFull": 0,
+   "diff": -0.00275000000000003,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 30,
+   "need": 1,
+   "chance": 0.527,
+   "gainFull": 0.018124999999999947,
+   "diff": 0.018124999999999947,
+   "honest": 0.02475000000000005,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 19,
+   "need": 1,
+   "chance": 0.572375,
+   "gainFull": 0,
+   "diff": -0.02400000000000002,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 24,
+   "need": 1,
+   "chance": 0.611375,
+   "gainFull": 0,
+   "diff": -0.02575000000000005,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 16,
+   "need": 1,
+   "chance": 0.64825,
+   "gainFull": 0,
+   "diff": -0.036250000000000004,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 30,
+   "need": 1,
+   "chance": 0.57975,
+   "gainFull": 0,
+   "diff": -0.016625,
+   "honest": -0.03399999999999992,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 23,
+   "need": 1,
+   "chance": 0.627,
+   "gainFull": 0,
+   "diff": -0.024249999999999994,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 2,
+   "need": 1,
+   "chance": 0.491625,
+   "gainFull": 0,
+   "diff": -0.007999999999999952,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 25,
+   "need": 1,
+   "chance": 0.612375,
+   "gainFull": 0,
+   "diff": -0.011499999999999955,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 20,
+   "need": 1,
+   "chance": 0.51575,
+   "gainFull": 0.02474999999999994,
+   "diff": 0.02474999999999994,
+   "honest": 0.03149999999999997,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 2,
+   "need": 1,
+   "chance": 0.549625,
+   "gainFull": 0,
+   "diff": -0.031000000000000028,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 25,
+   "need": 2,
+   "chance": 0.527,
+   "gainFull": 0.00024999999999997247,
+   "diff": 0.00024999999999997247,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 6,
+   "need": 1,
+   "chance": 0.51775,
+   "gainFull": 0.015249999999999986,
+   "diff": 0.015249999999999986,
+   "honest": 0.022500000000000075,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.491375,
+   "gainFull": 0,
+   "diff": -0.01200000000000001,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.517875,
+   "gainFull": 0.00924999999999998,
+   "diff": 0.00924999999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 30,
+   "need": 1,
+   "chance": 0.61525,
+   "gainFull": 0.0025000000000000577,
+   "diff": 0.0025000000000000577,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.51475,
+   "gainFull": 0.00012499999999993072,
+   "diff": 0.00012499999999993072,
+   "honest": -0.006749999999999923,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 11,
+   "need": 1,
+   "chance": 0.5495,
+   "gainFull": 0,
+   "diff": -0.021375000000000033,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 29,
+   "need": 1,
+   "chance": 0.6075,
+   "gainFull": 0,
+   "diff": -0.03475000000000006,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.54575,
+   "gainFull": 0,
+   "diff": -0.017249999999999988,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 17,
+   "need": 1,
+   "chance": 0.520875,
+   "gainFull": 0,
+   "diff": -0.0016249999999999876,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 6,
+   "need": 1,
+   "chance": 0.51025,
+   "gainFull": 0,
+   "diff": -0.01899999999999996,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 26,
+   "need": 1,
+   "chance": 0.53475,
+   "gainFull": 0,
+   "diff": -0.013124999999999942,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 27,
+   "need": 1,
+   "chance": 0.46,
+   "gainFull": 0,
+   "diff": -0.037250000000000005,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 20,
+   "need": 1,
+   "chance": 0.79025,
+   "gainFull": 0,
+   "diff": -0.013000000000000012,
+   "honest": -0.027000000000000024,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 14,
+   "need": 1,
+   "chance": 0.52425,
+   "gainFull": 0,
+   "diff": -0.019750000000000045,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 6,
+   "need": 1,
+   "chance": 0.505625,
+   "gainFull": 0,
+   "diff": -0.007624999999999993,
+   "honest": -0.01574999999999993,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 10,
+   "need": 1,
+   "chance": 0.44475,
+   "gainFull": 0,
+   "diff": -0.014999999999999958,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 16,
+   "need": 1,
+   "chance": 0.506875,
+   "gainFull": 0.0003750000000000142,
+   "diff": 0.0003750000000000142,
+   "honest": -0.0017500000000000293,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 19,
+   "need": 1,
+   "chance": 0.580125,
+   "gainFull": 0,
+   "diff": -0.019750000000000045,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 8,
+   "need": 1,
+   "chance": 0.430875,
+   "gainFull": 0.007249999999999979,
+   "diff": 0.007249999999999979,
+   "honest": 0.0020000000000000018,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 23,
+   "need": 1,
+   "chance": 0.54,
+   "gainFull": 0,
+   "diff": -0.06362500000000004,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.549,
+   "gainFull": 0.019124999999999948,
+   "diff": 0.019124999999999948,
+   "honest": 0.03749999999999998,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.499875,
+   "gainFull": 0,
+   "diff": -0.0010000000000000009,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 32,
+   "need": 1,
+   "chance": 0.8205,
+   "gainFull": 0,
+   "diff": -0.23099999999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 5,
+   "need": 1,
+   "chance": 0.520625,
+   "gainFull": 0.0063750000000000195,
+   "diff": 0.0063750000000000195,
+   "honest": 0.011249999999999982,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 29,
+   "need": 1,
+   "chance": 0.621625,
+   "gainFull": 0.040124999999999966,
+   "diff": 0.040124999999999966,
+   "honest": 0.035250000000000004,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 29,
+   "need": 1,
+   "chance": 0.573375,
+   "gainFull": 0,
+   "diff": -0.010749999999999926,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 28,
+   "need": 1,
+   "chance": 0.679875,
+   "gainFull": 0,
+   "diff": -0.015375000000000028,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 6,
+   "need": 1,
+   "chance": 0.510625,
+   "gainFull": 0,
+   "diff": -0.005249999999999977,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 15,
+   "need": 1,
+   "chance": 0.498875,
+   "gainFull": 0,
+   "diff": -0.003375000000000017,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 7,
+   "need": 1,
+   "chance": 0.47775,
+   "gainFull": 0.01200000000000001,
+   "diff": 0.01200000000000001,
+   "honest": 0.01599999999999996,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.522625,
+   "gainFull": 0,
+   "diff": -0.00912500000000005,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.51675,
+   "gainFull": 0,
+   "diff": -0.032250000000000056,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 33,
+   "need": 1,
+   "chance": 0.5975,
+   "gainFull": 0,
+   "diff": -0.013000000000000012,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.525625,
+   "gainFull": 0,
+   "diff": -0.016874999999999973,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 8,
+   "need": 1,
+   "chance": 0.463875,
+   "gainFull": 0.015125,
+   "diff": 0.015125,
+   "honest": 0.0017499999999999738,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 29,
+   "need": 1,
+   "chance": 0.57225,
+   "gainFull": 0,
+   "diff": -0.00012500000000004174,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 10,
+   "need": 1,
+   "chance": 0.44,
+   "gainFull": 0,
+   "diff": -0.012500000000000011,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 15,
+   "need": 1,
+   "chance": 0.5585,
+   "gainFull": 0,
+   "diff": -0.02212499999999995,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 22,
+   "need": 1,
+   "chance": 0.7,
+   "gainFull": 0,
+   "diff": -0.10312499999999991,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 6,
+   "need": 1,
+   "chance": 0.5305,
+   "gainFull": 0,
+   "diff": -0.02587499999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 29,
+   "need": 1,
+   "chance": 0.539625,
+   "gainFull": 0,
+   "diff": -0.010375000000000023,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 37,
+   "need": 1,
+   "chance": 0.657,
+   "gainFull": 0,
+   "diff": -0.049250000000000016,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.515625,
+   "gainFull": 0,
+   "diff": -0.007499999999999951,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.58025,
+   "gainFull": 0,
+   "diff": -0.01375000000000004,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 15,
+   "need": 1,
+   "chance": 0.52675,
+   "gainFull": 0,
+   "diff": -0.016000000000000014,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 20,
+   "need": 2,
+   "chance": 0.5355,
+   "gainFull": 0,
+   "diff": -0.0024999999999999467,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.4645,
+   "gainFull": 0.007499999999999951,
+   "diff": 0.007499999999999951,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 29,
+   "need": 1,
+   "chance": 0.69075,
+   "gainFull": 0,
+   "diff": -0.03749999999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 4,
+   "need": 1,
+   "chance": 0.4905,
+   "gainFull": 0,
+   "diff": -0.015249999999999986,
+   "honest": -0.030999999999999972,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 21,
+   "need": 1,
+   "chance": 0.54075,
+   "gainFull": 0,
+   "diff": -0.003374999999999906,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.502125,
+   "gainFull": 0.0006249999999999867,
+   "diff": 0.0006249999999999867,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.474625,
+   "gainFull": 0,
+   "diff": -0.008124999999999993,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 0,
+   "need": 1,
+   "chance": 0.522,
+   "gainFull": 0.005750000000000033,
+   "diff": 0.005750000000000033,
+   "honest": -0.0024999999999999467,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 8,
+   "need": 1,
+   "chance": 0.51525,
+   "gainFull": 0,
+   "diff": -0.013499999999999956,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 21,
+   "need": 1,
+   "chance": 0.5955,
+   "gainFull": 0,
+   "diff": -0.029000000000000026,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 20,
+   "need": 1,
+   "chance": 0.52075,
+   "gainFull": 0,
+   "diff": -0.04387500000000005,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 32,
+   "need": 2,
+   "chance": 0.601,
+   "gainFull": 0,
+   "diff": 0,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.487625,
+   "gainFull": 0.0040000000000000036,
+   "diff": 0.0040000000000000036,
+   "honest": -0.016249999999999987,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 25,
+   "need": 1,
+   "chance": 0.529625,
+   "gainFull": 0.0008749999999999591,
+   "diff": 0.0008749999999999591,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 34,
+   "need": 1,
+   "chance": 0.4285,
+   "gainFull": 0.00275000000000003,
+   "diff": 0.00275000000000003,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.54375,
+   "gainFull": 0,
+   "diff": -0.008000000000000007,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 23,
+   "need": 1,
+   "chance": 0.56525,
+   "gainFull": 0,
+   "diff": -0.03749999999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 24,
+   "need": 1,
+   "chance": 0.4835,
+   "gainFull": 0,
+   "diff": -0.05199999999999999,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 27,
+   "need": 2,
+   "chance": 0.279375,
+   "gainFull": 0,
+   "diff": -0.0036249999999999893,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 21,
+   "need": 1,
+   "chance": 0.5585,
+   "gainFull": 0,
+   "diff": -0.02487499999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 0,
+   "need": 1,
+   "chance": 0.48875,
+   "gainFull": 0.0025000000000000022,
+   "diff": 0.0025000000000000022,
+   "honest": -0.0040000000000000036,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 13,
+   "need": 1,
+   "chance": 0.513625,
+   "gainFull": 0,
+   "diff": -0.009499999999999953,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 14,
+   "need": 1,
+   "chance": 0.613875,
+   "gainFull": 0,
+   "diff": -0.0004999999999999449,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 25,
+   "need": 1,
+   "chance": 0.441,
+   "gainFull": 0,
+   "diff": -0.009749999999999981,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 25,
+   "need": 1,
+   "chance": 0.555375,
+   "gainFull": 0,
+   "diff": -0.043624999999999914,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 32,
+   "need": 1,
+   "chance": 0.44125,
+   "gainFull": 0,
+   "diff": -0.03325,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 0,
+   "need": 1,
+   "chance": 0.48875,
+   "gainFull": 0,
+   "diff": 0,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 20,
+   "need": 1,
+   "chance": 0.50075,
+   "gainFull": 0,
+   "diff": -0.04250000000000004,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 10,
+   "need": 1,
+   "chance": 0.46425,
+   "gainFull": 0.027249999999999996,
+   "diff": 0.027249999999999996,
+   "honest": 0.03199999999999997,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 19,
+   "need": 1,
+   "chance": 0.6855,
+   "gainFull": 0,
+   "diff": -0.027375000000000038,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 22,
+   "need": 1,
+   "chance": 0.516625,
+   "gainFull": 0,
+   "diff": -0.0040000000000000036,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 13,
+   "need": 1,
+   "chance": 0.53075,
+   "gainFull": 0,
+   "diff": -0.02187500000000009,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 24,
+   "need": 1,
+   "chance": 0.69775,
+   "gainFull": 0,
+   "diff": -0.01937500000000003,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 7,
+   "need": 1,
+   "chance": 0.517125,
+   "gainFull": 0.0007500000000000284,
+   "diff": 0.0007500000000000284,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 13,
+   "need": 1,
+   "chance": 0.6435,
+   "gainFull": 0,
+   "diff": -0.07499999999999996,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 16,
+   "need": 1,
+   "chance": 0.5805,
+   "gainFull": 0,
+   "diff": -0.03875000000000006,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 30,
+   "need": 1,
+   "chance": 0.79325,
+   "gainFull": 0,
+   "diff": -0.03475000000000006,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 0,
+   "need": 1,
+   "chance": 0.4955,
+   "gainFull": 0.006500000000000006,
+   "diff": 0.006500000000000006,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.50925,
+   "gainFull": 0,
+   "diff": -0.007000000000000006,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 19,
+   "need": 1,
+   "chance": 0.67875,
+   "gainFull": 0,
+   "diff": -0.04425000000000001,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 23,
+   "need": 1,
+   "chance": 0.491,
+   "gainFull": 0,
+   "diff": -0.008500000000000008,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 26,
+   "need": 1,
+   "chance": 0.58175,
+   "gainFull": 0,
+   "diff": -0.027249999999999996,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 32,
+   "need": 1,
+   "chance": 0.642625,
+   "gainFull": 0,
+   "diff": -0.059374999999999956,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 11,
+   "need": 1,
+   "chance": 0.5535,
+   "gainFull": 0,
+   "diff": -0.00024999999999997247,
+   "honest": -0.010499999999999954,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 4,
+   "need": 1,
+   "chance": 0.5125,
+   "gainFull": 0,
+   "diff": -0.007000000000000006,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 23,
+   "need": 1,
+   "chance": 0.66525,
+   "gainFull": 0,
+   "diff": -0.01824999999999999,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 16,
+   "need": 1,
+   "chance": 0.47025,
+   "gainFull": 0,
+   "diff": -0.013624999999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 18,
+   "need": 1,
+   "chance": 0.599375,
+   "gainFull": 0,
+   "diff": -0.004375000000000018,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 37,
+   "need": 2,
+   "chance": 0.9245,
+   "gainFull": 0,
+   "diff": 0,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 23,
+   "need": 1,
+   "chance": 0.573875,
+   "gainFull": 0,
+   "diff": -0.008500000000000063,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 14,
+   "need": 1,
+   "chance": 0.58125,
+   "gainFull": 0,
+   "diff": -0.026249999999999996,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.511625,
+   "gainFull": 0,
+   "diff": -0.003750000000000031,
+   "honest": -0.008000000000000007,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 34,
+   "need": 1,
+   "chance": 0.7695,
+   "gainFull": 0,
+   "diff": -0.11724999999999997,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 2,
+   "need": 1,
+   "chance": 0.5125,
+   "gainFull": 0,
+   "diff": -0.0022499999999999742,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 23,
+   "need": 1,
+   "chance": 0.685,
+   "gainFull": 0,
+   "diff": -0.04862500000000003,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.554375,
+   "gainFull": 0,
+   "diff": -0.03025,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 22,
+   "need": 1,
+   "chance": 0.585,
+   "gainFull": 0,
+   "diff": -0.005249999999999977,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 16,
+   "need": 1,
+   "chance": 0.4035,
+   "gainFull": 0,
+   "diff": -0.010000000000000009,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.5345,
+   "gainFull": 0,
+   "diff": -0.019499999999999962,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 16,
+   "need": 1,
+   "chance": 0.537,
+   "gainFull": 0,
+   "diff": -0.0017500000000000293,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 20,
+   "need": 1,
+   "chance": 0.52825,
+   "gainFull": 0,
+   "diff": -0.010499999999999954,
+   "honest": -0.025499999999999967,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 8,
+   "need": 1,
+   "chance": 0.542,
+   "gainFull": 0.005499999999999949,
+   "diff": 0.005499999999999949,
+   "honest": -0.016000000000000014,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 19,
+   "need": 1,
+   "chance": 0.556,
+   "gainFull": 0,
+   "diff": -0.05600000000000005,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 14,
+   "need": 1,
+   "chance": 0.515875,
+   "gainFull": 0.01012500000000005,
+   "diff": 0.01012500000000005,
+   "honest": 0.011750000000000038,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 27,
+   "need": 1,
+   "chance": 0.46075,
+   "gainFull": 0.01874999999999999,
+   "diff": 0.01874999999999999,
+   "honest": 0.020499999999999963,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 35,
+   "need": 1,
+   "chance": 0.4585,
+   "gainFull": 0,
+   "diff": -0.014624999999999999,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 24,
+   "need": 1,
+   "chance": 0.68275,
+   "gainFull": 0,
+   "diff": -0.009749999999999925,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.4995,
+   "gainFull": 0,
+   "diff": -0.01200000000000001,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 40,
+   "need": 1,
+   "chance": 0.4765,
+   "gainFull": 0,
+   "diff": -0.055499999999999994,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 11,
+   "need": 1,
+   "chance": 0.507875,
+   "gainFull": 0,
+   "diff": -0.019624999999999948,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 26,
+   "need": 1,
+   "chance": 0.66025,
+   "gainFull": 0,
+   "diff": -0.008624999999999994,
+   "honest": -0.018750000000000044,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 13,
+   "need": 1,
+   "chance": 0.535125,
+   "gainFull": 0.009375000000000022,
+   "diff": 0.009375000000000022,
+   "honest": 0.006000000000000005,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 5,
+   "need": 1,
+   "chance": 0.491375,
+   "gainFull": 0,
+   "diff": -0.013375000000000026,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.505,
+   "gainFull": 0,
+   "diff": -0.00012500000000004174,
+   "honest": -0.011750000000000038,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 4,
+   "need": 1,
+   "chance": 0.51575,
+   "gainFull": 0,
+   "diff": -0.01937500000000003,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 18,
+   "need": 1,
+   "chance": 0.503,
+   "gainFull": 0,
+   "diff": -0.0025000000000000577,
+   "honest": -0.01649999999999996,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 14,
+   "need": 1,
+   "chance": 0.5195,
+   "gainFull": 0,
+   "diff": -0.01474999999999993,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 28,
+   "need": 1,
+   "chance": 0.561625,
+   "gainFull": 0,
+   "diff": -0.039000000000000035,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.496125,
+   "gainFull": 0.013500000000000012,
+   "diff": 0.013500000000000012,
+   "honest": 0.012249999999999983,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 31,
+   "need": 1,
+   "chance": 0.52625,
+   "gainFull": 0,
+   "diff": -0.01849999999999996,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 19,
+   "need": 2,
+   "chance": 0.617,
+   "gainFull": 0,
+   "diff": -0.016874999999999973,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 12,
+   "need": 1,
+   "chance": 0.537875,
+   "gainFull": 0,
+   "diff": -0.009624999999999995,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 20,
+   "need": 1,
+   "chance": 0.530125,
+   "gainFull": 0,
+   "diff": -0.027124999999999955,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 15,
+   "need": 1,
+   "chance": 0.57725,
+   "gainFull": 0,
+   "diff": -0.06487500000000002,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 14,
+   "need": 1,
+   "chance": 0.45925,
+   "gainFull": 0,
+   "diff": -0.014124999999999999,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 24,
+   "need": 1,
+   "chance": 0.69875,
+   "gainFull": 0,
+   "diff": -0.007624999999999993,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 18,
+   "need": 1,
+   "chance": 0.629625,
+   "gainFull": 0,
+   "diff": -0.021625000000000005,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 30,
+   "need": 1,
+   "chance": 0.546375,
+   "gainFull": 0.0029999999999998916,
+   "diff": 0.0029999999999998916,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 32,
+   "need": 1,
+   "chance": 0.542125,
+   "gainFull": 0,
+   "diff": -0.003249999999999975,
+   "honest": -0.016000000000000014,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 25,
+   "need": 1,
+   "chance": 0.646,
+   "gainFull": 0,
+   "diff": -0.0068749999999999645,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.529375,
+   "gainFull": 0.0004999999999999449,
+   "diff": 0.0004999999999999449,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 6,
+   "need": 1,
+   "chance": 0.536375,
+   "gainFull": 0,
+   "diff": -0.0006250000000000977,
+   "honest": -0.003249999999999975,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 2,
+   "need": 1,
+   "chance": 0.50625,
+   "gainFull": 0.00275000000000003,
+   "diff": 0.00275000000000003,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 29,
+   "need": 1,
+   "chance": 0.57,
+   "gainFull": 0,
+   "diff": -0.02474999999999994,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 10,
+   "need": 1,
+   "chance": 0.562875,
+   "gainFull": 0,
+   "diff": -0.0068749999999999645,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 21,
+   "need": 1,
+   "chance": 0.58175,
+   "gainFull": 0.009750000000000036,
+   "diff": 0.009750000000000036,
+   "honest": 0.014000000000000012,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.521,
+   "gainFull": 0,
+   "diff": -0.0040000000000000036,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 8,
+   "need": 1,
+   "chance": 0.431,
+   "gainFull": 0,
+   "diff": -0.028749999999999998,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 17,
+   "need": 1,
+   "chance": 0.518,
+   "gainFull": 0,
+   "diff": -0.005375000000000019,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 17,
+   "need": 1,
+   "chance": 0.471125,
+   "gainFull": 0,
+   "diff": -0.04662500000000003,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 2,
+   "need": 1,
+   "chance": 0.488875,
+   "gainFull": 0,
+   "diff": -0.0050000000000000044,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 17,
+   "need": 1,
+   "chance": 0.554625,
+   "gainFull": 0.007499999999999951,
+   "diff": 0.007499999999999951,
+   "honest": 0.005750000000000033,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 19,
+   "need": 1,
+   "chance": 0.51625,
+   "gainFull": 0.005750000000000033,
+   "diff": 0.005750000000000033,
+   "honest": -0.0050000000000000044,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.522625,
+   "gainFull": 0,
+   "diff": -0.012750000000000039,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 2,
+   "need": 1,
+   "chance": 0.544,
+   "gainFull": 0,
+   "diff": -0.005875000000000075,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 24,
+   "need": 1,
+   "chance": 0.427,
+   "gainFull": 0.029625000000000012,
+   "diff": 0.029625000000000012,
+   "honest": 0.017249999999999988,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 30,
+   "need": 1,
+   "chance": 0.601,
+   "gainFull": 0,
+   "diff": -0.010000000000000009,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.536375,
+   "gainFull": 0,
+   "diff": -0.020375000000000032,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 7,
+   "need": 1,
+   "chance": 0.49975,
+   "gainFull": 0,
+   "diff": -0.04600000000000004,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.5635,
+   "gainFull": 0,
+   "diff": -0.016249999999999987,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 19,
+   "need": 1,
+   "chance": 0.48975,
+   "gainFull": 0,
+   "diff": -0.008500000000000008,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.53725,
+   "gainFull": 0.0008749999999999591,
+   "diff": 0.0008749999999999591,
+   "honest": 0.0014999999999999458,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 17,
+   "need": 1,
+   "chance": 0.57525,
+   "gainFull": 0,
+   "diff": -0.016125000000000056,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 5,
+   "need": 1,
+   "chance": 0.45675,
+   "gainFull": 0.005250000000000032,
+   "diff": 0.005250000000000032,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 22,
+   "need": 1,
+   "chance": 0.540625,
+   "gainFull": 0.006624999999999992,
+   "diff": 0.006624999999999992,
+   "honest": 0.00824999999999998,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 31,
+   "need": 1,
+   "chance": 0.55725,
+   "gainFull": 0,
+   "diff": -0.005750000000000033,
+   "honest": -0.013499999999999956,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 18,
+   "need": 1,
+   "chance": 0.8325,
+   "gainFull": 0,
+   "diff": -0.005249999999999977,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 6,
+   "need": 1,
+   "chance": 0.47775,
+   "gainFull": 0,
+   "diff": -0.008124999999999993,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 36,
+   "need": 1,
+   "chance": 0.544375,
+   "gainFull": 0,
+   "diff": -0.013250000000000095,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 21,
+   "need": 2,
+   "chance": 0.6155,
+   "gainFull": 0,
+   "diff": -0.018500000000000072,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 26,
+   "need": 2,
+   "chance": 0.503875,
+   "gainFull": 0,
+   "diff": -0.003249999999999975,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 2,
+   "need": 1,
+   "chance": 0.530375,
+   "gainFull": 0,
+   "diff": -0.007125000000000048,
+   "honest": -0.022750000000000048,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.553125,
+   "gainFull": 0,
+   "diff": -0.043749999999999956,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 32,
+   "need": 1,
+   "chance": 0.63125,
+   "gainFull": 0,
+   "diff": -0.03200000000000003,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 16,
+   "need": 1,
+   "chance": 0.4165,
+   "gainFull": 0,
+   "diff": -0.0068749999999999645,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 3,
+   "need": 1,
+   "chance": 0.53925,
+   "gainFull": 0,
+   "diff": -0.028000000000000025,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 24,
+   "need": 1,
+   "chance": 0.5435,
+   "gainFull": 0,
+   "diff": -0.027124999999999955,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 34,
+   "need": 1,
+   "chance": 0.43025,
+   "gainFull": 0,
+   "diff": -0.024500000000000022,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 0,
+   "need": 1,
+   "chance": 0.483875,
+   "gainFull": 0.015000000000000013,
+   "diff": 0.015000000000000013,
+   "honest": 0.012750000000000039,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 8,
+   "need": 1,
+   "chance": 0.5315,
+   "gainFull": 0.01187500000000008,
+   "diff": 0.01187500000000008,
+   "honest": 0.010249999999999981,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 29,
+   "need": 1,
+   "chance": 0.492375,
+   "gainFull": 0,
+   "diff": -0.040374999999999994,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 34,
+   "need": 1,
+   "chance": 0.54975,
+   "gainFull": 0,
+   "diff": -0.007000000000000006,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 1,
+   "need": 1,
+   "chance": 0.5175,
+   "gainFull": 0.0015000000000000568,
+   "diff": 0.0015000000000000568,
+   "honest": -0.0045000000000000595,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 11,
+   "need": 1,
+   "chance": 0.50275,
+   "gainFull": 0,
+   "diff": -0.062000000000000055,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 14,
+   "need": 1,
+   "chance": 0.64775,
+   "gainFull": 0,
+   "diff": -0.007750000000000035,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "discard",
+   "turn": 29,
+   "need": 1,
+   "chance": 0.702,
+   "gainFull": 0.029249999999999998,
+   "diff": 0.029249999999999998,
+   "honest": 0.02749999999999997,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 31,
+   "need": 1,
+   "chance": 0.6395,
+   "gainFull": 0,
+   "diff": -0.01474999999999993,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 9,
+   "need": 1,
+   "chance": 0.57875,
+   "gainFull": 0,
+   "diff": -0.0020000000000000018,
+   "honest": -0.008000000000000007,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 16,
+   "need": 1,
+   "chance": 0.539375,
+   "gainFull": 0,
+   "diff": -0.0026250000000000995,
+   "honest": -0.01824999999999999,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 8,
+   "need": 1,
+   "chance": 0.561375,
+   "gainFull": 0,
+   "diff": -0.0007499999999999174,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 15,
+   "need": 1,
+   "chance": 0.5135,
+   "gainFull": 0.011250000000000093,
+   "diff": 0.011250000000000093,
+   "honest": -0.013499999999999956,
+   "switched": true
+  },
+  {
+   "usual": "stock",
+   "turn": 30,
+   "need": 1,
+   "chance": 0.60875,
+   "gainFull": 0.0034999999999999476,
+   "diff": 0.0034999999999999476,
+   "honest": -0.012499999999999956,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 0,
+   "need": 1,
+   "chance": 0.4885,
+   "gainFull": 0,
+   "diff": -0.009500000000000008,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 8,
+   "need": 1,
+   "chance": 0.52875,
+   "gainFull": 0,
+   "diff": -0.016250000000000098,
+   "honest": 0,
+   "switched": false
+  },
+  {
+   "usual": "stock",
+   "turn": 2,
+   "need": 1,
+   "chance": 0.543625,
+   "gainFull": 0.002375000000000016,
+   "diff": 0.002375000000000016,
+   "honest": -0.003249999999999975,
+   "switched": true
+  },
+  {
+   "usual": "discard",
+   "turn": 10,
+   "need": 1,
+   "chance": 0.45375,
+   "gainFull": 0.014000000000000012,
+   "diff": 0.014000000000000012,
+   "honest": 0,
+   "switched": true
+  }
+ ]
+}
