@@ -192,7 +192,7 @@ let drag = null;  // { card, el, startX, startY, grabX, grabY, x, y, active }
 let suppressClick = false;  // a drag ends with a click on the card: it isn't one
 function orderedHand(cards) {
   const present = new Set(cards);
-  handOrder = handOrder.filter(c => present.has(c));
+  handOrder = [...new Set(handOrder)].filter(c => present.has(c));  // (each card once, whatever happened)
   for (const c of cards) if (!handOrder.includes(c)) handOrder.push(c);
   return handOrder.slice();
 }
@@ -214,6 +214,8 @@ function dropIndex() {
 }
 // Move the dragged card to its new slot; the cards it passes slide over (from where they are drawn now, even mid-slide)
 function reorderLive() {
+  if (!drag.el.isConnected) resumeDrag();
+  if (!drag || !drag.el.isConnected) return;
   const els = handCards(), i = dropIndex();
   if (els.indexOf(drag.el) === i) return;
   const others = els.filter(el => el !== drag.el);
@@ -228,12 +230,15 @@ function reorderLive() {
   }
   placeDragged();
 }
-// After the hand is redrawn mid-drag (the computer played), pick the dragged card up again
+// After the hand is redrawn during a drag (the computer played), hold on to the card's new element: the old one is
+// gone, and moving it would put it back in the hand next to its replacement, a second copy of the card. This goes for
+// a card pressed but not moved yet, too.
 function resumeDrag() {
-  if (!drag || !drag.active) return;
+  if (!drag) return;
   const el = handCards().find(el => +el.dataset.key === drag.card);
-  if (!el) return endDrag();
+  if (!el) { drag = null; document.body.classList.remove('dragging'); return; }
   drag.el = el;
+  if (!drag.active) return;
   el.classList.add('lifted');
   placeDragged();
 }
