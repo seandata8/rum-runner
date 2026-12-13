@@ -1,5 +1,5 @@
-// Rum-Runner: a two-player rummy race (design notes in DESIGN.md). Every rule choice is a setting in a
-// config, so variants can be simulated by name (variants.js).
+// Rum-Runner: a rummy race. Every rule choice is a setting in a
+// config, so rule variants can be simulated (in the research project behind the rules).
 //
 // Cards are numbered 0-103: two 52-card decks, so the two copies of each card are different numbers.
 // rank 1-13 (Ace to King), suit 0-3. Jokers (cfg.jokers of them, wild) are 104 and up, with rank 0 and suit 4.

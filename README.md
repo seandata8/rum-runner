@@ -80,12 +80,12 @@ they draw more on their next turn).
 | | |
 |---|---|
 | `site/index.html` | The walkthrough. `node site/build.js` assembles the whole website in `_site/`. |
-| `game/play-template.html` | The page to play against the computer. `node game/build-play.js` builds `game/play.html` from it, with the rules and computer players inlined. |
+| `game/play-template.html` | The page to play against the computer. `node game/build-play.js` builds `game/play.html` from it, with the rules and the computer players inlined. |
 | `game/rules.js` | The rules engine. |
-| `game/greedy.js`, `game/smart.js`, `game/learned.js` | The computer players: Casual, Advanced and Expert (a small neural network trained on self-play, `game/results/learned-fun.json`). |
-| `game/EXPERIMENTS.md` | How the rules were chosen: simulations of rule variants, measured for drama and for the balance of luck and skill. |
-| `game/DESIGN.md` | The original design notes. |
+| `game/greedy.js`, `game/smart.js`, `game/learned.js`, `game/ai.js` | The computer players: Casual, Advanced and Expert (a small neural network trained on thousands of games of self-play, `game/results/learned-fun.json`). |
 | `rules-sheet/` | The one-page rules sheet ([Quarto](https://quarto.org) and Typst: `quarto render rum-runner-rules.qmd --to typst`). |
 
-The scripts need only [Node.js](https://nodejs.org) (18 or later), with no packages to install. The website is
-published to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`.
+The rules were chosen with simulations of many variants, measuring each for drama and for the balance of luck and
+skill; that research lives in a separate project. The scripts here need only [Node.js](https://nodejs.org) (18 or
+later), with no packages to install. The website is published to GitHub Pages by `.github/workflows/pages.yml` on
+every push to `main`.

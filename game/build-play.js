@@ -9,7 +9,7 @@ const wrap = file => `(function () {
 ${fs.readFileSync(path.join(__dirname, file), 'utf8')}
   __modules['./${file}'] = module.exports;
 })();`;
-// the learned player's model (game/results/learned-fun.json, from train-learned.js)
+// the learned player's model (game/results/learned-fun.json, trained in the research project behind the rules)
 const model = JSON.parse(fs.readFileSync(path.join(__dirname, 'results', 'learned-fun.json'), 'utf8')).model;
 const modules = `const __modules = {};\n__modules['./learned-model.json'] = ${JSON.stringify(model)};\n${
   ['rules.js', 'readiness.js', 'greedy.js', 'smart.js', 'learned.js', 'ai.js'].map(wrap).join('\n')}`;
