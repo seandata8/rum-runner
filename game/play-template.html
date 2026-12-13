@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Rum-Runner</title>
+<title>Rum-Runner: play against the computer</title>
 <style>
   :root { --felt: #1f5b3f; --felt-dark: #174a33; --ink: #1d1d1f; --red: #c0262d; --gold: #f2c94c; --sel: #3b82f6; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f4f1ea; color: var(--ink); }
   header { display: flex; align-items: center; gap: 16px; padding: 10px 20px; background: #fff; border-bottom: 1px solid #ddd; flex-wrap: wrap; }
   header h1 { font-size: 20px; margin: 0 12px 0 0; }
+  header h1 a { color: inherit; text-decoration: none; }
   header label { font-size: 13px; color: #444; }
   header select { font-size: 13px; }
   button { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid #888; background: #fff; cursor: pointer; }
@@ -46,7 +47,6 @@
   .hand .card.drop-before { box-shadow: -6px 0 0 -2px var(--gold); }
   .hand .card.drop-after { box-shadow: 6px 0 0 -2px var(--gold); }
   .hand .card.selected { transform: translateY(-12px); box-shadow: 0 0 0 3px var(--sel); }
-  .card.taken::after { content: "from pile"; position: absolute; bottom: -15px; font-size: 9px; font-weight: 400; color: var(--gold); white-space: nowrap; }
   .card.fresh { box-shadow: 0 0 0 3px #fff; }
   .status { background: #fff; color: var(--ink); border-radius: 8px; padding: 10px 14px; font-size: 15px; min-height: 44px; text-align: center; }
   .status.win { background: var(--gold); font-weight: 600; }
@@ -57,20 +57,23 @@
   aside { display: flex; flex-direction: column; gap: 14px; }
   .panel { background: #fff; border-radius: 10px; padding: 12px 14px; border: 1px solid #ddd; }
   .panel h2 { font-size: 14px; margin: 0 0 6px; text-transform: uppercase; letter-spacing: .04em; color: #666; }
-  .panel ol { padding-left: 20px; margin: 0; font-size: 13px; }
-  .panel ol li { margin-bottom: 4px; }
+  .rules { font-size: 13px; }
+  .rules p { margin: 0 0 6px; }
+  .rules ol { padding-left: 20px; margin: 0 0 10px; }
+  .rules ol li { margin-bottom: 4px; }
+  .rules dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0 0 10px; }
+  .rules dt { font-weight: 600; }
+  .rules dd { margin: 0; }
+  .rules .more { display: flex; flex-direction: column; gap: 2px; margin: 0; padding-top: 8px; border-top: 1px solid #eee; }
   #log { font-size: 13px; max-height: 330px; overflow-y: auto; }
   #log div { padding: 3px 0; border-bottom: 1px solid #eee; }
   #log .me { color: #1d4ed8; }
-  .settings { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; font-size: 13px; align-items: center; }
-  .settings select { width: 100%; min-width: 0; font-size: 13px; }
-  .settings .note { grid-column: 1 / -1; color: #9a5b00; font-size: 12px; }
   .stats { font-size: 13px; color: #444; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Rum-Runner</h1>
+  <h1><a href="index.html" title="Learn to play, step by step">Rum-Runner</a></h1>
   <label>Computer <select id="level">
     <option value="beginner">Beginner (rule of thumb, careless discards)</option>
     <option value="greedy">Casual (rule of thumb)</option>
@@ -104,25 +107,21 @@
     <div class="status" id="status"></div>
   </div>
   <aside>
-    <div class="panel"><h2>Rules</h2><ol id="rules"></ol></div>
-    <div class="panel"><h2>Game log</h2><div id="log"></div></div>
-    <div class="panel"><h2>Rule options (start a new game)</h2>
-      <div class="settings">
-        <span>Hand size</span><select id="optHand"><option>6</option><option selected>7</option><option>8</option><option>9</option></select>
-        <span>Casks</span><select id="optMeld"><option value="3" selected>3+ cards</option><option value="4">4+ cards</option></select>
-        <span>Blocking</span><select id="optBlock"><option value="start">Set ranks, run starts</option><option value="lead">Any cask’s starting rank</option><option value="ends">Runs: same first/last card</option><option value="table">Runs: same suit</option><option value="none" selected>Off</option></select>
-        <span>Sets</span><select id="optSets"><option value="distinct">No card twice (max 4)</option><option value="any" selected>Same card twice OK</option></select>
-        <span>Stealing</span><select id="optSteal"><option value="3">Add 3+ cards</option><option value="2">Add 2+ cards</option><option value="1" selected>Add 1+ card</option><option value="0">Off</option></select>
-        <span>Steal back</span><select id="optBack"><option value="yes" selected>Allowed</option><option value="no">Not on the next turn</option></select>
-        <span>Draw from</span><select id="optRefill"><option value="either" selected>Stock or discard pile</option><option value="stock">Stock only</option></select>
-        <span>Smallest target</span><select id="optMin"><option value="3" selected>3</option><option value="2">2</option><option value="1">1</option></select>
-        <span>Casks to go out</span><select id="optNeed"><option value="0">None needed</option><option value="1">1 in front</option><option value="2" selected>2 in front</option><option value="3">3 in front</option><option value="4">4 in front</option></select>
-        <span>Going out</span><select id="optOut"><option value="any" selected>Any cask or steal</option><option value="steal">Only by stealing</option><option value="add">By adding last cards</option></select>
-        <span class="note" id="optNote"></span>
-        <span>After a cask</span><select id="optAfter"><option value="nodiscard" selected>No discard, draw up</option><option value="now">Draw up, then discard</option><option value="next">Discard, draw next turn</option></select>
-        <span>No hoarding</span><select id="optHoard"><option value="on" selected>On (lay down a cask when the stock runs out)</option><option value="off">Off</option></select>
-      </div>
+    <div class="panel rules"><h2>How to play</h2>
+      <p>Every turn, three steps:</p>
+      <ol>
+        <li><b>Draw</b> one card at a time, from the stock or the discard pile, until you hold your target + 1.</li>
+        <li><b>Do one thing:</b> discard a card, lay down a cask, or steal: add 1 or more cards to one of the computer’s casks, and the whole cask moves to your side.</li>
+        <li><b>Match your target:</b> after a cask or a steal, draw or discard until you hold your new target.</li>
+      </ol>
+      <dl>
+        <dt>Cask</dt><dd>A set (3+ of one rank) or a run (3+ in a row, one suit; aces high or low).</dd>
+        <dt>Target</dt><dd>7 minus the casks in front of you, never below 3.</dd>
+        <dt>Winning</dt><dd>Empty your hand first. You can only go out if you already have 2 casks in front of you. If your last play leaves one card, discard it.</dd>
+      </dl>
+      <p class="more"><a href="index.html">Learn to play, step by step</a><a href="rum-runner-rules.pdf">The full rules (PDF, one page)</a></p>
     </div>
+    <div class="panel"><h2>Game log</h2><div id="log"></div></div>
   </aside>
 </main>
 
@@ -134,48 +133,25 @@ const R = __modules['./rules.js'];
 const { greedy } = __modules['./greedy.js'];
 const AI = __modules['./ai.js'];
 const { context, exposure } = __modules['./smart.js'];
-const AI_LEVEL = { beginner: 'beginner', greedy: 'casual', advanced: 'strong', expert: 'expert' };
+const AI_LEVEL = { beginner: 'beginner', greedy: 'casual', advanced: 'strong', expert: 'learned' };
 let agents = [];  // the program's player for each side (yours only in the self-test)
 const HUMAN = 0, COMP = 1;
 const $ = id => document.getElementById(id);
 
-// ---- Settings ----
-const OPTIONS = ['optHand', 'optMeld', 'optBlock', 'optSets', 'optSteal', 'optBack', 'optRefill', 'optAfter', 'optMin', 'optNeed', 'optOut', 'optHoard', 'level'];
-function loadSettings() {
-  const saved = JSON.parse(localStorage.getItem('rumrunner-settings') || '{}');
-  if ((saved.version ?? 1) < 2) delete saved.optAfter;  // the default for "after a meld" changed
-  if ((saved.version ?? 1) < 4) delete saved.optBlock;  // and for blocking
-  if ((saved.version ?? 1) < 5) for (const k of Object.keys(saved)) if (k.startsWith('opt')) delete saved[k];  // new default rules
-  if ((saved.version ?? 1) < 6) { delete saved.optNeed; delete saved.optJokers; }  // 2 melds to go out is now standard
-  for (const id of OPTIONS) if (saved[id] !== undefined) {
-    if ($(id).type === 'checkbox') $(id).checked = saved[id]; else $(id).value = saved[id];
-  }
-}
-function saveSettings() {
-  const out = {};
-  for (const id of OPTIONS) out[id] = $(id).type === 'checkbox' ? $(id).checked : $(id).value;
-  out.version = 6;
-  localStorage.setItem('rumrunner-settings', JSON.stringify(out));
-}
-// The rules the learned player was trained on (the defaults)
-const TRAINED = { handMax: 7, meldMin: 3, blockScope: 'none', setDistinct: false, stealMin: 1, noStealBack: false,
-  refill: 'either', handMin: 3, goOut: 'any', drawAfterPlay: false, noDiscardAfterPlay: true, meldsToGoOut: 2, jokers: 0 };
-const trainedRules = cfg => Object.entries(TRAINED).every(([k, v]) => cfg[k] === v);
+// ---- The rules ----
+// Rum-Runner's rules (README.md) in the rules engine's terms (rules.js). The Expert player was trained on them.
+const RULES = { ...R.BASE, handMax: 7, handMin: 3, meldMin: 3, blockScope: 'none', setDistinct: false, stealMin: 1,
+  noStealBack: false, refill: 'either', goOut: 'any', meldsToGoOut: 2, noDiscardAfterPlay: true, lastCardOut: true,
+  meldOnReshuffle: true,  // no hoarding: when the stock runs out, everyone holding a cask lays one down
+  discardTaken: true };   // you may throw back a card you just took from the pile (it makes no difference)
 
-function configFromSettings() {
-  const meldMin = +$('optMeld').value;
-  const out = $('optOut').value;
-  const block = $('optBlock').value;
-  return { ...R.BASE, handMax: +$('optHand').value, meldMin, blockScope: block === 'none' ? 'none' : 'table',
-    blockRun: block === 'table' ? 'suit' : block === 'none' ? 'suit' : block,
-    handMin: out === 'any' ? Math.max(+$('optMin').value, Math.min(3, meldMin)) : +$('optMin').value,
-    goOut: out, addOwnToGoOut: out === 'add', meldsToGoOut: +$('optNeed').value,
-    setDistinct: $('optSets').value === 'distinct', noStealBack: $('optBack').value === 'no',
-    stealMin: +$('optSteal').value, refill: $('optRefill').value, drawAfterPlay: $('optAfter').value === 'now',
-    noDiscardAfterPlay: $('optAfter').value === 'nodiscard', lastCardOut: out === 'any',
-    meldOnReshuffle: $('optHoard').value === 'on',
-    discardTaken: true };  // you may throw back a card you just took from the pile (passing.js: it makes no difference)
+// The computer's level is remembered from one visit to the next
+const LEVEL_KEY = 'rumrunner-level';
+function loadLevel() {
+  const saved = localStorage.getItem(LEVEL_KEY) ?? JSON.parse(localStorage.getItem('rumrunner-settings') || '{}').level;
+  if (saved && AI_LEVEL[saved]) $('level').value = saved;
 }
+const saveLevel = () => localStorage.setItem(LEVEL_KEY, $('level').value);
 
 // ---- Cards ----
 const RANK_TEXT = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -272,13 +248,10 @@ let meldsAtStart = 0;  // melds in front of the player at the start of the turn 
 let skipAnimation = true;
 
 function newGame() {
-  saveSettings();
-  checkOptions();
-  cfg = configFromSettings();
+  saveLevel();
+  cfg = RULES;
   level = $('level').value;
-  // Expert is the learned player, trained on the default rules; with other rules it looks ahead instead
-  const expertLevel = level === 'expert' && trainedRules(cfg) ? 'learned' : AI_LEVEL[level] ?? 'strong';
-  agents = [AI.makeAI('casual', cfg), AI.makeAI(expertLevel, cfg, { n: 100, model: __modules['./learned-model.json'] })];
+  agents = [AI.makeAI('casual', cfg), AI.makeAI(AI_LEVEL[level] ?? 'strong', cfg, { n: 100, model: __modules['./learned-model.json'] })];
   firstPlayer = lastWinner === HUMAN || lastWinner === COMP ? lastWinner : 1 - firstPlayer;
   hoard = null;
   G = R.newGame(cfg);
@@ -291,7 +264,6 @@ function newGame() {
   clearInterval(timerId);
   timerId = setInterval(renderStats, 1000);
   log(`New game. ${firstPlayer === HUMAN ? 'You go' : 'The computer goes'} first${lastWinner === firstPlayer ? ' (winner of the last game)' : ''}.`);
-  renderRules();
   skipAnimation = true;
   startTurn(firstPlayer);
 }
@@ -454,7 +426,6 @@ function takeBack() {
 }
 
 function discardProblem(card) {
-  if (taken.has(card) && !cfg.discardTaken) return 'You took that card from the discard pile this turn, so you can’t throw it back.';
   if (pending && (cfg.drawAfterPlay || cfg.noDiscardAfterPlay) && !goingOut()) return null;  // after drawing back up or a one-card steal: any other card
   const ok = options.some(o => samePlay(o.play, pending) && o.discard !== null && o.discard % 52 === card % 52);
   if (ok) return null;
@@ -677,7 +648,7 @@ function render() {
   const hand = $('myHand'); hand.innerHTML = '';
   const choosing = mine && (phase === 'play' || phase === 'discard');
   for (const c of orderedHand(myHand)) {
-    const el = cardEl(c, (selected.has(c) && choosing ? 'selected ' : '') + (mine && taken.has(c) && !cfg.discardTaken ? 'taken ' : ''));
+    const el = cardEl(c, selected.has(c) && choosing ? 'selected' : '');
     if (choosing) el.onclick = () => { selected.has(c) ? selected.delete(c) : selected.add(c); render(); };
     if (mine && (phase === 'draw' || phase === 'refill') && fresh.cards.has(c)) el.classList.add('fresh');
     makeDraggable(el, c);
@@ -694,7 +665,7 @@ function render() {
     if (primary) b.className = 'primary';
     actions.appendChild(b);
   };
-  const where = cfg.refill === 'stock' ? 'the stock' : 'the stock or the discard pile';
+  const where = 'the stock or the discard pile';
   if (phase === 'over') {
     status.className = 'status win';
     status.textContent = (G.winner === HUMAN ? 'You win! ' : G.winner === COMP ? 'The computer wins. ' : 'A draw. ')
@@ -707,20 +678,18 @@ function render() {
     status.textContent = 'The computer is playing…';
   } else if (phase === 'draw' || phase === 'refill') {
     const n = need();
-    const what = phase === 'refill' ? (cfg.noDiscardAfterPlay ? 'Draw back up to your target' : 'Draw back up') : 'Your turn';
+    const what = phase === 'refill' ? 'Draw back up to your target' : 'Your turn';
     status.textContent = n > 1 ? `${what}: draw ${n} cards, one at a time — click ${where} for each.` : `${what}: draw a card — click ${where}.`;
     if (phase === 'refill' && !refillDrawn) button('Take back play', takeBack);
   } else {
     const m = meldChoice(), steals = stealChoices();
     if (phase === 'play') {
-      status.textContent = (cfg.noDiscardAfterPlay
-        ? 'Lay down a cask or steal one of the computer’s (then draw back up), or discard a card.'
-        : `Lay down one cask or steal one of the computer’s (optional)${cfg.drawAfterPlay ? ', draw back up' : ''}, then discard.`)
+      status.textContent = 'Lay down a cask or steal one of the computer’s (then draw back up), or discard a card.'
         + ' Click cards to select them; drag them to reorder.';
       button('Lay down cask', () => choosePlay(m), !!m, !!m);
     } else {
       status.textContent = goingOut() ? 'Discard your last card to go out and win!'
-        : pending && cfg.noDiscardAfterPlay ? `You’re one card above your target (${targetNow(P)}): discard a card.` : 'Now choose a card to discard.';
+        : pending ? `You’re one card above your target (${targetNow(P)}): discard a card.` : 'Now choose a card to discard.';
       if (!refillDrawn) button('Take back play', takeBack);
     }
     const one = selected.size === 1 ? [...selected][0] : null;
@@ -730,50 +699,11 @@ function render() {
     else if (steals.length) hint.textContent = 'You can steal the highlighted cask with these cards: click it.';
     else if (addChoices().length) hint.textContent = 'You can add these cards to your highlighted cask and go out: click it.';
     else if (phase === 'play' && selected.size >= 3 && !m) {
-      const meld = R.makeMeld([...selected], cfg);
-      if (!meld) hint.textContent = `Not a cask: a cask is ${cfg.meldMin ?? 3}+ cards in a run of one suit, or ${cfg.meldMin ?? 3}+ of a rank${cfg.setDistinct ? ' with no card twice' : ''}.`;
-      else if (R.blocked(meld, G, HUMAN, cfg)) hint.textContent = `Blocked: it matches a meld already on the table (${
-        cfg.blockRun === 'lead' ? 'a cask starting with the same rank'
-        : meld.type === 'set' ? 'a set of the same rank'
-        : cfg.blockRun === 'start' ? 'a run starting with the same rank'
-        : cfg.blockRun === 'ends' ? 'a run in the same suit that starts or ends with the same card' : 'a run in the same suit'}).`;
-      else hint.textContent = cfg.discardTaken ? 'You can’t lay that down now.' : 'You can’t lay that down now: it would leave you only cards you took from the discard pile this turn, which you can’t discard.';
+      hint.textContent = R.makeMeld([...selected], cfg) ? 'You can’t lay that down now.'
+        : 'Not a cask: a cask is 3+ cards in a run of one suit, or 3+ of a rank.';
     }
   }
   animateFrom(before);
-}
-
-function renderRules() {
-  const t = cfg.handMax, m = cfg.meldMin ?? 3;
-  const rules = [
-    `Two decks shuffled together. Deal ${t} cards each; the rest is the stock, with one card turned up to start the discard pile.`,
-    `On your turn, draw one card at a time${cfg.refill === 'stock' ? ' from the stock' : ', each from the stock or the top of the discard pile,'} until you hold your target + 1${cfg.drawAfterPlay ? ' (usually just one card)' : ''}.`,
-    `Your target is ${t} minus the casks in front of you (never below ${cfg.handMin}).${cfg.handMin < (cfg.meldMin ?? 3) ? ' With a small target you can’t lay down new casks, only steal.' : ''}`,
-    `You may lay down one cask (what rummy players call a meld): a run of ${m}+ cards in one suit, or ${m}+ cards of one rank${cfg.setDistinct ? ' (no card twice, so a set has at most 4 cards)' : ''}. A new cask is always separate, even if it matches one you already have (a second set of 6s is a cask of its own).`,
-  ];
-  if (cfg.stealMin) rules.push(`Or steal instead: add ${cfg.stealMin}+ card${cfg.stealMin > 1 ? 's' : ''} from your hand to one of your opponent’s casks, and it moves to your side.${cfg.noStealBack ? ' You can’t steal back a cask on the turn right after it was stolen from you.' : ''}`);
-  const outRule = cfg.goOut === 'steal' ? 'You can only go out by stealing: a steal that uses all your cards wins. A cask that uses all your cards doesn’t: draw back up.'
-    : cfg.goOut === 'add' ? `You can only go out by adding all your remaining cards (${cfg.stealMin}+) to a cask on the table: one of your opponent’s (a steal) or one of your own. A cask that uses all your cards doesn’t win: draw back up.`
-    : null;
-  if (cfg.jokers) rules.push(`${cfg.jokers} jokers are shuffled in. A joker stands for any card in a cask (a cask needs at least 2 real cards); in a run, jokers fill the gaps, and a joker at an end counts as the next card up (or down, if the run already reaches the ace).${cfg.jokerSteal ? ' You can steal with a joker.' : ' You can’t use a joker to steal.'}`);
-  if (cfg.meldsToGoOut) rules.push(`You can only go out if you already have at least ${cfg.meldsToGoOut} cask${cfg.meldsToGoOut > 1 ? 's' : ''} in front of you. (Stealing is also defense: take one of theirs and they may not have enough to go out.)`);
-  if (cfg.noDiscardAfterPlay) {
-    rules.push(`Then either discard one card${cfg.discardTaken ? '' : ' (not one you took from the discard pile this turn)'}, or, if you laid down a cask or stole, match your new target by discarding or drawing new cards as needed.`);
-    rules.push(outRule ?? 'Empty your hand to win. If a cask or steal leaves you just one card, discard it to go out.');
-  } else {
-    if (cfg.drawAfterPlay) rules.push('After a cask or steal (unless it takes you out), draw straight away until you hold your new target + 1.');
-    rules.push(`Discard one card${cfg.discardTaken ? '' : ' (not one you took from the discard pile this turn)'}.`);
-    rules.push(outRule ?? 'Empty your hand to win. You can only go out on a turn you lay down a cask or steal: the play takes all your cards, or all but one, which you discard.');
-  }
-  if (cfg.blockScope !== 'none') rules.push({
-    start: 'Blocking: no two sets of the same rank on the table, and no two runs that start with the same rank (in any suit).',
-    lead: 'Blocking: no two casks on the table may start with the same rank (a set’s rank, or a run’s lowest card), whatever the suit.',
-    ends: 'Blocking: no two casks on the table may match: sets of the same rank, or runs in the same suit that start with the same card or end with the same card.',
-  }[cfg.blockRun] ?? 'Blocking: no two casks on the table may match (runs in the same suit, or sets of the same rank).');
-  if (cfg.meldOnReshuffle) rules.push('No hoarding: when the stock runs out, before the reshuffle, everyone who holds a cask must lay one down (their choice of cask, but not their whole hand).');
-  rules.push('Aces are high or low (no wrapping round from K to 2).');
-  rules.push('The winner of each game goes first in the next.');
-  $('rules').innerHTML = rules.map(r => `<li>${r}</li>`).join('');
 }
 
 $('newGame').onclick = newGame;
@@ -786,22 +716,10 @@ $('myHand').addEventListener('drop', e => {
   e.preventDefault();
   moveCard(dragged, null, false);
 });
-for (const id of OPTIONS) $(id).onchange = () => { saveSettings(); checkOptions(); };
-// Going out only by stealing (or adding) needs a target that can fall to 1: with a bigger one, going out takes a single
-// play with all of 3+ cards, and in simulations 90-98% of games never ended
-$('optOut').addEventListener('change', () => { if ($('optOut').value !== 'any') { $('optMin').value = '1'; saveSettings(); checkOptions(); } });
-function checkOptions() {
-  $('optNote').textContent = $('optOut').value !== 'any' && $('optMin').value !== '1'
-    ? 'With this way of going out, a smallest target above 1 makes most games never end.' : '';
-}
-checkOptions();
-loadSettings();
-// Self-test options in the address: #selftest-<after a meld>&level=<level>&games=<n>
-// (and any setting by its id, e.g. &optOut=steal&optMin=1)
-{ const after = location.hash.match(/^#selftest-(\w+)/), lv = location.hash.match(/level=(\w+)/);
-  if (after) $('optAfter').value = after[1];
-  if (lv) $('level').value = lv[1];
-  for (const [, id, value] of location.hash.matchAll(/(opt\w+)=(\w+)/g)) if ($(id)) $(id).value = value; }
+loadLevel();
+$('level').onchange = saveLevel;
+// Self-test options in the address: #selftest&level=<level>&games=<n>&stock=<n>&choose
+{ const lv = location.hash.match(/level=(\w+)/); if (SELFTEST && lv) $('level').value = lv[1]; }
 firstPlayer = 1;  // you start the first game
 newGame();
 </script>
