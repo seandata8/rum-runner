@@ -10,8 +10,11 @@
   header { display: flex; align-items: center; gap: 16px; padding: 10px 20px; background: #fff; border-bottom: 1px solid #ddd; flex-wrap: wrap; }
   header h1 { font-size: 20px; margin: 0 12px 0 0; }
   header h1 a { color: inherit; text-decoration: none; }
-  header label { font-size: 13px; color: #444; }
-  header select { font-size: 13px; }
+  header label { font-size: 15px; color: #444; display: flex; align-items: center; gap: 8px; }
+  /* the browser's own arrow can't be moved, so draw one, well in from the edge */
+  header select { font: inherit; font-size: 16px; min-width: 190px; padding: 6px 44px 6px 12px; border-radius: 6px; border: 1px solid #888;
+                  color: var(--ink); cursor: pointer; -webkit-appearance: none; appearance: none;
+                  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231d1d1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center; }
   button { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid #888; background: #fff; cursor: pointer; }
   button:disabled { opacity: .4; cursor: default; }
   button.primary { background: var(--gold); border-color: #b8952f; font-weight: 600; }
@@ -68,23 +71,18 @@
   .rules dt { font-weight: 600; }
   .rules dd { margin: 0; }
   .rules .more { display: flex; flex-direction: column; gap: 2px; margin: 0; padding-top: 8px; border-top: 1px solid #eee; }
-  #log { font-size: 13px; max-height: 330px; overflow-y: auto; }
-  #log div { padding: 3px 0; border-bottom: 1px solid #eee; }
-  #log .me { color: #1d4ed8; }
-  .stats { font-size: 13px; color: #444; }
 </style>
 </head>
 <body>
 <header>
   <h1><a href="index.html" title="Learn to play, step by step">Rum-Runner</a></h1>
   <label>Computer <select id="level">
-    <option value="beginner">Beginner (rule of thumb, careless discards)</option>
-    <option value="greedy">Casual (rule of thumb)</option>
-    <option value="advanced" selected>Advanced (smarter rule of thumb)</option>
-    <option value="expert">Expert (learned from thousands of games)</option>
+    <option value="beginner">Beginner</option>
+    <option value="greedy">Casual</option>
+    <option value="advanced" selected>Advanced</option>
+    <option value="expert">Expert</option>
   </select></label>
   <button id="newGame" class="primary">New game</button>
-  <span class="stats" id="stats"></span>
 </header>
 <main>
   <div class="table">
@@ -121,7 +119,6 @@
       </dl>
       <p class="more"><a href="index.html">Learn to play, step by step</a><a href="rum-runner-rules.pdf">The full rules (PDF, one page)</a></p>
     </div>
-    <div class="panel"><h2>Game log</h2><div id="log"></div></div>
   </aside>
 </main>
 
@@ -280,7 +277,7 @@ addEventListener('click', e => { if (suppressClick) { suppressClick = false; e.s
 //   'refill'  after a meld or steal (unless it goes out): with no discard after a meld, draw up to the new target,
 //             which ends the turn; with "draw back up, then discard", draw to the new target + 1
 //   'discard' discard to end the turn (with no discard after a meld: only a last card, which goes out)
-let cfg, G, phase, P, taken, pending, selected, options, fresh, events, firstPlayer = 1, startTime, timerId, level;
+let cfg, G, phase, P, taken, pending, selected, options, fresh, firstPlayer = 1, level;
 let lastWinner = null;  // the last game's winner goes first in the next
 let hoard = null;       // no hoarding: a reshuffle waiting for you to choose which cask to lay down ({ options })
 let meldsAtStart = 0;  // melds in front of the player at the start of the turn (some rules need a number to go out)
@@ -298,20 +295,8 @@ function newGame() {
   if (short) G.discard.unshift(...G.stock.splice(0, G.stock.length - +short[1]));
   handOrder = sortHand(G.hands[HUMAN]);
   fresh = { cards: new Set(), meld: null };
-  $('log').innerHTML = '';
-  startTime = Date.now();
-  clearInterval(timerId);
-  timerId = setInterval(renderStats, 1000);
-  log(`New game. ${firstPlayer === HUMAN ? 'You go' : 'The computer goes'} first${lastWinner === firstPlayer ? ' (winner of the last game)' : ''}.`);
   skipAnimation = true;
   startTurn(firstPlayer);
-}
-
-function log(text, mine = false) {
-  const div = document.createElement('div');
-  div.textContent = text;
-  if (mine) div.className = 'me';
-  $('log').prepend(div);
 }
 
 // Draw one card from the stock, refilling it from the discard pile (all but its top card) when it runs out.
@@ -337,7 +322,6 @@ function popStock() {
 function reshuffle() {
   selftest.reshuffles++;
   G.stock = R.shuffle(G.discard.splice(0, G.discard.length - 1), Math.random);
-  log('The stock ran out: the discard pile (all but its top card) was shuffled into a new stock.');
 }
 function forcedOptions(p) {
   const hand = p === P ? remaining() : G.hands[p];
@@ -357,7 +341,6 @@ function layForced(p, o) {
   G.picked[p] = new Set([...G.picked[p]].filter(c => G.hands[p].includes(c)));
   if (p === P && phase === 'draw') meldsAtStart++;  // laid down before this turn's play: it counts as already in front
   fresh = { cards: new Set(), meld: o.meld };
-  log(`No hoarding: ${p === HUMAN ? 'you' : 'the computer'} laid down ${cardsText(meldOrder(o.meld))}.`, p === HUMAN);
 }
 // You chose which cask to lay down: reshuffle, and finish your draw (on the computer's turn, it carries on drawing)
 function chooseForced(o) {
@@ -386,7 +369,7 @@ const goingOut = () => pending && R.canGoOutWith(pending, cfg, meldsAtStart) && 
 
 function startTurn(p) {
   P = p; G.turn = p; meldsAtStart = G.sides[p].length;
-  taken = new Set(); pending = null; selected = new Set(); events = [];
+  taken = new Set(); pending = null; selected = new Set();
   phase = 'draw';
   if (need() <= 0) toPlay();
   render();
@@ -402,11 +385,9 @@ function draw(source) {
     card = G.discard.pop();
     taken.add(card);
     G.picked[P].add(card);  // public: everyone sees which cards a player takes from the pile
-    events.push({ type: 'pile', card });
   } else {
     card = popStock();
     if (card === undefined) return render();  // waiting for you to lay down a cask (no hoarding)
-    if (card !== null) events.push({ type: 'stock' });
   }
   if (card !== null) {
     G.hands[P].push(card);
@@ -444,7 +425,6 @@ function stealChoices() {  // opponent melds the selected cards can steal
 function choosePlay(play) {
   pending = play;
   selected = new Set();
-  events.push({ type: 'play', play });
   if (!remaining().length && R.canGoOutWith(play, cfg, meldsAtStart)) return endTurn(null);
   phase = (cfg.drawAfterPlay || cfg.noDiscardAfterPlay) && !goingOut() ? 'refill' : 'discard';
   if (phase === 'refill' && need() <= 0) {
@@ -470,26 +450,6 @@ function discard() {
   endTurn(card);
 }
 
-function describe(evts) {
-  const parts = [];
-  for (const e of evts) {
-    const last = parts[parts.length - 1];
-    if (e.type === 'stock') {
-      if (last && last.type === 'stock') last.n++; else parts.push({ type: 'stock', n: 1 });
-    } else if (e.type === 'pile') {
-      if (last && last.type === 'pile') last.cards.push(e.card); else parts.push({ type: 'pile', cards: [e.card] });
-    } else parts.push(e);
-  }
-  return parts.map(e => {
-    if (e.type === 'stock') return `drew ${e.n} card${e.n > 1 ? 's' : ''} from the stock`;
-    if (e.type === 'pile') return `took ${cardsText(e.cards)} from the discard pile`;
-    if (e.type === 'play') return e.play.kind === 'meld' ? `laid down ${cardsText(meldOrder(e.play.meld))}`
-      : e.play.kind === 'add' ? `added ${cardsText(e.play.cards)} to ${P === HUMAN ? 'your' : 'its'} ${cardsText(meldOrder(e.play.from))}`
-      : `stole ${P === HUMAN ? 'the computer’s' : 'your'} ${cardsText(meldOrder(e.play.from))} by adding ${cardsText(e.play.cards)}`;
-    return `discarded ${cardName(e.card)}`;
-  }).join(', ');
-}
-
 function endTurn(card) {
   const play = pending;
   if (play) {
@@ -504,7 +464,6 @@ function endTurn(card) {
     left = left.filter(c => c !== card);
     G.discard.push(card);
     G.thrown[P].add(card % 52);
-    events.push({ type: 'discard', card });
   }
   if (play && play.kind === 'steal') G.stolen = { meld: play.meld, turn: G.turns };  // for the no-steal-back rule
   G.hands[P] = left;
@@ -514,7 +473,6 @@ function endTurn(card) {
     const all = [...G.stock, ...G.discard, ...G.hands.flat(), ...G.sides.flat().flatMap(m => m.cards)];
     if (all.length !== 104 || new Set(all).size !== 104) selftest.errors.push(`cards: ${all.length}, ${new Set(all).size} different`);
   }
-  log((P === HUMAN ? 'You ' : 'Computer ') + (describe(events) || 'passed') + '.', P === HUMAN);
   fresh = { cards: new Set(card !== null ? [card] : []), meld: play ? play.meld : null };
   pending = null;
   if (!left.length && R.canGoOutWith(play, cfg, meldsAtStart)) G.winner = P;
@@ -583,23 +541,14 @@ async function autoTurn(p) {
 function gameOver() {
   phase = 'over';
   lastWinner = G.winner;
-  clearInterval(timerId);
-  const mins = (Date.now() - startTime) / 60000;
-  const msg = G.winner === HUMAN ? 'You win!' : G.winner === COMP ? 'The computer wins.' : 'Nobody could finish: a draw.';
   if (SELFTEST) {
     selftest.games++; selftest.wins += G.winner === HUMAN; selftest.turns += G.turns; report();
     if (selftest.games < +(location.hash.match(/games=(\d+)/)?.[1] ?? 40) && !selftest.errors.length) return setTimeout(newGame, 0);
   }
-  log(`${msg} ${G.turns} turns in ${formatTime(Date.now() - startTime)} (${(mins * 60 / G.turns).toFixed(0)} seconds a turn).`);
   render();
 }
 
 // ---- Drawing the page ----
-const formatTime = ms => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-function renderStats() {
-  if (!G) return;
-  $('stats').textContent = `Turn ${G.turns + (phase === 'over' ? 0 : 1)} · ${formatTime(Date.now() - startTime)}`;
-}
 
 // Cards slide from where they were to where they are now: before redrawing, note where each card is; afterwards,
 // start each moved card at its old place and let it glide to the new one. A card that wasn't on show before (drawn
@@ -646,7 +595,6 @@ function renderMelds(el, melds, owner, freshMeld) {
 
 function render() {
   const before = snapshot();
-  renderStats();
   const sides = sidesNow(), freshMeld = pending ? pending.meld : fresh.meld;
   const compT = R.target({ sides }, COMP, cfg), myT = R.target({ sides }, HUMAN, cfg);
   const compHand = P === COMP ? remaining() : G.hands[COMP];
@@ -704,8 +652,7 @@ function render() {
   const cards = n => n === 1 ? '1 card' : `${n} cards`;
   if (phase === 'over') {
     status.className = 'status win';
-    status.textContent = (G.winner === HUMAN ? 'You win! ' : G.winner === COMP ? 'The computer wins. ' : 'A draw. ')
-      + `${G.turns} turns in ${formatTime(Date.now() - startTime)}.`;
+    status.textContent = G.winner === HUMAN ? 'You win!' : G.winner === COMP ? 'The computer wins.' : 'Nobody could finish: a draw.';
     button('Play again', newGame, true, true);
   } else if (hoard) {
     status.textContent = 'The stock ran out. No hoarding: lay down one of your casks before the reshuffle.';
