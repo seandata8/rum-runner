@@ -47,6 +47,13 @@ function makePlayer(spec, cfg) {
     models[file] ??= JSON.parse(require('fs').readFileSync(file, 'utf8')).model;
     return grandmaster(cfg, models[file], o);
   }
+  if (spec === 'drawer' || spec.startsWith('drawer:')) {  // drawer[:{"pass":true,"k":12,"model":file}] (passing.js)
+    const { drawer } = require('./passing.js');
+    const o = spec.length > 7 ? JSON.parse(spec.slice(7)) : {};
+    const file = o.model ?? require('path').join(__dirname, 'results', 'learned-fun.json');
+    models[file] ??= JSON.parse(require('fs').readFileSync(file, 'utf8')).model;
+    return drawer(cfg, models[file], o);
+  }
   throw new Error(`unknown player ${spec}`);
 }
 
@@ -61,14 +68,15 @@ function playDeal(cfg, specs, seed) {
     R.takeTurn(state, cfg, (s, h, n) => p.source(view(s, me), h, n), (s, h, t, np) => p.decide(view(s, me), cfg, h, t, np),
       random, (s, h, c, n) => p.keep(view(s, me), h, c, n));
   }
-  return { winner: state.winner, turns: state.turns };
+  return { winner: state.winner, turns: state.turns, passes: players.reduce((n, p) => n + (p.passes ?? 0), 0) };
 }
 
 // A's score on one deal played both ways round (0, 0.5 or 1; an unfinished game counts as half)
 function playPair(cfg, a, b, seed) {
   const score = (g, seatOfA) => g.winner === -1 ? 0.5 : g.winner === seatOfA ? 1 : 0;
   const g1 = playDeal(cfg, [a, b], seed), g2 = playDeal(cfg, [b, a], seed);
-  return { score: (score(g1, 0) + score(g2, 1)) / 2, turns: (g1.turns + g2.turns) / 2 };
+  return { score: (score(g1, 0) + score(g2, 1)) / 2, turns: (g1.turns + g2.turns) / 2, passes: (g1.passes + g2.passes) / 2,
+    unfinished: ((g1.winner === -1) + (g2.winner === -1)) / 2 };
 }
 
 if (!isMainThread) {
@@ -94,6 +102,8 @@ function match(cfg, a, b, pairs, { firstSeed = 1 } = {}) {
       score: mean, margin: 1.96 * Math.sqrt(variance / n),
       ordinaryMargin: 1.96 * Math.sqrt(mean * (1 - mean) / (2 * n)),
       turns: results.reduce((s, r) => s + r.turns, 0) / n, pairs: n,
+      passes: results.reduce((s, r) => s + r.passes, 0) / n,           // passes a game (both players)
+      unfinished: results.reduce((s, r) => s + r.unfinished, 0) / n,   // share of games that hit maxTurns
     };
   });
 }

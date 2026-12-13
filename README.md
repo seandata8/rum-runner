@@ -6,7 +6,7 @@ Race to unload your cargo before your rivals unload theirs. Pack it into casks, 
 cask with their own rum and roll it away. Your treasure is never truly yours, the tide turns fast, and no lead is ever
 safe.
 
-- **[Learn to play in 45 seconds](https://seandata8.github.io/rum-runner/)**: an animated walkthrough you can watch or step through
+- **[Learn to play, step by step](https://seandata8.github.io/rum-runner/)**: an animated walkthrough of one short game
 - **[Play against the computer](https://seandata8.github.io/rum-runner/play.html)**: Casual, Advanced or Expert
 - **[Printable rules](rules-sheet/rum-runner-rules.pdf)**: everything on one page
 
@@ -44,7 +44,7 @@ Your target is **7 minus the casks in front of you**, never below 3. No casks: 7
 1. **Draw** one card at a time, each from the stock or the top of the discard pile, until you hold **one more than
    your target**.
 2. **Then do one thing:**
-   - **Discard** a card (but not one you took from the discard pile this turn), *or*
+   - **Discard** a card, *or*
    - **Lay down one cask** in front of you, *or*
    - **Steal:** add 1 or more cards from your hand to any opponent's cask, such as an 8♠ onto their 5♠ 6♠ 7♠.
      **The whole cask moves to your side.**

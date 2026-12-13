@@ -173,7 +173,8 @@ function configFromSettings() {
     setDistinct: $('optSets').value === 'distinct', noStealBack: $('optBack').value === 'no',
     stealMin: +$('optSteal').value, refill: $('optRefill').value, drawAfterPlay: $('optAfter').value === 'now',
     noDiscardAfterPlay: $('optAfter').value === 'nodiscard', lastCardOut: out === 'any',
-    meldOnReshuffle: $('optHoard').value === 'on' };
+    meldOnReshuffle: $('optHoard').value === 'on',
+    discardTaken: true };  // you may throw back a card you just took from the pile (passing.js: it makes no difference)
 }
 
 // ---- Cards ----
@@ -453,7 +454,7 @@ function takeBack() {
 }
 
 function discardProblem(card) {
-  if (taken.has(card)) return 'You took that card from the discard pile this turn, so you can’t throw it back.';
+  if (taken.has(card) && !cfg.discardTaken) return 'You took that card from the discard pile this turn, so you can’t throw it back.';
   if (pending && (cfg.drawAfterPlay || cfg.noDiscardAfterPlay) && !goingOut()) return null;  // after drawing back up or a one-card steal: any other card
   const ok = options.some(o => samePlay(o.play, pending) && o.discard !== null && o.discard % 52 === card % 52);
   if (ok) return null;
@@ -676,7 +677,7 @@ function render() {
   const hand = $('myHand'); hand.innerHTML = '';
   const choosing = mine && (phase === 'play' || phase === 'discard');
   for (const c of orderedHand(myHand)) {
-    const el = cardEl(c, (selected.has(c) && choosing ? 'selected ' : '') + (mine && taken.has(c) ? 'taken ' : ''));
+    const el = cardEl(c, (selected.has(c) && choosing ? 'selected ' : '') + (mine && taken.has(c) && !cfg.discardTaken ? 'taken ' : ''));
     if (choosing) el.onclick = () => { selected.has(c) ? selected.delete(c) : selected.add(c); render(); };
     if (mine && (phase === 'draw' || phase === 'refill') && fresh.cards.has(c)) el.classList.add('fresh');
     makeDraggable(el, c);
@@ -736,7 +737,7 @@ function render() {
         : meld.type === 'set' ? 'a set of the same rank'
         : cfg.blockRun === 'start' ? 'a run starting with the same rank'
         : cfg.blockRun === 'ends' ? 'a run in the same suit that starts or ends with the same card' : 'a run in the same suit'}).`;
-      else hint.textContent = 'You can’t lay that down now: it would leave you only cards you took from the discard pile this turn, which you can’t discard.';
+      else hint.textContent = cfg.discardTaken ? 'You can’t lay that down now.' : 'You can’t lay that down now: it would leave you only cards you took from the discard pile this turn, which you can’t discard.';
     }
   }
   animateFrom(before);
@@ -757,11 +758,11 @@ function renderRules() {
   if (cfg.jokers) rules.push(`${cfg.jokers} jokers are shuffled in. A joker stands for any card in a cask (a cask needs at least 2 real cards); in a run, jokers fill the gaps, and a joker at an end counts as the next card up (or down, if the run already reaches the ace).${cfg.jokerSteal ? ' You can steal with a joker.' : ' You can’t use a joker to steal.'}`);
   if (cfg.meldsToGoOut) rules.push(`You can only go out if you already have at least ${cfg.meldsToGoOut} cask${cfg.meldsToGoOut > 1 ? 's' : ''} in front of you. (Stealing is also defense: take one of theirs and they may not have enough to go out.)`);
   if (cfg.noDiscardAfterPlay) {
-    rules.push('Then either discard one card (not one you took from the discard pile this turn), or, if you laid down a cask or stole, match your new target by discarding or drawing new cards as needed.');
+    rules.push(`Then either discard one card${cfg.discardTaken ? '' : ' (not one you took from the discard pile this turn)'}, or, if you laid down a cask or stole, match your new target by discarding or drawing new cards as needed.`);
     rules.push(outRule ?? 'Empty your hand to win. If a cask or steal leaves you just one card, discard it to go out.');
   } else {
     if (cfg.drawAfterPlay) rules.push('After a cask or steal (unless it takes you out), draw straight away until you hold your new target + 1.');
-    rules.push('Discard one card (not one you took from the discard pile this turn).');
+    rules.push(`Discard one card${cfg.discardTaken ? '' : ' (not one you took from the discard pile this turn)'}.`);
     rules.push(outRule ?? 'Empty your hand to win. You can only go out on a turn you lay down a cask or steal: the play takes all your cards, or all but one, which you discard.');
   }
   if (cfg.blockScope !== 'none') rules.push({

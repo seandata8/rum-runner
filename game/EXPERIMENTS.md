@@ -348,3 +348,26 @@ Advanced. In other words, the Expert again.
   the time instead of 34%) and still plays worse. The play-outs (the Expert on both sides, hands guessed at random) are
   an imperfect teacher, and agreeing with them more isn't the same as winning more.
 - The Expert looks close to a local optimum for this network (32 hidden units, these features).
+
+## Passing (passing.js; results/passing.md, results/passing-no-hoarding.md)
+
+The rule "you can't discard a card you took from the discard pile this turn" came from the design notes (ordinary
+rummy) and was never tested. Without it a player can pass: take the top discard and throw it straight back. The usual
+computer players only take a discard they want, so they never would. `drawer` is the Expert thinking one step ahead
+about where to draw from: the top discard (and then whatever it would do with it, which may be to throw it back) or
+the stock (averaged over 12 cards it might draw). `cfg.discardTaken` allows passing. 4000 deals each, played both ways:
+
+| | Core rules | With No hoarding |
+|---|---|---|
+| The same player passing or not, passing allowed | 50.7% ±1.0 | 49.7% ±1.0 |
+| Passes a game when both may pass | 3.7 | 3.7 |
+| Game length, passing allowed / not | 57.8 / 56.0 turns | 57.3 / 56.0 turns |
+| Unfinished games | 0% | 0% |
+| Against Advanced, passing allowed / not | 59.9% / 61.3% (±1.1) | 59.5% / 60.1% (±1.1) |
+
+Passing gets used (about twice a game by a player who looks for it), but it's worth nothing: the player who passes
+does no better than the same player who can't. Games get about 2 turns longer and never stall, and the gap between
+the Expert and Advanced stays the same within the margin of error. So the rule is gone: from the rules sheet, the
+README, the walkthrough and the play page (which sets `discardTaken: true`).
+(The computer's own habit of never taking back a card it threw away itself stays: that's what stops two computer
+players passing the same card back and forth.)

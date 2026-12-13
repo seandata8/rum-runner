@@ -1,0 +1,11 @@
+# Passing (game/passing.js)
+
+4000 deals, each played both ways round. "drawer" is the Expert thinking one step ahead about where to draw from (passing.js). Rules: the game's rules.
+
+| Match | Rules | Score of the first | Passes a game | Turns | Unfinished |
+|---|---|---|---|---|---|
+| What passing is worth: the same player, passing or not (drawer vs drawer:{"pass":false}) | passing allowed | 50.7% ±1.0 | 1.91 | 57.3 | 0.00% |
+| Both may pass (drawer vs drawer) | passing allowed | 49.4% ±1.0 | 3.74 | 57.8 | 0.00% |
+| Neither may pass (drawer vs drawer) | the rule (no passing) | 49.8% ±1.0 | 0.00 | 56.0 | 0.00% |
+| Against Advanced, passing allowed (drawer vs smart) | passing allowed | 59.9% ±1.1 | 2.56 | 64.9 | 0.04% |
+| Against Advanced, under the rule (drawer vs smart) | the rule (no passing) | 61.3% ±1.1 | 0.00 | 63.1 | 0.00% |

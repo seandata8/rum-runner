@@ -27,6 +27,7 @@ const BASE = {
   multiPlay: false,        // with no discard after a play: any number of melds and steals in a turn, then draw up
   jokers: 0,               // wild cards added to the decks: each stands for any card; a meld needs 2 real cards
   jokerSteal: true,        // jokers may be used in a steal (false: only in your own new melds)
+  discardTaken: false,     // a card taken from the discard pile may be discarded the same turn (so a player can pass)
   meldOnReshuffle: false,  // when the stock runs out, before reshuffling, each player (in seat order from the one
                            // drawing) lays down one meld if they hold one (not their whole hand)
   players: 2,              // players, who take turns in seat order
@@ -517,6 +518,7 @@ function takeTurn(state, cfg, chooseSource, decide, random = Math.random, keepOn
 // empty the hand must go out under the go-out rule; a play may not leave only cards that can't be discarded.
 function finishes(state, cfg, hand, taken, noPlay = false) {
   const out = [], melds = state.sides[state.turn].length;
+  if (cfg.discardTaken) taken = new Set();  // nothing is barred from the discard
   const canGoOutWith = (play, cfg) => canOut(play, cfg, melds);
   const options = noPlay ? [null] : [null, ...plays(state, cfg, hand)];
   for (const play of options) {
