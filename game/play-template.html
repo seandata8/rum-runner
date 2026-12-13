@@ -32,6 +32,9 @@
   .middle { display: flex; gap: 30px; align-items: center; justify-content: center; }
   .pile { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; }
   .pile.clickable .card { cursor: pointer; box-shadow: 0 0 0 3px var(--gold); }
+  /* the discard pile shows the card under the top one too, so a card being discarded lands on it, not on nothing */
+  .stack { position: relative; }
+  .stack .under { position: absolute; left: 0; top: 0; }
   .card { width: 48px; height: 68px; border-radius: 6px; background: #fff; color: var(--ink); border: 1px solid #999; position: relative;
           display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; font-size: 17px;
           user-select: none; flex: none; transition: transform .1s; }
@@ -42,10 +45,10 @@
   .card.small .suit { font-size: 16px; }
   .card.back { background: repeating-linear-gradient(45deg, #8b2c2c 0 6px, #a33a3a 6px 12px); border-color: #fff; }
   .card.none { background: transparent; border: 2px dashed rgba(255,255,255,.4); }
-  .hand .card { cursor: grab; }
-  .hand .card.dragging { opacity: .35; }
-  .hand .card.drop-before { box-shadow: -6px 0 0 -2px var(--gold); }
-  .hand .card.drop-after { box-shadow: 6px 0 0 -2px var(--gold); }
+  .hand { position: relative; }  /* the cards' offsetLeft/Top are measured from here while dragging */
+  .hand .card { cursor: grab; touch-action: none; }
+  .hand .card.lifted { cursor: grabbing; z-index: 30; transition: none; box-shadow: 0 10px 22px rgba(0, 0, 0, .45); }
+  body.dragging, body.dragging * { cursor: grabbing !important; }
   .hand .card.selected { transform: translateY(-12px); box-shadow: 0 0 0 3px var(--sel); }
   .card.fresh { box-shadow: 0 0 0 3px #fff; }
   .status { background: #fff; color: var(--ink); border-radius: 8px; padding: 10px 14px; font-size: 15px; min-height: 44px; text-align: center; }
@@ -80,9 +83,6 @@
     <option value="advanced" selected>Advanced (smarter rule of thumb)</option>
     <option value="expert">Expert (learned from thousands of games)</option>
   </select></label>
-  <button id="sortSuit" title="Put your hand in order by suit">Sort by suit</button>
-  <button id="sortRank" title="Put your hand in order by rank">Sort by rank</button>
-  <span class="stats">or drag your cards to reorder them</span>
   <button id="newGame" class="primary">New game</button>
   <span class="stats" id="stats"></span>
 </header>
@@ -183,55 +183,94 @@ function meldOrder(m) {
   for (let r = m.low; r <= m.high; r++) out.push(real.has(r) ? real.get(r) : wild.shift());
   return out.filter(c => c !== undefined);
 }
-function sortHand(hand, byRank = false) {
-  return hand.slice().sort((a, b) => byRank
-    ? (R.rankOf(a) - R.rankOf(b)) || (R.suitOf(a) - R.suitOf(b))
-    : (R.suitOf(a) - R.suitOf(b)) || (R.rankOf(a) - R.rankOf(b)));
-}
+// by suit, then rank (how your hand is dealt, and the computer's shown at the end)
+const sortHand = hand => hand.slice().sort((a, b) => (R.suitOf(a) - R.suitOf(b)) || (R.rankOf(a) - R.rankOf(b)));
 
-// ---- Your hand's order: you can drag cards around; new cards go on the right ----
-let handOrder = [], dragged = null;
+// ---- Your hand's order: drag cards to rearrange them; new cards go on the right ----
+// While you drag a card, it follows the pointer, and once its middle passes the middle of a card in the hand, that
+// card slides over to make room. Letting go settles the card into the gap.
+let handOrder = [];
+let drag = null;  // { card, el, startX, startY, grabX, grabY, x, y, active }
+let suppressClick = false;  // a drag ends with a click on the card: it isn't one
 function orderedHand(cards) {
   const present = new Set(cards);
   handOrder = handOrder.filter(c => present.has(c));
   for (const c of cards) if (!handOrder.includes(c)) handOrder.push(c);
   return handOrder.slice();
 }
-// Moves `card` next to `other` (before or after it), or to the end when `other` is null
-function moveCard(card, other, before) {
-  if (card === other) return;
-  handOrder = handOrder.filter(c => c !== card);
-  const i = other === null ? handOrder.length : handOrder.indexOf(other) + (before ? 0 : 1);
-  handOrder.splice(i, 0, card);
-  render();
+const handCards = () => [...$('myHand').children].filter(el => el.dataset.key !== undefined);
+// Keep the dragged card under the pointer, wherever its slot in the hand is now
+function placeDragged() {
+  const box = $('myHand').getBoundingClientRect(), el = drag.el;
+  el.style.transform = `translate(${drag.x - drag.grabX - box.left - el.offsetLeft}px, ${drag.y - drag.grabY - box.top - el.offsetTop}px)`;
+}
+// Where the dragged card belongs: after every card whose middle it has passed (row by row, if the hand wraps)
+function dropIndex() {
+  const others = handCards().filter(el => el !== drag.el);
+  if (!others.length) return 0;
+  const box = $('myHand').getBoundingClientRect(), el = drag.el;
+  const cx = drag.x - drag.grabX - box.left + el.offsetWidth / 2, cy = drag.y - drag.grabY - box.top + el.offsetHeight / 2;
+  const mid = o => ({ x: o.offsetLeft + o.offsetWidth / 2, y: o.offsetTop + o.offsetHeight / 2, top: o.offsetTop });
+  const row = others.map(mid).reduce((a, b) => Math.abs(b.y - cy) < Math.abs(a.y - cy) ? b : a).top;
+  return others.filter(o => o.offsetTop < row || (o.offsetTop === row && mid(o).x < cx)).length;
+}
+// Move the dragged card to its new slot; the cards it passes slide over (from where they are drawn now, even mid-slide)
+function reorderLive() {
+  const els = handCards(), i = dropIndex();
+  if (els.indexOf(drag.el) === i) return;
+  const others = els.filter(el => el !== drag.el);
+  const first = new Map(others.map(el => [el, el.getBoundingClientRect()]));
+  others.forEach(el => el.getAnimations().forEach(a => a.cancel()));
+  $('myHand').insertBefore(drag.el, others[i] ?? null);
+  handOrder = handCards().map(el => +el.dataset.key);
+  for (const el of others) {
+    const a = first.get(el), b = el.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+    el.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0 0' }], { duration: 180, easing: 'cubic-bezier(.2, .7, .3, 1)' });
+  }
+  placeDragged();
+}
+// After the hand is redrawn mid-drag (the computer played), pick the dragged card up again
+function resumeDrag() {
+  if (!drag || !drag.active) return;
+  const el = handCards().find(el => +el.dataset.key === drag.card);
+  if (!el) return endDrag();
+  drag.el = el;
+  el.classList.add('lifted');
+  placeDragged();
+}
+function endDrag() {
+  if (!drag) return;
+  const wasActive = drag.active;
+  drag = null;
+  document.body.classList.remove('dragging');
+  if (wasActive) { suppressClick = true; setTimeout(() => { suppressClick = false; }, 0); render(); }  // glides into its slot
 }
 function makeDraggable(el, card) {
-  el.draggable = true;
-  const side = e => { const r = el.getBoundingClientRect(); return e.clientX < r.left + r.width / 2; };
-  const clear = () => document.querySelectorAll('.drop-before, .drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after'));
-  el.addEventListener('dragstart', e => {
-    dragged = card;
-    e.dataTransfer.effectAllowed = 'move';
-    e.dataTransfer.setData('text/plain', String(card));
-    setTimeout(() => el.classList.add('dragging'), 0);
-  });
-  el.addEventListener('dragend', () => { dragged = null; el.classList.remove('dragging'); clear(); });
-  el.addEventListener('dragover', e => {
-    if (dragged === null || dragged === card) return;
-    e.preventDefault();
-    clear();
-    el.classList.add(side(e) ? 'drop-before' : 'drop-after');
-  });
-  el.addEventListener('dragleave', () => el.classList.remove('drop-before', 'drop-after'));
-  el.addEventListener('drop', e => {
-    if (dragged === null) return;
-    e.preventDefault();
-    e.stopPropagation();
-    const moving = dragged;
-    dragged = null;
-    moveCard(moving, card, side(e));
+  el.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || drag) return;
+    drag = { card, el, startX: e.clientX, startY: e.clientY, x: e.clientX, y: e.clientY, active: false };
   });
 }
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  drag.x = e.clientX; drag.y = e.clientY;
+  if (!drag.active) {
+    if (Math.hypot(drag.x - drag.startX, drag.y - drag.startY) < 5) return;  // still a click
+    const r = drag.el.getBoundingClientRect();
+    drag.grabX = drag.startX - r.left; drag.grabY = drag.startY - r.top;
+    drag.active = true;
+    drag.el.getAnimations().forEach(a => a.cancel());
+    drag.el.classList.add('lifted');
+    document.body.classList.add('dragging');
+  }
+  e.preventDefault();
+  placeDragged();
+  reorderLive();
+});
+addEventListener('pointerup', endDrag);
+addEventListener('pointercancel', endDrag);
+addEventListener('click', e => { if (suppressClick) { suppressClick = false; e.stopPropagation(); e.preventDefault(); } }, true);
 
 // ---- The game ----
 // One turn routine for both players: the computer's turns go through the same steps as yours, one at a time, so you
@@ -241,7 +280,7 @@ function makeDraggable(el, card) {
 //   'refill'  after a meld or steal (unless it goes out): with no discard after a meld, draw up to the new target,
 //             which ends the turn; with "draw back up, then discard", draw to the new target + 1
 //   'discard' discard to end the turn (with no discard after a meld: only a last card, which goes out)
-let cfg, G, phase, P, taken, pending, selected, options, fresh, refillDrawn, events, firstPlayer = 1, startTime, timerId, level;
+let cfg, G, phase, P, taken, pending, selected, options, fresh, events, firstPlayer = 1, startTime, timerId, level;
 let lastWinner = null;  // the last game's winner goes first in the next
 let hoard = null;       // no hoarding: a reshuffle waiting for you to choose which cask to lay down ({ options })
 let meldsAtStart = 0;  // melds in front of the player at the start of the turn (some rules need a number to go out)
@@ -329,7 +368,7 @@ function chooseForced(o) {
   if (P === HUMAN) draw('stock'); else render();
 }
 
-// The table with the play being made counted in (it's only final when the turn ends, so you can take it back)
+// The table with the play being made counted in (it's recorded when the turn ends)
 function sidesNow() {
   if (!pending) return G.sides;
   const sides = [G.sides[0].slice(), G.sides[1].slice()];
@@ -347,7 +386,7 @@ const goingOut = () => pending && R.canGoOutWith(pending, cfg, meldsAtStart) && 
 
 function startTurn(p) {
   P = p; G.turn = p; meldsAtStart = G.sides[p].length;
-  taken = new Set(); pending = null; selected = new Set(); refillDrawn = 0; events = [];
+  taken = new Set(); pending = null; selected = new Set(); events = [];
   phase = 'draw';
   if (need() <= 0) toPlay();
   render();
@@ -372,7 +411,6 @@ function draw(source) {
   if (card !== null) {
     G.hands[P].push(card);
     fresh.cards = new Set([card]);
-    if (phase === 'refill') refillDrawn++;
   }
   if (card === null || need() <= 0) {
     if (phase === 'draw') toPlay();
@@ -414,14 +452,6 @@ function choosePlay(play) {
     if (cfg.noDiscardAfterPlay && need() === 0) return endTurn(null);
     phase = 'discard';
   }
-  render();
-}
-
-function takeBack() {
-  if (!pending || refillDrawn) return;
-  pending = null;
-  events = events.filter(e => e.type !== 'play');
-  phase = 'play';
   render();
 }
 
@@ -582,6 +612,7 @@ function snapshot() {
 function animateFrom(before) {
   if (skipAnimation || SELFTEST) { skipAnimation = false; return; }
   for (const el of document.querySelectorAll('[data-key]')) {
+    if (drag && drag.active && +el.dataset.key === drag.card && el.closest('#myHand')) continue;  // follows the pointer
     let from = before.get(el.dataset.key);
     if (!from && el.closest('#myHand, #compHand')) from = before.get('stock');
     if (!from) continue;
@@ -636,11 +667,15 @@ function render() {
   sp.firstChild.onclick = () => drawing && draw('stock');
   const dp = $('discardPile'); dp.innerHTML = '';
   const top = G.discard[G.discard.length - 1];
-  dp.appendChild(top === undefined ? cardEl(null, 'none', null) : cardEl(top, fresh.cards.has(top) ? 'fresh' : ''));
+  const stack = document.createElement('div');
+  stack.className = 'stack';
+  if (G.discard.length > 1) stack.appendChild(cardEl(G.discard[G.discard.length - 2], 'under'));
+  stack.appendChild(top === undefined ? cardEl(null, 'none', null) : cardEl(top, fresh.cards.has(top) ? 'fresh' : ''));
+  dp.appendChild(stack);
   dp.insertAdjacentHTML('beforeend', `<span>Discard pile (${G.discard.length})</span>`);
   const canTakePile = drawing && cfg.refill !== 'stock' && G.discard.length;
   dp.className = 'pile' + (canTakePile ? ' clickable' : '');
-  dp.firstChild.onclick = () => canTakePile && draw('discard');
+  stack.onclick = () => canTakePile && draw('discard');
 
   // your hand
   const myHand = mine ? remaining() : G.hands[HUMAN];
@@ -654,6 +689,7 @@ function render() {
     makeDraggable(el, c);
     hand.appendChild(el);
   }
+  resumeDrag();
 
   // instructions, buttons, hint
   const status = $('status'), actions = $('actions'), hint = $('hint');
@@ -665,7 +701,7 @@ function render() {
     if (primary) b.className = 'primary';
     actions.appendChild(b);
   };
-  const where = 'the stock or the discard pile';
+  const cards = n => n === 1 ? '1 card' : `${n} cards`;
   if (phase === 'over') {
     status.className = 'status win';
     status.textContent = (G.winner === HUMAN ? 'You win! ' : G.winner === COMP ? 'The computer wins. ' : 'A draw. ')
@@ -677,20 +713,18 @@ function render() {
   } else if (!mine || phase === 'between') {
     status.textContent = 'The computer is playing…';
   } else if (phase === 'draw' || phase === 'refill') {
-    const n = need();
-    const what = phase === 'refill' ? 'Draw back up to your target' : 'Your turn';
-    status.textContent = n > 1 ? `${what}: draw ${n} cards, one at a time — click ${where} for each.` : `${what}: draw a card — click ${where}.`;
-    if (phase === 'refill' && !refillDrawn) button('Take back play', takeBack);
+    status.textContent = `Step ${phase === 'refill' ? 3 : 1}: Draw ${cards(need())}`;
   } else {
     const m = meldChoice(), steals = stealChoices();
     if (phase === 'play') {
-      status.textContent = 'Lay down a cask or steal one of the computer’s (then draw back up), or discard a card.'
-        + ' Click cards to select them; drag them to reorder.';
+      // only the moves you can make with this hand
+      const can = kind => options.some(o => o.play && o.play.kind === kind);
+      const moves = ['Discard', can('meld') && 'lay down a cask', can('steal') && 'steal'].filter(Boolean);
+      status.textContent = 'Step 2: ' + (moves.length > 1 ? moves.slice(0, -1).join(', ') + ' or ' + moves[moves.length - 1] : 'Discard');
       button('Lay down cask', () => choosePlay(m), !!m, !!m);
     } else {
-      status.textContent = goingOut() ? 'Discard your last card to go out and win!'
-        : pending ? `You’re one card above your target (${targetNow(P)}): discard a card.` : 'Now choose a card to discard.';
-      if (!refillDrawn) button('Take back play', takeBack);
+      status.textContent = goingOut() ? 'Step 3: Discard your last card to win!'
+        : `Step 3: Discard ${cards(Math.max(1, remaining().length - targetNow(P)))}`;
     }
     const one = selected.size === 1 ? [...selected][0] : null;
     const problem = one !== null ? discardProblem(one) : null;
@@ -707,15 +741,6 @@ function render() {
 }
 
 $('newGame').onclick = newGame;
-$('sortSuit').onclick = () => { handOrder = sortHand(G.hands[HUMAN]); render(); };
-$('sortRank').onclick = () => { handOrder = sortHand(G.hands[HUMAN], true); render(); };
-// Dropping a card past the last one puts it at the end
-$('myHand').addEventListener('dragover', e => { if (dragged !== null) e.preventDefault(); });
-$('myHand').addEventListener('drop', e => {
-  if (dragged === null || e.target !== $('myHand')) return;
-  e.preventDefault();
-  moveCard(dragged, null, false);
-});
 loadLevel();
 $('level').onchange = saveLevel;
 // Self-test options in the address: #selftest&level=<level>&games=<n>&stock=<n>&choose
