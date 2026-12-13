@@ -7,7 +7,7 @@ cask with their own rum and roll it away. Your treasure is never truly yours, th
 safe.
 
 - **[Learn to play, step by step](https://seandata8.github.io/rum-runner/)**: an animated walkthrough of one short game
-- **[Play against the computer](https://seandata8.github.io/rum-runner/play.html)**: Casual, Advanced or Expert
+- **[Play against the computer](https://seandata8.github.io/rum-runner/play.html)**: Beginner, Casual, Advanced or Expert
 - **[Printable rules](rules-sheet/rum-runner-rules.pdf)**: everything on one page
 
 ## The rules
@@ -82,7 +82,7 @@ they draw more on their next turn).
 | `site/index.html` | The walkthrough. `node site/build.js` assembles the whole website in `_site/`. |
 | `game/play-template.html` | The page to play against the computer. `node game/build-play.js` builds `game/play.html` from it, with the rules and the computer players inlined. |
 | `game/rules.js` | The rules engine. |
-| `game/greedy.js`, `game/smart.js`, `game/learned.js`, `game/ai.js` | The computer players: Casual, Advanced and Expert (a small neural network trained on thousands of games of self-play, `game/results/learned-fun.json`). |
+| `game/greedy.js`, `game/smart.js`, `game/learned.js`, `game/ai.js` | The computer players: Beginner (Casual, but half the time it discards a random card), Casual, Advanced and Expert (a small neural network trained on thousands of games of self-play, `game/results/learned-fun.json`). |
 | `rules-sheet/` | The one-page rules sheet ([Quarto](https://quarto.org) and Typst: `quarto render rum-runner-rules.qmd --to typst`). |
 
 The rules were chosen with simulations of many variants, measuring each for drama and for the balance of luck and

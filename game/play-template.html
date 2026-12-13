@@ -77,9 +77,9 @@
 <header>
   <h1><a href="index.html" title="Learn to play, step by step">Rum-Runner</a></h1>
   <label>Computer <select id="level">
-    <option value="beginner">Beginner</option>
+    <option value="beginner" selected>Beginner</option>
     <option value="greedy">Casual</option>
-    <option value="advanced" selected>Advanced</option>
+    <option value="advanced">Advanced</option>
     <option value="expert">Expert</option>
   </select></label>
   <button id="newGame" class="primary">New game</button>
@@ -143,9 +143,10 @@ const RULES = { ...R.BASE, handMax: 7, handMin: 3, meldMin: 3, blockScope: 'none
   discardTaken: true };   // you may throw back a card you just took from the pile (it makes no difference)
 
 // The computer's level is remembered from one visit to the next
-const LEVEL_KEY = 'rumrunner-level';
+// (Beginner to start with: older keys, which held Advanced for everyone who had played, are ignored)
+const LEVEL_KEY = 'rumrunner-computer-level';
 function loadLevel() {
-  const saved = localStorage.getItem(LEVEL_KEY) ?? JSON.parse(localStorage.getItem('rumrunner-settings') || '{}').level;
+  const saved = localStorage.getItem(LEVEL_KEY);
   if (saved && AI_LEVEL[saved]) $('level').value = saved;
 }
 const saveLevel = () => localStorage.setItem(LEVEL_KEY, $('level').value);
@@ -284,7 +285,6 @@ let meldsAtStart = 0;  // melds in front of the player at the start of the turn 
 let skipAnimation = true;
 
 function newGame() {
-  saveLevel();
   cfg = RULES;
   level = $('level').value;
   agents = [AI.makeAI('casual', cfg), AI.makeAI(AI_LEVEL[level] ?? 'strong', cfg, { n: 100, model: __modules['./learned-model.json'] })];

@@ -106,9 +106,15 @@
   .caption p { margin: 4px 0 0; font-size: 18px; }
 
   /* below */
-  .next { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 8px; }
-  .next a { text-decoration: none; font-weight: bold; padding: 10px 18px; border-radius: 10px; border: 2px solid var(--ink); color: var(--ink); background: #fffdf7; }
-  .next a.primary { background: var(--blood); color: var(--parchment); border-color: var(--blood); }
+  /* raised buttons with a solid edge underneath, that press down when clicked; the main one filled in red */
+  .next { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 26px 0 14px; }
+  .next a { text-decoration: none; font-weight: bold; padding: 11px 20px; border-radius: 10px; border: 2px solid var(--ink); color: var(--ink);
+            background: #fffdf7; box-shadow: 0 4px 0 var(--ink), 0 6px 14px rgba(59, 36, 20, .25); transition: transform .08s, box-shadow .08s, background .15s; }
+  .next a:hover { transform: translateY(-1px); background: #fff4d6; box-shadow: 0 5px 0 var(--ink), 0 8px 16px rgba(59, 36, 20, .3); }
+  .next a:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink), 0 2px 4px rgba(59, 36, 20, .25); }
+  .next a.primary { background: var(--blood); color: var(--parchment); border-color: #5c1010; box-shadow: 0 4px 0 #5c1010, 0 6px 14px rgba(59, 36, 20, .3); }
+  .next a.primary:hover { background: #9c2424; box-shadow: 0 5px 0 #5c1010, 0 8px 16px rgba(59, 36, 20, .35); }
+  .next a.primary:active { box-shadow: 0 1px 0 #5c1010, 0 2px 4px rgba(59, 36, 20, .3); }
   h3 { font-size: 24px; color: var(--sea); margin: 28px 0 6px; border-bottom: 1.5px dashed var(--rum); padding-bottom: 3px; }
   .brief { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 28px; }
   .brief h4 { margin: 12px 0 2px; color: var(--blood); font-size: 18px; }
