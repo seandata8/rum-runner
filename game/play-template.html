@@ -56,6 +56,23 @@
   .card.fresh { box-shadow: 0 0 0 3px #fff; }
   .status { background: #fff; color: var(--ink); border-radius: 8px; padding: 10px 14px; font-size: 15px; min-height: 44px; text-align: center; }
   .status.win { background: var(--gold); font-weight: 600; }
+  /* how the game swung: the chart shown when a game ends */
+  .swing { --you: #257de0; --comp: #f47230; position: relative; background: #fff; color: var(--ink); border-radius: 8px; padding: 12px 16px 10px; }
+  .swing[hidden] { display: none; }
+  .swing h2 { font-size: 16px; margin: 0; }
+  .swing .sub { font-size: 12px; color: #666; margin: 2px 0 8px; }
+  .swing .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: #444; margin-bottom: 4px; }
+  .swing .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swing .legend svg { overflow: visible; }
+  .swing .plot svg { display: block; width: 100%; overflow: visible; }
+  .swing .tip { position: absolute; z-index: 5; display: none; pointer-events: none; background: #fff; border: 1px solid #d4d4d4; border-radius: 6px;
+                padding: 6px 9px; font-size: 12px; line-height: 1.45; box-shadow: 0 3px 10px rgba(0, 0, 0, .15); white-space: nowrap; }
+  .swing .tip i { display: inline-block; width: 10px; height: 2px; vertical-align: middle; margin-right: 4px; }
+  .swing details { font-size: 12px; margin-top: 6px; color: #444; }
+  .swing summary { cursor: pointer; }
+  .swing table { border-collapse: collapse; margin-top: 6px; }
+  .swing th, .swing td { padding: 2px 14px 2px 0; text-align: left; border-bottom: 1px solid #f0f0f0; }
+  .swing td.n { text-align: right; font-variant-numeric: tabular-nums; }
   .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: center; min-height: 34px; }
   .hint { text-align: center; min-height: 18px; }
   .card.moving { z-index: 20; }
@@ -103,6 +120,19 @@
       <div class="hint" id="hint"></div>
     </div>
     <div class="status" id="status"></div>
+    <div class="swing" id="swing" hidden>
+      <h2>How the game swung</h2>
+      <p class="sub" id="swingSub"></p>
+      <div class="legend">
+        <span><svg width="18" height="4"><line x1="0" y1="2" x2="18" y2="2" stroke="var(--you)" stroke-width="2"/></svg>You</span>
+        <span><svg width="18" height="4"><line x1="0" y1="2" x2="18" y2="2" stroke="var(--comp)" stroke-width="2"/></svg>Computer</span>
+        <span><svg width="14" height="14"><path d="M7,0.5L8.6,5L13.3,5.2L9.6,8.1L10.9,12.6L7,10L3.1,12.6L4.4,8.1L0.7,5.2L5.4,5Z" fill="#666"/></svg>Stole a cask</span>
+        <span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#fff" stroke="#666" stroke-width="2"/></svg>Laid down a cask</span>
+      </div>
+      <div class="plot" id="swingPlot"></div>
+      <div class="tip" id="swingTip"></div>
+      <details id="swingTable"><summary>Show as a table</summary><div></div></details>
+    </div>
   </div>
   <aside>
     <div class="panel rules"><h2>How to play</h2>
@@ -301,6 +331,7 @@ function newGame() {
   handOrder = sortHand(G.hands[HUMAN]);
   fresh = { cards: new Set(), meld: null };
   skipAnimation = true;
+  startSwing(firstPlayer);
   startTurn(firstPlayer);
 }
 
@@ -482,6 +513,7 @@ function endTurn(card) {
   pending = null;
   if (!left.length && R.canGoOutWith(play, cfg, meldsAtStart)) G.winner = P;
   else if (G.turns >= cfg.maxTurns) G.winner = -1;
+  noteTurn(play, card);
   if (G.winner !== null) return gameOver();
   phase = 'between';
   render();
@@ -551,7 +583,154 @@ function gameOver() {
     if (selftest.games < +(location.hash.match(/games=(\d+)/)?.[1] ?? 40) && !selftest.errors.length) return setTimeout(newGame, 0);
   }
   render();
+  if (swing) { clearTimeout(swing.timer); workOnSwing(); }  // the rest of the chances, flat out, and the chart
 }
+
+// ---- How the game swung: each player's chance of winning after every turn ----
+// After the deal and after every turn the page keeps a copy of the game. A little at a time while you play, and flat
+// out once the game is over, it plays each copy out to the end PLAYOUTS times, from the real hands with the stock
+// shuffled and both sides playing at the computer's level, and counts who wins. The chart appears only when the game
+// is over: before then the chances, worked out from the computer's real hand, would give it away.
+const PLAYOUTS = 200;
+let swing = null;  // { level, players, points: [{ turn, by, kind, text, start, n, wins }], timer }
+
+function startSwing(first) {
+  if (swing) clearTimeout(swing.timer);
+  swing = null;
+  $('swing').hidden = true;
+  if (SELFTEST && !location.hash.includes('swing')) return;
+  const player = () => AI.makeAI(AI_LEVEL[level], cfg, { model: __modules['./learned-model.json'] });
+  swing = { level, players: [player(), player()], points: [] };
+  notePosition(first, null, null, 'The deal');
+  swing.timer = setTimeout(workOnSwing, 50);
+}
+// next: who plays next; by: who just played (null for the deal)
+function notePosition(next, by, kind, text) {
+  const over = G.winner !== null;
+  swing.points.push({ turn: G.turns, by, kind, text,
+    start: over ? null : { ...structuredClone(G), turn: next },
+    n: over ? PLAYOUTS : 0, wins: !over ? 0 : G.winner === HUMAN ? PLAYOUTS : G.winner === -1 ? PLAYOUTS / 2 : 0 });
+}
+function noteTurn(play, card) {
+  if (!swing) return;
+  const who = P === HUMAN ? 'You' : 'Computer';
+  const text = !play ? `${who} discarded ${cardName(card)}`
+    : play.kind === 'steal' ? `${who} stole ${P === HUMAN ? 'the computer’s' : 'your'} ${cardsText(meldOrder(play.from))}`
+    : play.kind === 'meld' ? `${who} laid down ${cardsText(meldOrder(play.meld))}` : `${who} added ${cardsText(play.cards)}`;
+  notePosition(1 - P, P, play ? play.kind : null, G.winner === P ? text + ' and went out' : text);
+}
+function playOut(start, players) {
+  const s = structuredClone(start);
+  s.stock = R.shuffle(s.stock, Math.random);
+  while (s.winner === null) {
+    const me = s.turn, p = players[me];
+    R.takeTurn(s, cfg, (st, h, n) => p.source(AI.view(st, me), h, n), (st, h, t, np) => p.decide(AI.view(st, me), cfg, h, t, np),
+      Math.random, p.keep ? (st, h, c, m) => p.keep(st, h, c, m) : null);
+  }
+  return s.winner;
+}
+function workOnSwing() {
+  const my = swing;
+  if (!my) return;
+  const over = phase === 'over', t0 = performance.now();
+  let p;
+  while ((p = my.points.find(p => p.n < PLAYOUTS)) && performance.now() - t0 < (over ? 50 : 12)) {  // (short slices while you play, so nothing stutters)
+    const w = playOut(p.start, my.players);
+    p.n++;
+    p.wins += w === HUMAN ? 1 : w === -1 ? .5 : 0;
+    if (p.n === PLAYOUTS) p.start = null;
+  }
+  if (over) drawSwing();
+  if (swing === my && (p || !over)) my.timer = setTimeout(workOnSwing, over ? 0 : 25);
+}
+
+function drawSwing() {
+  const box = $('swing'), plot = $('swingPlot');
+  box.hidden = false;
+  const all = swing.points, firstOpen = all.findIndex(p => p.n < PLAYOUTS);
+  const pts = (firstOpen < 0 ? all : all.slice(0, firstOpen)).map(p => ({ ...p, you: p.wins / PLAYOUTS }));
+  const levelName = [...$('level').options].find(o => o.value === swing.level).text;
+  const doneShare = all.reduce((a, p) => a + p.n, 0) / (all.length * PLAYOUTS);
+  $('swingSub').textContent = firstOpen < 0
+    ? `Each player’s chance of winning after every turn: the game played out ${PLAYOUTS} times from there, both sides playing like the ${levelName} computer.`
+    : `Working out the chances… ${Math.round(doneShare * 100)}%`;
+  const W = Math.max(320, plot.clientWidth), H = 230, m = { l: 38, r: 112, t: 10, b: 30 };
+  const T = Math.max(1, all[all.length - 1].turn), pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const x = t => m.l + t / T * pw, y = v => m.t + (1 - v) * ph, f = n => n.toFixed(1);
+  const css = getComputedStyle(box), YOU = css.getPropertyValue('--you').trim(), COMP = css.getPropertyValue('--comp').trim();
+  let svg = '';
+  // grid: 0, 25, 50 (even), 75, 100%
+  for (const v of [0, .25, .5, .75, 1]) {
+    svg += `<line x1="${m.l}" x2="${m.l + pw}" y1="${f(y(v))}" y2="${f(y(v))}" stroke="${v === .5 ? '#bdbdbd' : '#ececec'}" ${v === .5 ? 'stroke-dasharray="4 4"' : ''}/>`;
+    if (v !== .25 && v !== .75) svg += `<text x="${m.l - 6}" y="${f(y(v) + 4)}" text-anchor="end" font-size="11" fill="#666">${v * 100}%</text>`;
+  }
+  const step = T <= 20 ? 5 : T <= 60 ? 10 : 20;
+  for (let t = 0; t <= T; t += step) svg += `<text x="${f(x(t))}" y="${H - m.b + 16}" text-anchor="middle" font-size="11" fill="#666">${t}</text>`;
+  svg += `<text x="${m.l + pw}" y="${H - 2}" text-anchor="end" font-size="11" fill="#666">turn</text>`;
+  // the area between the lines, in the colour of whoever is ahead (split where the lines cross)
+  const band = (t1, a, t2, b) => {
+    const fill = a + b >= 1 ? YOU : COMP;
+    svg += `<polygon points="${f(x(t1))},${f(y(a))} ${f(x(t2))},${f(y(b))} ${f(x(t2))},${f(y(1 - b))} ${f(x(t1))},${f(y(1 - a))}" fill="${fill}" fill-opacity=".13"/>`;
+  };
+  for (let i = 1; i < pts.length; i++) {
+    const [p, q] = [pts[i - 1], pts[i]];
+    if ((p.you - .5) * (q.you - .5) < 0) {
+      const tc = p.turn + (q.turn - p.turn) * (p.you - .5) / (p.you - q.you);
+      band(p.turn, p.you, tc, .5); band(tc, .5, q.turn, q.you);
+    } else band(p.turn, p.you, q.turn, q.you);
+  }
+  // the hover line, drawn under the lines and markers so it never covers them
+  svg += `<line id="swingHover" display="none" y1="${m.t}" y2="${m.t + ph}" stroke="#999"/>`;
+  const line = (v, colour) => `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${f(x(p.turn))},${f(y(v(p)))}`).join('')}" fill="none" stroke="${colour}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  svg += line(p => 1 - p.you, COMP) + line(p => p.you, YOU);
+  // steals (stars: the big moments) and new casks (hollow circles), on the line of whoever made them
+  const star = (cx, cy, R) => 'M' + Array.from({ length: 10 }, (_, k) => {
+    const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? R * .45 : R;
+    return `${f(cx + r * Math.cos(a))},${f(cy + r * Math.sin(a))}`;
+  }).join('L') + 'Z';
+  for (const p of pts) {
+    if (p.kind !== 'steal' && p.kind !== 'meld') continue;
+    const v = p.by === HUMAN ? p.you : 1 - p.you, colour = p.by === HUMAN ? YOU : COMP;
+    svg += p.kind === 'steal'
+      ? `<path d="${star(x(p.turn), y(v), 8)}" fill="${colour}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>`
+      : `<circle cx="${f(x(p.turn))}" cy="${f(y(v))}" r="3.5" fill="#fff" stroke="${colour}" stroke-width="2"/>`;
+  }
+  // each line named at its end
+  if (pts.length) {
+    const last = pts[pts.length - 1], ex = x(last.turn) + 8;
+    let yy = y(last.you), yc = y(1 - last.you);
+    if (Math.abs(yy - yc) < 14) { const mid = (yy + yc) / 2; yy = mid - 7; yc = mid + 7; }
+    const pct = v => Math.round(v * 100) + '%';
+    svg += `<text x="${f(ex)}" y="${f(yy + 4)}" font-size="12" fill="#1d1d1f"><tspan font-weight="600">You</tspan> ${pct(last.you)}</text>`;
+    svg += `<text x="${f(ex)}" y="${f(yc + 4)}" font-size="12" fill="#1d1d1f"><tspan font-weight="600">Computer</tspan> ${pct(1 - last.you)}</text>`;
+  }
+  svg += `<rect x="${m.l - 6}" y="0" width="${pw + 12}" height="${H}" fill="transparent"/>`;
+  plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Each player's chance of winning after every turn">${svg}</svg>`;
+
+  // hover: the nearest turn, both chances, and what happened
+  const tip = $('swingTip'), hover = plot.querySelector('#swingHover'), area = plot.querySelector('rect');
+  const pct = v => Math.round(v * 100) + '%';
+  area.onpointermove = e => {
+    if (!pts.length) return;
+    const r = plot.getBoundingClientRect(), t = (e.clientX - r.left - m.l) / pw * T;
+    const p = pts.reduce((a, b) => Math.abs(b.turn - t) < Math.abs(a.turn - t) ? b : a);
+    hover.setAttribute('x1', x(p.turn)); hover.setAttribute('x2', x(p.turn));
+    hover.setAttribute('display', '');
+    tip.innerHTML = `<b>${p.turn ? 'Turn ' + p.turn : 'Start'}</b> · ${p.text}<br>`
+      + `<i style="background:${YOU}"></i>You ${pct(p.you)} &nbsp; <i style="background:${COMP}"></i>Computer ${pct(1 - p.you)}`;
+    tip.style.display = 'block';
+    const bx = box.getBoundingClientRect(), px = r.left - bx.left + x(p.turn), py = r.top - bx.top + Math.min(y(p.you), y(1 - p.you));
+    tip.style.left = Math.max(4, Math.min(px + 12, bx.width - tip.offsetWidth - 4)) + 'px';
+    tip.style.top = Math.max(4, py - tip.offsetHeight - 8) + 'px';
+  };
+  area.onpointerleave = () => { hover.setAttribute('display', 'none'); tip.style.display = 'none'; };
+
+  // the same numbers as a table
+  $('swingTable').querySelector('div').innerHTML = '<table><tr><th>Turn</th><th>What happened</th><th>You</th><th>Computer</th></tr>'
+    + pts.map(p => `<tr><td class="n">${p.turn}</td><td>${p.text}</td><td class="n">${pct(p.you)}</td><td class="n">${pct(1 - p.you)}</td></tr>`).join('')
+    + '</table>';
+}
+addEventListener('resize', () => { if (swing && !$('swing').hidden) drawSwing(); });
 
 // ---- Drawing the page ----
 
