@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rum-Runner: play against the computer</title>
 <style>
   :root { --felt: #1f5b3f; --felt-dark: #174a33; --ink: #1d1d1f; --red: #c0262d; --gold: #f2c94c; --sel: #3b82f6; }
@@ -49,6 +50,11 @@
   .card.back { background: repeating-linear-gradient(45deg, #8b2c2c 0 6px, #a33a3a 6px 12px); border-color: #fff; }
   .card.none { background: transparent; border: 2px dashed rgba(255,255,255,.4); }
   .hand { position: relative; }  /* the cards' offsetLeft/Top are measured from here while dragging */
+  #myHand { padding: 14px 0; }
+  /* the dock is only a box on a phone; here its parts sit in the table as they always have (the status, full width,
+     14px below the rest) */
+  .dock { display: contents; }
+  .dock .status { align-self: stretch; margin-top: 6px; }
   .hand .card { cursor: grab; touch-action: none; }
   .hand .card.lifted { cursor: grabbing; z-index: 30; transition: none; box-shadow: 0 10px 22px rgba(0, 0, 0, .45); }
   body.dragging, body.dragging * { cursor: grabbing !important; }
@@ -80,6 +86,9 @@
   aside { display: flex; flex-direction: column; gap: 14px; }
   .panel { background: #fff; border-radius: 10px; padding: 12px 14px; border: 1px solid #ddd; }
   .panel h2 { font-size: 14px; margin: 0 0 6px; text-transform: uppercase; letter-spacing: .04em; color: #666; }
+  /* the rules can fold away on a phone; on a laptop they're always open, with nothing to click */
+  .rules summary { display: block; list-style: none; pointer-events: none; }
+  .rules summary::-webkit-details-marker { display: none; }
   .rules { font-size: 13px; }
   .rules p { margin: 0 0 6px; }
   .rules ol { padding-left: 20px; margin: 0 0 10px; }
@@ -88,6 +97,77 @@
   .rules dt { font-weight: 600; }
   .rules dd { margin: 0; }
   .rules .more { display: flex; flex-direction: column; gap: 2px; margin: 0; padding-top: 8px; border-top: 1px solid #eee; }
+  .phone-only { display: none; }
+
+  /* ---- Phones (and narrow windows): one column; your hand, what to do and the buttons pinned to the bottom of the
+     screen, within reach of a thumb; the computer's hand a small fan; the rules folded away below the table ---- */
+  @media (max-width: 700px), (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+    body { -webkit-tap-highlight-color: transparent; touch-action: manipulation; background: var(--felt); }
+    .card { -webkit-user-select: none; -webkit-touch-callout: none; }
+    header { flex-wrap: nowrap; gap: 8px; padding: 8px 10px; padding-top: max(8px, env(safe-area-inset-top)); }
+    header h1 { font-size: 17px; margin: 0; white-space: nowrap; }
+    header label { flex: 1; min-width: 0; max-width: 240px; font-size: 0; gap: 0; }  /* (the word "Computer" goes; the menu stays) */
+    header select { width: 100%; min-width: 0; padding: 6px 30px 6px 10px; background-position: right 11px center; }
+    #newGame { white-space: nowrap; padding: 6px 12px; }
+    main { display: block; padding: 0 0 calc(var(--dock-h, 230px) + 12px); }
+    .table { border-radius: 0; padding: 10px; gap: 10px; }
+    .label { font-size: 12px; }
+    .label b { font-size: 13px; }
+    .row { min-height: 0; }
+    .card.small { width: 30px; height: 42px; font-size: 12px; }
+    .card.small .suit { font-size: 13px; }
+    #compHand { gap: 0; }
+    #compHand .card + .card { margin-left: -22px; }
+    .melds { gap: 8px; min-height: 0; padding: 5px; }
+    .meld { padding: 2px; }
+    .meld .card { margin-right: -15px; }
+    .empty { padding: 8px 4px; font-size: 12px; }
+    .middle { gap: 26px; }
+    .middle .card { width: 42px; height: 59px; font-size: 15px; }
+    .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 6px;
+            padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: var(--felt-dark); color: #fff;
+            border-top: 1px solid rgba(255, 255, 255, .15); box-shadow: 0 -6px 16px rgba(0, 0, 0, .3); }
+    .dock .status { order: -1; margin-top: 0; padding: 8px 10px; min-height: 0; }
+    .dock .label { order: -2; }
+    .dock .actions { order: 2; }
+    .actions { min-height: 0; }
+    .actions:empty, .hint:empty { display: none; }
+    .hint { font-size: 12px; min-height: 0; }
+    /* eight cards across the screen at most, as big as fit */
+    #myHand { --cw: min(46px, calc((100vw - 20px - 7 * 4px) / 8)); gap: 4px; padding: 14px 0 2px; }
+    #myHand .card { width: var(--cw); height: calc(var(--cw) * 1.42); font-size: 16px; }
+    #myHand .card .suit { font-size: 18px; }
+    .actions button { padding: 9px 16px; }
+    .swing { padding: 10px 12px 8px; }
+    .swing .sub { font-size: 11px; }
+    .swing .tip { white-space: normal; max-width: calc(100% - 8px); }
+    .swing .plot rect { touch-action: pan-y; }
+    aside { margin: 12px 10px 0; }
+    .rules summary { pointer-events: auto; cursor: pointer; }
+    .rules summary h2 { margin: 0; display: flex; justify-content: space-between; }
+    .rules summary h2::after { content: "Show"; font-size: 12px; letter-spacing: 0; text-transform: none; color: #2563eb; }
+    .rules[open] summary h2 { margin-bottom: 6px; }
+    .rules[open] summary h2::after { content: "Hide"; }
+    .phone-only { display: inline-block; }
+  }
+  /* Phones on their side: the table's three parts side by side, and the dock in two columns (your hand; what to do) */
+  @media (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+    .table { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; padding-left: max(10px, env(safe-area-inset-left));
+             padding-right: max(10px, env(safe-area-inset-right)); }
+    .table > .swing { grid-column: 1 / -1; }
+    /* (your label is down in the dock, so your casks say whose they are) */
+    #myMelds { flex-wrap: wrap; }
+    #myMelds::before { content: "Your casks"; flex-basis: 100%; text-align: center; font-size: 12px; opacity: .85; }
+    #myMelds:has(.empty)::before { display: none; }
+    .middle { align-self: center; }
+    .dock { display: grid; grid-template-columns: 1fr minmax(220px, 38%); column-gap: 14px; align-items: center;
+            padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+    .dock .label { grid-column: 1; grid-row: 1; }
+    #myHand { grid-column: 1; grid-row: 2 / 5; --cw: min(48px, calc((62vw - 20px - 7 * 4px) / 8)); }
+    .dock .status { grid-column: 2; grid-row: 1 / 3; }
+    .dock .hint { grid-column: 2; grid-row: 3; }
+    .dock .actions { grid-column: 2; grid-row: 4; }
+  }
 </style>
 </head>
 <body>
@@ -114,12 +194,15 @@
     </div>
     <div class="area">
       <div class="melds" id="myMelds"></div>
-      <div class="label" id="myLabel"></div>
-      <div class="row hand" id="myHand" style="padding-top: 14px; padding-bottom: 14px;"></div>
-      <div class="actions" id="actions"></div>
-      <div class="hint" id="hint"></div>
+      <!-- your hand, what to do, and the buttons: pinned to the bottom of a phone's screen (on a laptop, laid out as before) -->
+      <div class="dock" id="dock">
+        <div class="label" id="myLabel"></div>
+        <div class="row hand" id="myHand"></div>
+        <div class="actions" id="actions"></div>
+        <div class="hint" id="hint"></div>
+        <div class="status" id="status"></div>
+      </div>
     </div>
-    <div class="status" id="status"></div>
     <div class="swing" id="swing" hidden>
       <h2>How the game swung</h2>
       <p class="sub" id="swingSub"></p>
@@ -135,7 +218,7 @@
     </div>
   </div>
   <aside>
-    <div class="panel rules"><h2>How to play</h2>
+    <details class="panel rules" id="rulesFold" open><summary><h2>How to play</h2></summary>
       <p>Every turn, three steps:</p>
       <ol>
         <li><b>Draw</b> one card at a time, from the stock or the discard pile, until you hold your target + 1.</li>
@@ -148,7 +231,7 @@
         <dt>Winning</dt><dd>Empty your hand first. You can only go out if you already have 2 casks in front of you. If your last play leaves one card, discard it.</dd>
       </dl>
       <p class="more"><a href="index.html">Learn to play, step by step</a><a href="rum-runner-rules.pdf">The full rules (PDF, one page)</a></p>
-    </div>
+    </details>
   </aside>
 </main>
 
@@ -654,7 +737,9 @@ function drawSwing() {
   $('swingSub').textContent = firstOpen < 0
     ? `Each player’s chance of winning after every turn: the game played out ${PLAYOUTS} times from there, both sides playing like the ${levelName} computer.`
     : `Working out the chances… ${Math.round(doneShare * 100)}%`;
-  const W = Math.max(320, plot.clientWidth), H = 230, m = { l: 38, r: 112, t: 10, b: 30 };
+  // (narrow, on a phone: each line's name and chance on two lines at its end, so the plot keeps most of the width)
+  const W = Math.max(260, plot.clientWidth), narrow = W < 520, H = narrow ? 210 : 230;
+  const m = { l: narrow ? 34 : 38, r: narrow ? 66 : 112, t: 10, b: 30 };
   const T = Math.max(1, all[all.length - 1].turn), pw = W - m.l - m.r, ph = H - m.t - m.b;
   const x = t => m.l + t / T * pw, y = v => m.t + (1 - v) * ph, f = n => n.toFixed(1);
   const css = getComputedStyle(box), YOU = css.getPropertyValue('--you').trim(), COMP = css.getPropertyValue('--comp').trim();
@@ -699,10 +784,13 @@ function drawSwing() {
   if (pts.length) {
     const last = pts[pts.length - 1], ex = x(last.turn) + 8;
     let yy = y(last.you), yc = y(1 - last.you);
-    if (Math.abs(yy - yc) < 14) { const mid = (yy + yc) / 2; yy = mid - 7; yc = mid + 7; }
+    const room = narrow ? 30 : 14;
+    if (Math.abs(yy - yc) < room) { const mid = (yy + yc) / 2, up = yy <= yc ? -1 : 1; yy = mid + up * room / 2; yc = mid - up * room / 2; }
     const pct = v => Math.round(v * 100) + '%';
-    svg += `<text x="${f(ex)}" y="${f(yy + 4)}" font-size="12" fill="#1d1d1f"><tspan font-weight="600">You</tspan> ${pct(last.you)}</text>`;
-    svg += `<text x="${f(ex)}" y="${f(yc + 4)}" font-size="12" fill="#1d1d1f"><tspan font-weight="600">Computer</tspan> ${pct(1 - last.you)}</text>`;
+    const name = (who, v, at) => narrow
+      ? `<text x="${f(ex)}" y="${f(at - 2)}" font-size="11" fill="#1d1d1f"><tspan font-weight="600">${who}</tspan><tspan x="${f(ex)}" dy="13">${pct(v)}</tspan></text>`
+      : `<text x="${f(ex)}" y="${f(at + 4)}" font-size="12" fill="#1d1d1f"><tspan font-weight="600">${who}</tspan> ${pct(v)}</text>`;
+    svg += name('You', last.you, yy) + name('Computer', 1 - last.you, yc);
   }
   svg += `<rect x="${m.l - 6}" y="0" width="${pw + 12}" height="${H}" fill="transparent"/>`;
   plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Each player's chance of winning after every turn">${svg}</svg>`;
@@ -723,13 +811,20 @@ function drawSwing() {
     tip.style.left = Math.max(4, Math.min(px + 12, bx.width - tip.offsetWidth - 4)) + 'px';
     tip.style.top = Math.max(4, py - tip.offsetHeight - 8) + 'px';
   };
-  area.onpointerleave = () => { hover.setAttribute('display', 'none'); tip.style.display = 'none'; };
+  // a mouse shows a turn while it's over the chart; a finger taps (or slides along) and the turn stays until a tap elsewhere
+  area.onpointerdown = area.onpointermove;
+  area.onpointerleave = e => { if (e.pointerType === 'mouse') hideSwingTip(); };
 
   // the same numbers as a table
   $('swingTable').querySelector('div').innerHTML = '<table><tr><th>Turn</th><th>What happened</th><th>You</th><th>Computer</th></tr>'
     + pts.map(p => `<tr><td class="n">${p.turn}</td><td>${p.text}</td><td class="n">${pct(p.you)}</td><td class="n">${pct(1 - p.you)}</td></tr>`).join('')
     + '</table>';
 }
+function hideSwingTip() {
+  $('swingTip').style.display = 'none';
+  $('swingPlot').querySelector('#swingHover')?.setAttribute('display', 'none');
+}
+addEventListener('pointerdown', e => { if (!e.target.closest('#swingPlot')) hideSwingTip(); });
 addEventListener('resize', () => { if (swing && !$('swing').hidden) drawSwing(); });
 
 // ---- Drawing the page ----
@@ -838,6 +933,7 @@ function render() {
     status.className = 'status win';
     status.textContent = G.winner === HUMAN ? 'You win!' : G.winner === COMP ? 'The computer wins.' : 'Nobody could finish: a draw.';
     button('Play again', newGame, true, true);
+    if (PHONE.matches && swing) button('How it swung ↓', () => $('swing').scrollIntoView({ behavior: 'smooth', block: 'start' }));
   } else if (hoard) {
     status.textContent = 'The stock ran out. No hoarding: lay down one of your casks before the reshuffle.';
     for (const o of hoard.options) button(cardsText(meldOrder(o.meld)), () => chooseForced(o), true, true);
@@ -872,6 +968,16 @@ function render() {
 }
 
 $('newGame').onclick = newGame;
+
+// ---- Phones ----
+// The same test as the stylesheet's phone layout
+const PHONE = matchMedia('(max-width: 700px), (max-height: 500px) and (orientation: landscape) and (pointer: coarse)');
+// The page scrolls clear of the dock pinned to the bottom of the screen, however tall it is
+new ResizeObserver(() => document.documentElement.style.setProperty('--dock-h', $('dock').offsetHeight + 'px')).observe($('dock'));
+// The rules start folded away on a phone, and are always open on a laptop
+const fitRules = () => { $('rulesFold').open = !PHONE.matches; };
+PHONE.addEventListener('change', () => { fitRules(); if (swing && !$('swing').hidden) drawSwing(); render(); });
+fitRules();
 loadLevel();
 $('level').onchange = saveLevel;
 // Self-test options in the address: #selftest&level=<level>&games=<n>&stock=<n>&choose
