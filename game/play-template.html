@@ -102,7 +102,7 @@
   /* ---- Phones (and narrow windows): one column, in the laptop's order (your label, hand, buttons and what to do under
      your casks; then the chart when a game ends; then the rules, folded away); smaller, tighter cards; the computer's
      hand a small fan ---- */
-  @media (max-width: 700px), (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+  @media (max-width: 700px), (max-height: 500px) and (orientation: landscape) and (pointer: coarse), (max-height: 500px) and (orientation: landscape) and (hover: none) {
     body { -webkit-tap-highlight-color: transparent; touch-action: manipulation; background: var(--felt); }
     .card { -webkit-user-select: none; -webkit-touch-callout: none; }
     header { flex-wrap: nowrap; gap: 8px; padding: 8px 10px; padding-top: max(8px, env(safe-area-inset-top)); }
@@ -148,17 +148,17 @@
   }
   /* Phones on their side: the computer's side, the piles and your casks side by side; under them, across the width,
      your label, hand, buttons and what to do, then the chart */
-  @media (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+  @media (max-height: 500px) and (orientation: landscape) and (pointer: coarse), (max-height: 500px) and (orientation: landscape) and (hover: none) {
     .table { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; padding-left: max(10px, env(safe-area-inset-left));
              padding-right: max(10px, env(safe-area-inset-right)); }
     .table > .swing { grid-column: 1 / -1; }
-    .table > .area:has(#dock) { display: contents; }
+    .table > .mine { display: contents; }
     .dock > * { grid-column: 1 / -1; justify-self: center; }
     .dock > .status { justify-self: stretch; }
     /* (your label is under the table, so your casks say whose they are) */
     #myMelds { flex-wrap: wrap; align-self: start; }  /* (only as tall as its casks, not the computer's side) */
     #myMelds::before { content: "Your casks"; flex-basis: 100%; text-align: center; font-size: 12px; opacity: .85; }
-    #myMelds:has(.empty)::before { display: none; }
+    #myMelds.bare::before { display: none; }
     .middle { align-self: center; }
     #myHand { --cw: 48px; }
   }
@@ -186,7 +186,7 @@
       <div class="pile" id="stockPile"></div>
       <div class="pile" id="discardPile"></div>
     </div>
-    <div class="area">
+    <div class="area mine">
       <div class="melds" id="myMelds"></div>
       <!-- your label, hand, buttons and what to do (a group only so a phone held sideways can lay them across the width) -->
       <div class="dock" id="dock">
@@ -396,6 +396,16 @@ let hoard = null;       // no hoarding: a reshuffle waiting for you to choose wh
 let meldsAtStart = 0;  // melds in front of the player at the start of the turn (some rules need a number to go out)
 let skipAnimation = true;
 
+// ---- Vibration (only in the Android app, which gives the page RumRunnerApp; in a browser these do nothing) ----
+//   'card'   a tick as you draw or discard
+//   'cask'   a bump when you lay down a cask
+//   'steal'  a buzz when a cask is stolen, by you or from you
+// The bump and the buzz wait for the cards to slide into place.
+function buzz(kind) {
+  const app = window.RumRunnerApp;
+  if (app) setTimeout(() => app.buzz(kind), kind === 'card' ? 0 : 300);
+}
+
 function newGame() {
   cfg = RULES;
   level = $('level').value;
@@ -459,6 +469,7 @@ function layForced(p, o) {
 function chooseForced(o) {
   if (!hoard) return;
   layForced(HUMAN, o);
+  buzz('cask');
   hoard = null; selected = new Set();
   reshuffle();
   if (P === HUMAN) draw('stock'); else render();
@@ -505,6 +516,7 @@ function draw(source) {
   if (card !== null) {
     G.hands[P].push(card);
     fresh.cards = new Set([card]);
+    if (P === HUMAN) buzz('card');
   }
   if (card === null || need() <= 0) {
     if (phase === 'draw') toPlay();
@@ -536,6 +548,8 @@ function stealChoices() {  // opponent melds the selected cards can steal
 }
 
 function choosePlay(play) {
+  if (play.kind === 'steal') buzz('steal');
+  else if (P === HUMAN) buzz('cask');
   pending = play;
   selected = new Set();
   if (!remaining().length && R.canGoOutWith(play, cfg, meldsAtStart)) return endTurn(null);
@@ -577,6 +591,7 @@ function endTurn(card) {
     left = left.filter(c => c !== card);
     G.discard.push(card);
     G.thrown[P].add(card % 52);
+    if (P === HUMAN) buzz('card');
   }
   if (play && play.kind === 'steal') G.stolen = { meld: play.meld, turn: G.turns };  // for the no-steal-back rule
   G.hands[P] = left;
@@ -669,6 +684,17 @@ function gameOver() {
 // shuffled and both sides playing at the computer's level, and counts who wins. The chart appears only when the game
 // is over: before then the chances, worked out from the computer's real hand, would give it away.
 const PLAYOUTS = 200;
+// A deep copy of a game: arrays, sets and plain objects, with anything shared staying shared, like structuredClone
+// (which Android phones with an older WebView don't have)
+function copyGame(v, seen = new Map()) {
+  if (v === null || typeof v !== 'object') return v;
+  if (seen.has(v)) return seen.get(v);
+  const out = Array.isArray(v) ? [] : v instanceof Set ? new Set() : {};
+  seen.set(v, out);
+  if (v instanceof Set) for (const x of v) out.add(copyGame(x, seen));
+  else for (const k of Object.keys(v)) out[k] = copyGame(v[k], seen);
+  return out;
+}
 let swing = null;  // { level, players, points: [{ turn, by, kind, text, start, n, wins }], timer }
 
 function startSwing(first) {
@@ -685,7 +711,7 @@ function startSwing(first) {
 function notePosition(next, by, kind, text) {
   const over = G.winner !== null;
   swing.points.push({ turn: G.turns, by, kind, text,
-    start: over ? null : { ...structuredClone(G), turn: next },
+    start: over ? null : { ...copyGame(G), turn: next },
     n: over ? PLAYOUTS : 0, wins: !over ? 0 : G.winner === HUMAN ? PLAYOUTS : G.winner === -1 ? PLAYOUTS / 2 : 0 });
 }
 function noteTurn(play, card) {
@@ -697,7 +723,7 @@ function noteTurn(play, card) {
   notePosition(1 - P, P, play ? play.kind : null, G.winner === P ? text + ' and went out' : text);
 }
 function playOut(start, players) {
-  const s = structuredClone(start);
+  const s = copyGame(start);
   s.stock = R.shuffle(s.stock, Math.random);
   while (s.winner === null) {
     const me = s.turn, p = players[me];
@@ -850,6 +876,7 @@ function animateFrom(before) {
 
 function renderMelds(el, melds, owner, freshMeld) {
   el.innerHTML = '';
+  el.classList.toggle('bare', !melds.length);
   if (!melds.length) { el.innerHTML = `<div class="empty">${owner === HUMAN ? 'Your casks' : 'Computer’s casks'} go here</div>`; return; }
   const steals = P === HUMAN ? (owner === COMP ? stealChoices() : addChoices()) : [];
   for (const m of melds) {
@@ -965,7 +992,7 @@ $('newGame').onclick = newGame;
 
 // ---- Phones ----
 // The same test as the stylesheet's phone layout
-const PHONE = matchMedia('(max-width: 700px), (max-height: 500px) and (orientation: landscape) and (pointer: coarse)');
+const PHONE = matchMedia('(max-width: 700px), (max-height: 500px) and (orientation: landscape) and (pointer: coarse), (max-height: 500px) and (orientation: landscape) and (hover: none)');
 // The rules start folded away on a phone, and are always open on a laptop
 const fitRules = () => { $('rulesFold').open = !PHONE.matches; };
 PHONE.addEventListener('change', () => { fitRules(); if (swing && !$('swing').hidden) drawSwing(); render(); });
