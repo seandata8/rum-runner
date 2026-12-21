@@ -21,7 +21,7 @@
   body { background: #140c08; display: flex; align-items: center; justify-content: center;
     font-family: 'RR Barlow', 'Barlow Semi Condensed', sans-serif; -webkit-tap-highlight-color: transparent;
     user-select: none; -webkit-user-select: none; }
-  #stage { position: relative; overflow: hidden; flex: none; --u: 1px; }
+  #stage { position: relative; overflow: hidden; flex: none; --u: 1px; touch-action: none; }  /* (no pinch-zoom, even from a button) */
   #table { position: absolute; left: 0; top: 0; width: 100%; height: 100%; touch-action: none; }
   #insets { position: fixed; visibility: hidden; pointer-events: none; padding: env(safe-area-inset-top)
     env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
@@ -1309,7 +1309,11 @@ let deal = false;      // the next show() deals the cards out
 const SELFTEST = location.hash.startsWith('#selftest');  // #selftest&games=<n>&level=<level>&stock=<n>
 const selftest = { games: 0, wins: 0, turns: 0, melds: 0, steals: 0, forced: 0, reshuffles: 0, errors: [] };
 const report = () => { document.title = 'SELFTEST ' + JSON.stringify(selftest); };
-const pause = ms => new Promise(done => setTimeout(done, SELFTEST ? 0 : ms));
+// the computer's pauses, which also wait while the menu is open (as the app does)
+const pause = ms => new Promise(done => setTimeout(function wait() {
+  if (!SELFTEST && !$('sheet').hidden) return setTimeout(wait, 150);
+  done();
+}, SELFTEST ? 0 : ms));
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
 
 const sameCards = (a, b) => a.length === b.length && a.map(R.key).sort().join() === b.map(R.key).sort().join();
@@ -1750,6 +1754,8 @@ const fonts = ["15px 'RR Stencil'", "600 15px 'RR Barlow'", "700 15px 'RR Barlow
 Promise.race([Promise.all(fonts.map(f => document.fonts.load(f))), new Promise(done => setTimeout(done, 2500))])
   .catch(() => {})
   .then(() => { firstPlayer = 1; newGame(); });
+// fonts that arrive late (a slow connection): draw everything again with them
+document.fonts.addEventListener('loadingdone', () => { if (layout) { pictures.clear(); table.scene = null; table.invalidate(); place(); } });
 </script>
 </body>
 </html>
