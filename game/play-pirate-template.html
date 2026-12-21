@@ -569,10 +569,13 @@ class TableLayout {
       L.u = Math.min(width / 411, (height - top - bottom) / 706);
       L.w = width / L.u; L.h = height / L.u;
       const it = top / L.u, ib = bottom / L.u;
-      let spare = L.h - it - ib - 706;
-      // spare height goes to the players' sides first, then the sky
-      const side = 150 + Math.min(34, Math.max(0, spare) / 2);
-      spare -= (side - 150) * 2;
+      let spare = Math.max(0, L.h - it - ib - 706);
+      // a strip of sea with the ship in it comes first (the sides give up some height for it on a short screen), then
+      // spare height goes to the players' sides, then to more sea
+      const SEA_ROOM = 63, sea = Math.min(spare, SEA_ROOM), squeeze = Math.min(28, (SEA_ROOM - sea) / 2);
+      spare -= sea;
+      const grow = Math.min(34, spare / 2), side = 150 - squeeze + grow;
+      spare -= grow * 2;
       const foot = L.h - ib - 6 - Math.min(12, spare * 0.15);
       L.buttonsY = foot - BUTTON_H;
       L.statusY = L.buttonsY - STATUS_H - 2;
@@ -603,7 +606,8 @@ class TableLayout {
       L.handY = foot - L.cardW * CARD_H - 4;
       const matFoot = L.handY - LIFT - 6;
       // (a laptop has height to spare: the sea gets it, up to a point)
-      L.sky = Math.max(it + 16, Math.min(it + 130, matFoot - 190 - EDGE, Math.max(it + 44, matFoot - 222)));
+      // (room for the ship even on a phone, where the sides give up some height for it)
+      L.sky = Math.max(it + 50, Math.min(it + 130, matFoot - 190 - EDGE, Math.max(it + 44, matFoot - 222)));
       L.top = it;
       const matTop = Math.max(L.sky + EDGE + 8, matFoot - 200);
       const middle = 168, half = (r - l - 20 - middle) / 2;
