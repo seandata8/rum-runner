@@ -1570,17 +1570,19 @@ function place() {
   const alone = $('right').hidden, lw = alone ? l.buttonsW : (l.buttonsW - 12) * 0.6, rw = (l.buttonsW - 12) * 0.4;
   put($('left'), l.buttonsX, l.buttonsY, lw, BUTTON_H + 4);
   put($('right'), l.buttonsX + lw + 12, l.buttonsY, rw, BUTTON_H + 4);
-  for (const b of [$('left'), $('right')]) if (!b.hidden) fitText(b.querySelector('.face'), 18.5 * u, 8 * u, b.offsetWidth - 12 * u);
+  for (const b of [$('left'), $('right')]) if (!b.hidden) fitButton(b, 18.5 * u, (b.offsetWidth || 1) - 12 * u);
   put($('menuButton'), l.menuX, l.menuY, 40, 40);
 }
-// the biggest size, up to max, at which the words fit (on 2 lines for the status, on 1 in a button)
-function fitText(el, max, min, width) {
+// A button's words at their full size, or smaller if they wouldn't fit on one line
+const measure = document.createElement('canvas').getContext('2d');
+function fitButton(button, max, room) {
+  const face = button.querySelector('.face'), wide = textWidth(measure, face.textContent, BOLD, max);
+  face.style.fontSize = (wide > room ? max * room / wide : max) + 'px';
+}
+// the biggest size, up to max, at which the status fits on its two lines
+function fitText(el, max, min) {
   let size = max;
   el.style.fontSize = size + 'px';
-  if (width) {
-    while (size > min && el.scrollWidth > width) { size -= 0.5; el.style.fontSize = size + 'px'; }
-    return;
-  }
   while (size > min && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)) { size -= 0.5; el.style.fontSize = size + 'px'; }
 }
 function resize() {
