@@ -535,6 +535,15 @@ class Seascape {
     ship(c);
     c.restore();
   }
+  // all that's left after a sinking: one cask, bobbing. rise: 0 is under water, 1 is afloat.
+  flotsam(c, rise, bob) {
+    c.save();
+    c.translate(this.boatX + 190 * this.boatU, this.sea + (16 - 12 * rise + bob * 1.5) * this.s);
+    c.rotate((14 + 5 * bob) * Math.PI / 180);
+    c.scale(this.s, this.s);
+    cask(c, -11, 8, 22, 20);
+    c.restore();
+  }
   front(c) {
     const { w, sky, sea, s } = this;
     water(c, sea - 3 * s + SHIP_DRAFT * this.boatU, sky, w, SEA, 4, 34, 8);
@@ -716,7 +725,7 @@ const table = {
   chosen: new Set(), canDraw: false, canChoose: false, showAll: false,
   st: null,          // how the game stands (from show)
   l: null, scene: null, toDeal: false, dealtBy: 0, finale: null, finaleStart: 0,
-  drag: -1, dragging: false,
+  drag: -1, dragging: false, wrecked: false,
 
   setLayout(l) {
     this.l = l; this.scene = null; this.finale = null;
@@ -765,12 +774,12 @@ const table = {
     }
   },
 
-  // The game has just ended and you won: the cannon salute, after a wait for the last cards to land. Returns when each
-  // cannon fires, in milliseconds from now.
-  finish(wait) {
+  // The game has just ended: the cannon salute if you won, or the sinking, after a wait for the last cards to land.
+  // Returns when each cannon fires, in milliseconds from now.
+  finish(wait, won) {
     const yours = [];
     for (const k of this.casks) { if (k.owner !== HUMAN) continue; k.yours = yours.length; yours.push(k.g.to.slice()); }
-    this.finale = new Finale(new Seascape(this.l), this.l, yours);
+    this.finale = new Finale(new Seascape(this.l), this.l, yours, won);
     this.finaleStart = performance.now() + wait;
     this.invalidate();
     return this.finale.bangs.map(b => wait + Math.round(b * 1000));
@@ -850,7 +859,8 @@ const table = {
     if (this.toDeal) { this.toDeal = false; this.dealtBy = now + this.dealTime(); this.settle(true, true); }
     const t = Math.max(0, (now - this.finaleStart) / 1000);
     if (this.finale && t >= this.finale.length) this.finale = null;
-    if (!this.scene) this.scene = this.paintScene();
+    const lost = !this.finale && st.over && st.winner === COMP;  // the scene shows what's left of your ship
+    if (!this.scene || lost !== this.wrecked) { this.wrecked = lost; this.scene = this.paintScene(); }
     const c = this.canvas.getContext('2d');
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.drawImage(this.scene, 0, 0);
@@ -859,7 +869,7 @@ const table = {
     for (const k of this.casks) moving = k.g.step(now) || (k.born && now - k.born < GROW) || moving;
 
     c.setTransform(PX, 0, 0, PX, 0, 0);
-    if (this.finale) this.finale.sea(c, t);
+    if (this.finale) this.finale.drawSea(c, t);
     for (let p = 0; p < 2; p++) this.drawMat(c, p);
     this.drawPiles(c);
     for (const id of this.backs) this.drawCard(c, this.cards[id], false);
@@ -939,7 +949,9 @@ const table = {
     const c = b.getContext('2d');
     c.scale(PX, PX);
     const sky = l.sky, w = l.w, sea = new Seascape(l);
-    sea.behind(c); sea.boat(c); sea.front(c);
+    sea.behind(c);
+    if (this.wrecked) sea.flotsam(c, 1, 0); else sea.boat(c);
+    sea.front(c);
     planks(c, sky, w, l.h - sky + 1);
     box(c, 0, sky, w, 10, 0, WOOD_LIGHT);
     box(c, 0, sky + 9, w, 5, 0, WOOD_DARK);
@@ -1027,14 +1039,24 @@ table.canvas.addEventListener('contextmenu', e => e.preventDefault());
 // When you win (Finale.java, the Pirate part): the ship fires its cannons, each shot sends gold flying out of one of
 // your casks, and then a broadside blows them all at once. Worked out from the time since it began, in seconds.
 // =====================================================================================================================
-const COINS = 26, PUFFS = 7, GUNS = 5, DUSK = 0x170D0A;
+const COINS = 26, PUFFS = 7, GUNS = 5, DUSK = 0x170D0A, DEEP = 0x0F3F4C;
+const gentle = t => t * t * (3 - 2 * t);
 const clamp = v => Math.max(0, Math.min(1, v));
 const slowing = t => 1 - (1 - t) ** 3;
 const rnd = (a, b) => a + Math.random() * (b - a);
 class Finale {
   // casks: your casks, each as left, ground, card width, width
-  constructor(sea, l, casks) {
-    this.sea = sea; this.w = l.w; this.h = l.h; this.tall = l.h / 914;
+  constructor(sea, l, casks, won) {
+    this.sea = sea; this.w = l.w; this.h = l.h; this.tall = l.h / 914; this.won = won;
+    if (!won) {
+      this.bangs = [];
+      this.length = 6;
+      // it looms as it sinks: to the same size however small it was up in its strip of sea
+      this.grown = Math.max(1, 0.57 * Math.min(1, 0.4 + 0.6 * this.tall) / sea.boatU);
+      this.boat = this.picture(this.grown);
+      this.makeWater();
+      return;
+    }
     const shots = Math.max(5, casks.length);
     this.bangs = [];  // one at a time, and then the broadside
     for (let i = 0; i < shots; i++) this.bangs[i] = 0.3 + i * Math.min(0.3, 1.9 / shots);
@@ -1053,27 +1075,33 @@ class Finale {
     return b;
   }
   // (x, y) is the middle of the boat, at the water
-  drawBoat(c, x, y, size, degrees) {
+  drawBoat(c, x, y, size, degrees, image = this.boat) {
     c.save(); c.translate(x, y); c.rotate(degrees * Math.PI / 180);
     c.scale(this.sea.boatU * size, this.sea.boatU * size);
-    c.drawImage(this.boat, -62 - 190, -250 - 20, 494, 326);
+    c.drawImage(image, -62 - 190, -250 - 20, 494, 326);
     c.restore();
   }
   homeX() { return this.sea.boatX + 190 * this.sea.boatU; }
   homeY() { return this.sea.boatY + 20 * this.sea.boatU; }
   // the strip of sea, with the ship rocking as it fires
-  sea(c, t) {
+  drawSea(c, t) {
     c.save();
     c.beginPath(); c.rect(0, 0, this.w, this.sea.sky); c.clip();
     this.sea.behind(c);
-    let push = 0, rock = 0;
-    for (const bang of this.bangs) {
-      const d = t - bang;
-      if (d <= 0 || d > 0.6) continue;
-      push += 5 * Math.exp(-d * 9);
-      rock += 2.9 * Math.exp(-d * 8) * Math.sin(d * 26);
+    if (this.won) {
+      let push = 0, rock = 0;
+      for (const bang of this.bangs) {
+        const d = t - bang;
+        if (d <= 0 || d > 0.6) continue;
+        push += 5 * Math.exp(-d * 9);
+        rock += 2.9 * Math.exp(-d * 8) * Math.sin(d * 26);
+      }
+      this.drawBoat(c, this.homeX() + push * this.sea.s, this.homeY(), 1, rock);
+    } else {
+      this.sinking(t);
+      if (this.down < 0.35) this.drawBoat(c, this.bx, this.by, this.size, this.tilt);
+      if (t > 4.2) this.sea.flotsam(c, slowing(clamp((t - 4.2) / 0.5)), Math.sin((this.length - t) * 3));
     }
-    this.drawBoat(c, this.homeX() + push * this.sea.s, this.homeY(), 1, rock);
     this.sea.front(c);
     c.restore();
   }
@@ -1111,6 +1139,7 @@ class Finale {
   portY() { return this.sea.boatY + 34 * this.sea.boatU; }
   // moves the canvas for drawing one of your casks, which jumps when it's hit
   jolt(c, cask, t) {
+    if (!this.won) return;
     let up = 0, turn = 0;
     const k = this.targets[cask];
     if (!k) return;
@@ -1124,7 +1153,13 @@ class Finale {
     c.translate(0, -up);
     rotateAt(c, turn, k[0] + k[3] / 2, k[1] - k[2] * 0.5);
   }
+  // everything that goes over the table
   over(c, t) {
+    if (this.won) return this.salute(c, t);
+    this.verdict(c, t);
+    this.water(c, t);
+  }
+  salute(c, t) {
     c.fillStyle = alpha(DUSK, 0.5 * clamp(t / 0.4) * clamp((this.length - 0.2 - t) / 0.8));
     c.fillRect(0, 0, this.w, this.h);
     for (const p of this.smoke) {
@@ -1178,6 +1213,75 @@ class Finale {
     circle(c, x, y, r, alpha(GOLD, 0.5 * f));
     circle(c, x, y, r * 0.68, alpha(0xFFE09A, 0.7 * f));
     circle(c, x, y, r * 0.36, alpha(PAPER, f));
+  }
+
+  // ---- losing: YOU LOST, the sea comes in, the ship goes down, and it drains away ----
+  makeWater() {
+    const w = this.w, h = this.h;
+    this.bubbles = Array.from({ length: 46 }, () => [rnd(0, w), rnd(0, h), rnd(70, 180), rnd(1.5, 6.5), rnd(0, 7)]);  // x, where, speed, size, start
+    this.trail = Array.from({ length: 34 }, () => [Math.random(), rnd(-88, 88), rnd(2, 8), rnd(0, 7), rnd(156, 312) * Math.min(1, this.tall)]);
+    // the ship under water: tinted with the sea
+    const m = document.createElement('canvas');
+    m.width = this.boat.width; m.height = this.boat.height;
+    const c = m.getContext('2d');
+    c.drawImage(this.boat, 0, 0);
+    c.globalCompositeOperation = 'source-atop';
+    c.fillStyle = alpha(0x175563, 0.36); c.fillRect(0, 0, m.width, m.height);
+    this.murk = m;
+  }
+  // YOU LOST, as big as YOU WIN! is, over a darker table. The water starts up as soon as it's there, and covers it.
+  verdict(c, t) {
+    const dark = clamp(t / 0.3) * (1 - clamp((t - 1) / 1.2)), strong = clamp(t / 0.15) * (1 - clamp((t - 2) / 0.8));
+    if (dark > 0) { c.fillStyle = alpha(NAVY_DARK, 0.66 * dark); c.fillRect(0, 0, this.w, this.h); }
+    if (strong <= 0) return;
+    const k = clamp(t / 0.45) - 1, scale = 0.4 + 0.6 * (k * k * (3 * k + 2) + 1);
+    c.save(); c.translate(this.w / 2, this.h / 2); c.scale(scale, scale);
+    text(c, 'YOU LOST', 0, 18.5, 0.5, STENCIL, 46, alpha(NAVY_DARK, 0.6 * strong));
+    text(c, 'YOU LOST', 0, 16, 0.5, STENCIL, 46, alpha(GOLD, strong));
+    c.restore();
+  }
+  // where the ship and the water's surface are
+  sinking(t) {
+    const sea = this.sea, h = this.h;
+    const tip = gentle(clamp((t - 0.15) / 1.1)), rising = gentle(clamp((t - 0.5) / 1.7)), top = sea.sea + 8 * sea.s, foot = h + 20;
+    this.down = gentle(clamp((t - 0.9) / 3.3));
+    this.drain = gentle(clamp((t - 4.6) / 1.3));
+    this.surface = this.drain > 0 ? top + (foot - top) * this.drain : foot - (foot - top) * rising;
+    const stern = -1;  // the stern goes down first
+    this.tilt = stern * (-35.5 * tip + 19.5 * this.down) + Math.sin(t * 2.2) * 2.9 * (1 - tip * 0.6);
+    this.bx = this.homeX() + (this.w / 2 - this.homeX()) * this.down + Math.sin(t * 1.7) * 9 * this.down;
+    this.by = this.homeY() + 10 * sea.s * tip + (h * 0.755 - this.homeY()) * this.down + this.drain * h * 0.35;
+    this.size = 1 + (this.grown - 1) * this.down;
+  }
+  water(c, t) {
+    this.sinking(t);
+    if (t < 0.5 || this.drain >= 1) return;
+    const w = this.w, h = this.h, sea = this.sea;
+    fillPath(c, this.wave(this.surface - 5, t, 1.4), alpha(SEA_LIGHT, 0.45));
+    const depth = c.createLinearGradient(0, sea.sea, 0, h);
+    depth.addColorStop(0, alpha(SEA, 0.5)); depth.addColorStop(1, alpha(DEEP, 0.72));
+    c.fillStyle = depth; c.fill(this.wave(this.surface, t, 0));
+    c.save();
+    c.beginPath(); c.rect(0, this.surface - 3, w, h); c.clip();
+    this.drawBoat(c, this.bx, this.by, this.size, this.tilt, this.murk);
+    for (const b of this.bubbles) {
+      const y = h - (b[1] + t * b[2]) % h;
+      if (y > this.surface + 8) ring(c, b[0] + Math.sin(t * 3 + b[4]) * 5, y, b[3], 1.3, alpha(CREAM, 0.55));
+    }
+    if (this.down > 0.02 && this.down < 1) {
+      for (const b of this.trail) {
+        const d = (t * 1.3 + b[0]) % 1, y = this.by - 30 * sea.s - d * b[4];
+        if (y > this.surface + 8) ring(c, this.bx + b[1] * this.size * sea.boatU * 1.6 + Math.sin(t * 6 + b[3]) * 4, y, b[2] * (0.6 + d * 0.6), 1.5, alpha(CREAM, 0.75 * (1 - d)));
+      }
+    }
+    c.restore();
+  }
+  wave(y, t, shift) {
+    const p = new Path2D(), w = this.w, h = this.h;
+    p.moveTo(0, h);
+    for (let x = 0; x <= w + 6; x += 6) p.lineTo(x, y + Math.sin(x * 0.035 + t * 4 + shift) * 4 + Math.sin(x * 0.07 - t * 3) * 2);
+    p.lineTo(w + 6, h); p.closePath();
+    return p;
   }
 }
 
@@ -1474,10 +1578,10 @@ function gameOver() {
     if (selftest.games < +(location.hash.match(/games=(\d+)/)?.[1] ?? 20) && !selftest.errors.length) return setTimeout(newGame, 0);
   }
   render();
-  if (G.winner === HUMAN) {
-    $('status').classList.remove('pop'); void $('status').offsetWidth; $('status').classList.add('pop');
-    // the cannons, unless the phone's animations are turned off
-    if (!REDUCED.matches) for (const bang of table.finish(350)) setTimeout(() => buzz('bang'), bang);
+  if (G.winner === HUMAN) { $('status').classList.remove('pop'); void $('status').offsetWidth; $('status').classList.add('pop'); }
+  // the cannons, or the sinking, unless the phone's animations are turned off
+  if (!REDUCED.matches && !SELFTEST && (G.winner === HUMAN || G.winner === COMP)) {
+    for (const bang of table.finish(G.winner === HUMAN ? 350 : 700, G.winner === HUMAN)) setTimeout(() => buzz('bang'), bang);
   }
 }
 
@@ -1498,7 +1602,7 @@ $('right').onclick = () => { if (choosing()) discard(); };
 
 // ---- Showing it ----
 function message(cask, steals) {
-  if (phase === 'over') return G.winner === HUMAN ? 'YOU WIN!' : G.winner === COMP ? 'You lost. The computer wins.' : 'Nobody could finish: a draw.';
+  if (phase === 'over') return G.winner === HUMAN ? 'YOU WIN!' : G.winner === COMP ? (REDUCED.matches ? 'You lost. The computer wins.' : 'The computer wins.') : 'Nobody could finish: a draw.';
   if (hoard) return 'The stock ran out, so lay down a cask';
   if (P === COMP || phase === 'between') return news || 'The computer is playing…';
   if (phase === 'draw' || phase === 'refill') {
@@ -1529,7 +1633,7 @@ function render() {
   for (const c of [...selected]) if (!hands[HUMAN].includes(c)) selected.delete(c);
   const steals = choosing() ? stealChoices() : [];
   table.show({ hands, sides, discard: G.discard, stock: G.stock.length, targets: [R.target({ sides }, HUMAN, cfg), R.target({ sides }, COMP, cfg)],
-    turn: P, over, canDraw, canChoose, chosen: selected, steals, play: pending ?? lastPlay }, deal);
+    turn: P, over, winner: G.winner, canDraw, canChoose, chosen: selected, steals, play: pending ?? lastPlay }, deal);
   deal = false;
 
   const cask = hoard ? hoardChoice() : choosing() ? meldChoice() : null;
