@@ -58,6 +58,7 @@ they draw more on their next turn).
 - You can't add cards to your own casks. You can only extend an opponent's cask, and that steals it.
 - A new cask is always its own cask, even if it matches one you already have (a second set of 6s stands alone, and
   gets stolen separately).
+- If a turn leaves the discard pile empty, turn over the top card of the stock to start it again.
 - If the stock runs out, shuffle the discard pile (all but its top card) to make a new stock.
 
 ### Extra rules (just in case)

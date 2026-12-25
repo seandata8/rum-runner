@@ -27,6 +27,7 @@ const BASE = {
   multiPlay: false,        // with no discard after a play: any number of melds and steals in a turn, then draw up
   jokers: 0,               // wild cards added to the decks: each stands for any card; a meld needs 2 real cards
   jokerSteal: true,        // jokers may be used in a steal (false: only in your own new melds)
+  flipWhenEmpty: false,    // when a turn leaves the discard pile empty, turn the top card of the stock face up onto it
   discardTaken: false,     // a card taken from the discard pile may be discarded the same turn (so a player can pass)
   meldOnReshuffle: false,  // when the stock runs out, before reshuffling, each player (in seat order from the one
                            // drawing) lays down one meld if they hold one (not their whole hand)
@@ -484,6 +485,7 @@ function takeTurn(state, cfg, chooseSource, decide, random = Math.random, keepOn
     state.turns++;
     if (!hand.length && canGoOutWith(play, cfg, before)) state.winner = me;
     else if (state.turns >= cfg.maxTurns) state.winner = -1;
+    flipIfEmpty(state, cfg, them, random);
     state.turn = them;
     return { draws, play, discard, plays };
   }
@@ -510,8 +512,19 @@ function takeTurn(state, cfg, chooseSource, decide, random = Math.random, keepOn
   state.turns++;
   if (!left.length && canGoOutWith(play, cfg, before)) state.winner = me;
   else if (state.turns >= cfg.maxTurns) state.winner = -1;  // stalled
+  flipIfEmpty(state, cfg, them, random);
   state.turn = them;
   return { draws, play, discard };
+}
+
+// cfg.flipWhenEmpty: if the turn left the discard pile empty, turn over the top card of the stock (the next player's
+// share of it, when each seat draws from its own: duplicate.js), so the next player can take it or draw from the stock
+function flipIfEmpty(state, cfg, next, random) {
+  if (!cfg.flipWhenEmpty || state.winner !== null || state.discard.length) return;
+  if (state.stocks) state.stock = state.stocks[next];
+  if (!readyStock(state, random)) return;
+  state.discard.push(state.stock.pop());
+  state.flips = (state.flips ?? 0) + 1;
 }
 
 // The legal ways to finish a turn with this hand: each play (or none) with each allowed discard. A play that would

@@ -247,7 +247,8 @@ const $ = id => document.getElementById(id);
 const RULES = { ...R.BASE, handMax: 7, handMin: 3, meldMin: 3, blockScope: 'none', setDistinct: false, stealMin: 1,
   noStealBack: false, refill: 'either', goOut: 'any', meldsToGoOut: 2, noDiscardAfterPlay: true, lastCardOut: true,
   meldOnReshuffle: true,  // no hoarding: when the stock runs out, everyone holding a cask lays one down
-  discardTaken: true };   // you may throw back a card you just took from the pile (it makes no difference)
+  discardTaken: true,     // you may throw back a card you just took from the pile (it makes no difference)
+  flipWhenEmpty: true };  // a turn that empties the discard pile turns the top card of the stock over onto it
 
 // The computer's level is remembered from one visit to the next
 // (Beginner to start with: older keys, which held Advanced for everyone who had played, are ignored)
@@ -411,7 +412,7 @@ function newGame() {
   level = $('level').value;
   agents = [AI.makeAI('casual', cfg), AI.makeAI(AI_LEVEL[level] ?? 'strong', cfg, { n: 100, model: __modules['./learned-model.json'] })];
   firstPlayer = lastWinner === HUMAN || lastWinner === COMP ? lastWinner : 1 - firstPlayer;
-  hoard = null;
+  hoard = null; flipped = false;
   G = R.newGame(cfg);
   const short = SELFTEST && location.hash.match(/stock=(\d+)/);  // self-test: a short stock, so it runs out often
   if (short) G.discard.unshift(...G.stock.splice(0, G.stock.length - +short[1]));
@@ -420,6 +421,16 @@ function newGame() {
   skipAnimation = true;
   startSwing(firstPlayer);
   startTurn(firstPlayer);
+}
+
+// The discard pile is never left empty: when a turn empties it, the top card of the stock is turned over onto it, so the
+// next player can take it or draw from the stock (rules.js, cfg.flipWhenEmpty)
+let flipped = false;   // a card was just turned over: the next player is told
+function flipIfEmpty() {
+  if (!cfg.flipWhenEmpty || G.winner !== null || G.discard.length || !G.stock.length) return;
+  G.discard.push(G.stock.pop());
+  flipped = true;
+  if (SELFTEST) selftest.flips++;
 }
 
 // Draw one card from the stock, refilling it from the discard pile (all but its top card) when it runs out.
@@ -503,6 +514,7 @@ function startTurn(p) {
 
 function draw(source) {
   if (hoard || (phase !== 'draw' && phase !== 'refill')) return;
+  flipped = false;
   let card;
   if (source === 'discard') {
     if (cfg.refill === 'stock' || !G.discard.length) return;
@@ -605,6 +617,7 @@ function endTurn(card) {
   pending = null;
   if (!left.length && R.canGoOutWith(play, cfg, meldsAtStart)) G.winner = P;
   else if (G.turns >= cfg.maxTurns) G.winner = -1;
+  flipIfEmpty();
   noteTurn(play, card);
   if (G.winner !== null) return gameOver();
   phase = 'between';
@@ -621,7 +634,7 @@ const computerDecide = (st, hand, t, noPlay) => agents[P].decide(st, cfg, hand, 
 
 const SELFTEST = location.hash.startsWith('#selftest');  // #selftest, or #selftest-now / -next / -nodiscard for one rule
 const CHOOSE = SELFTEST && location.hash.includes('choose');  // the self-test lays down casks through the on-screen choice
-const selftest = { games: 0, wins: 0, turns: 0, melds: 0, steals: 0, refills: 0, forced: 0, reshuffles: 0, errors: [] };
+const selftest = { games: 0, wins: 0, turns: 0, melds: 0, steals: 0, refills: 0, forced: 0, reshuffles: 0, flips: 0, errors: [] };
 function report() { document.title = 'SELFTEST ' + JSON.stringify(selftest); }
 const pause = ms => new Promise(done => setTimeout(done, SELFTEST ? 0 : ms));
 
@@ -961,7 +974,8 @@ function render() {
   } else if (!mine || phase === 'between') {
     status.textContent = 'The computer is playing…';
   } else if (phase === 'draw' || phase === 'refill') {
-    status.textContent = `Step ${phase === 'refill' ? 3 : 1}: Draw ${cards(need())}`;
+    status.textContent = `Step ${phase === 'refill' ? 3 : 1}: Draw ${cards(need())}` +
+      (flipped ? ' (the discard pile was empty, so a card was turned over onto it)' : '');
   } else {
     const m = meldChoice(), steals = stealChoices();
     if (phase === 'play') {

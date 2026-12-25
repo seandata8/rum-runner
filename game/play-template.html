@@ -114,7 +114,7 @@ const HUMAN = 0, COMP = 1;
 // ---- The rules (the same as play-classic-template's; the Expert player was trained on them) ----
 const RULES = { ...R.BASE, handMax: 7, handMin: 3, meldMin: 3, blockScope: 'none', setDistinct: false, stealMin: 1,
   noStealBack: false, refill: 'either', goOut: 'any', meldsToGoOut: 2, noDiscardAfterPlay: true, lastCardOut: true,
-  meldOnReshuffle: true, discardTaken: true };
+  meldOnReshuffle: true, discardTaken: true, flipWhenEmpty: true };
 
 // The computer's level, shared with the other play page
 const LEVELS = [['beginner', 'Beginner', 'beginner'], ['greedy', 'Casual', 'casual'], ['advanced', 'Advanced', 'strong'], ['expert', 'Expert', 'learned']];
@@ -839,8 +839,9 @@ const table = {
   put(id, place, now, move, wait, time, x, y, w, up) {
     const c = this.cards[id], l = this.l, side = up ? 1 : 0, centred = place === HAND ? 1 : 0;
     if (c.place === HIDDEN) {
-      // a card that wasn't on show comes from the stock; one uncovered on the discard pile was there all along
-      const fromStock = move && (place === HAND || place === BACKS || wait > 0);
+      // a card that wasn't on show comes from the stock (as does one turned over onto the empty discard pile); one
+      // uncovered on the discard pile was there all along
+      const fromStock = move && (place === HAND || place === BACKS || wait > 0 || id === this.st.flipped);
       if (fromStock) c.g.jump(l.stockX, l.pilesY, l.pileW, 0, centred);
       else c.g.jump(x, y, w, side, centred);
     }
@@ -1307,7 +1308,7 @@ let news = '';         // what the computer has just done
 let deal = false;      // the next show() deals the cards out
 
 const SELFTEST = location.hash.startsWith('#selftest');  // #selftest&games=<n>&level=<level>&stock=<n>
-const selftest = { games: 0, wins: 0, turns: 0, melds: 0, steals: 0, forced: 0, reshuffles: 0, errors: [] };
+const selftest = { games: 0, wins: 0, turns: 0, melds: 0, steals: 0, forced: 0, reshuffles: 0, flips: 0, errors: [] };
 const report = () => { document.title = 'SELFTEST ' + JSON.stringify(selftest); };
 // the computer's pauses, which also wait while the menu is open (as the app does). Keep pause on one line: the Android
 // app's parity check (tools/parity/parity.js) swaps it out to play whole games instantly.
@@ -1341,7 +1342,7 @@ function newGame() {
   const lv = LEVELS.find(l => l[0] === level)[2];
   agents = [AI.makeAI('casual', cfg), AI.makeAI(lv, cfg, { n: 100, model: __modules['./learned-model.json'] })];
   firstPlayer = lastWinner === HUMAN || lastWinner === COMP ? lastWinner : 1 - firstPlayer;
-  hoard = null; lastPlay = null; news = ''; selected = new Set();
+  hoard = null; lastPlay = null; news = ''; selected = new Set(); flipped = false;
   G = R.newGame(cfg);
   const short = SELFTEST && location.hash.match(/stock=(\d+)/);  // self-test: a short stock, so it runs out often
   if (short) G.discard.unshift(...G.stock.splice(0, G.stock.length - +short[1]));
@@ -1350,6 +1351,16 @@ function newGame() {
   $('status').classList.remove('big', 'pop');
   deal = true;
   startTurn(firstPlayer);
+}
+
+// The discard pile is never left empty: when a turn empties it, the top card of the stock is turned over onto it, so the
+// next player can take it or draw from the stock (rules.js, cfg.flipWhenEmpty)
+let flipped = false;   // a card was just turned over: the next player is told
+function flipIfEmpty() {
+  if (!cfg.flipWhenEmpty || G.winner !== null || G.discard.length || !G.stock.length) return;
+  G.discard.push(G.stock.pop());
+  flipped = true;
+  if (SELFTEST) selftest.flips++;
 }
 
 // Draw one card from the stock, refilling it from the discard pile (all but its top card) when it runs out. No
@@ -1430,6 +1441,7 @@ function startTurn(p) {
 
 function draw(source) {
   if (hoard || (phase !== 'draw' && phase !== 'refill')) return;
+  flipped = false;
   let card;
   if (source === 'discard') {
     if (cfg.refill === 'stock' || !G.discard.length) return;
@@ -1525,6 +1537,7 @@ function endTurn(card) {
   pending = null;
   if (!left.length && R.canGoOutWith(play, cfg, meldsAtStart)) G.winner = P;
   else if (G.turns >= cfg.maxTurns) G.winner = -1;
+  flipIfEmpty();
   if (G.winner !== null) return gameOver();
   phase = 'between';
   render();
@@ -1613,6 +1626,7 @@ function message(cask, steals) {
   if (hoard) return 'The stock ran out, so lay down a cask';
   if (P === COMP || phase === 'between') return news || 'The computer is playing…';
   if (phase === 'draw' || phase === 'refill') {
+    if (flipped) return `A card was turned over onto the empty pile. Draw ${count(need(), 'card')}`;
     return (phase === 'refill' ? 'Now draw ' : 'Draw ') + count(need(), 'card') + (phase === 'refill' ? ' to reach your target' : ' from either pile');
   }
   if (phase === 'discard') {
@@ -1639,7 +1653,7 @@ function render() {
   const hands = [mine ? remaining() : G.hands[HUMAN], P === COMP ? remaining() : G.hands[COMP]];
   for (const c of [...selected]) if (!hands[HUMAN].includes(c)) selected.delete(c);
   const steals = choosing() ? stealChoices() : [];
-  table.show({ hands, sides, discard: G.discard, stock: G.stock.length, targets: [R.target({ sides }, HUMAN, cfg), R.target({ sides }, COMP, cfg)],
+  table.show({ hands, sides, discard: G.discard, flipped: flipped ? G.discard[G.discard.length - 1] : null, stock: G.stock.length, targets: [R.target({ sides }, HUMAN, cfg), R.target({ sides }, COMP, cfg)],
     turn: P, over, winner: G.winner, canDraw, canChoose, chosen: selected, steals, play: pending ?? lastPlay }, deal);
   deal = false;
 
