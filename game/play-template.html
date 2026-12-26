@@ -6,17 +6,19 @@
 <meta name="theme-color" content="#f8dca6">
 <title>Rum-Runner: play against the computer</title>
 <!--
-  Rum-Runner against the computer, in the Android app's Pirate look: a pirate ship at sunset, treasure map cards and a
-  table of dark planks, everything drawn on a canvas. A port of the app's drawing code (~/AndroidStudioProjects/
-  rum-runner-app: Art, Boats, Seascape, TableLayout, TableView, the Pirate win in Finale, ChunkyButton). The game itself
-  is this repo's: the rules and computer players are inlined by build-play.js, and the turn routine is play-classic-template's.
-  Fonts (open license, in fonts/): Stardos Stencil, Barlow Semi Condensed, Metal Mania.
+  Rum-Runner against the computer, in the Android app's two looks, chosen in the menu: Pirate (the first you see: a
+  pirate ship at sunset, treasure map cards and a table of dark planks) and Prohibition (a wooden motorboat, art deco
+  cards and green felt). Everything is drawn on a canvas. A port of the app's drawing code (~/AndroidStudioProjects/
+  rum-runner-app: Art, Boats, Seascape, TableLayout, TableView, Finale, ChunkyButton, the theme pictures in Sheet). The
+  game itself is this repo's: the rules and computer players are inlined by build-play.js, and the turn routine is
+  play-classic-template's. Fonts (open license, in fonts/): Stardos Stencil, Barlow Semi Condensed, Metal Mania, Righteous.
 -->
 <style>
   @font-face { font-family: 'RR Stencil'; src: url(fonts/stardos-stencil.ttf); }
   @font-face { font-family: 'RR Barlow'; src: url(fonts/barlow-semibold.ttf); font-weight: 600; }
   @font-face { font-family: 'RR Barlow'; src: url(fonts/barlow-bold.ttf); font-weight: 700; }
   @font-face { font-family: 'RR Mania'; src: url(fonts/metal-mania.ttf); }
+  @font-face { font-family: 'RR Righteous'; src: url(fonts/righteous.ttf); }
   html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
   body { background: #140c08; display: flex; align-items: center; justify-content: center;
     font-family: 'RR Barlow', 'Barlow Semi Condensed', sans-serif; -webkit-tap-highlight-color: transparent;
@@ -76,6 +78,10 @@
     color: #fbf1dc; transform: translateY(3px); }
   #sheet .levels .chosen { --face: #fbf1dc; --edge: #c9b68f; }
   #sheet .levels .chosen .face { outline: 2.5px solid #f0b341; outline-offset: -3.5px; }
+  #sheet .themes { display: flex; gap: 12px; margin-top: 8px; }
+  #sheet .themes button { flex: 1; min-width: 0; height: 150px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 12px; }
+  #sheet .themes button:focus-visible { outline: 2px solid #12303a; outline-offset: 2px; }
+  #sheet .themes canvas { display: block; width: 100%; height: 100%; }
   #sheet .links { margin-top: 16px; text-align: center; font-size: 16px; font-weight: 600; }
   #sheet .links a { color: #7f2a1c; }
 </style>
@@ -96,6 +102,8 @@
     <h3>Computer</h3>
     <div class="levels" id="levels"></div>
     <p>A new level starts with the next game.</p>
+    <h3>Theme</h3>
+    <div class="themes" id="themes"></div>
     <button class="chunky navy" id="newGame"><span class="face">New game</span></button>
     <div class="links">How to play: <a href="index.html" target="_blank">step by step</a> · <a href="rum-runner-rules.pdf" target="_blank">the rules (PDF)</a></div>
   </div>
@@ -130,14 +138,29 @@ const NAVY = 0x173A47, NAVY_DARK = 0x0E2730, WOOD = 0xB9773F, WOOD_DARK = 0x8A52
 const SEA = 0x1F6C76, SEA_LIGHT = 0x2B7F88, SKY = 0xF8DCA6, SKY2 = 0xF4C083, SKY3 = 0xEC9C66, BRASS = 0xE9CF9A;
 const PARCHMENT = 0xF1DBA9, WORN = 0xE3C58C, WORN_DARK = 0xC79D62, WORN_EDGE = 0xB98F4E, SEPIA = 0x3A2416, SEPIA_RED = 0xA8321F;
 const OAK = 0x5A2E1B, PLANK = 0x4A2F1C, GAP_WOOD = 0x38220F, NAIL = 0x2A1809, GRAIN = 0x6B4528;
-const TABLE = 0x51341F, MAT = 0x2C1B12;  // the Pirate theme's table and the mats on it
+const CARD_EDGE = 0xCDBB95, SAND = 0xC9B68F;
 const CARD_H = 1.42, CORNER = 0.1, TUB_H = 0.82, CARD_UP = 0.9;
 const STENCIL = "'RR Stencil', serif", SEMI = "600 {}px 'RR Barlow', sans-serif", BOLD = "700 {}px 'RR Barlow', sans-serif", MANIA = "'RR Mania', serif";
+const RIGHTEOUS = "'RR Righteous', sans-serif";
+
+// The two looks (Theme.java), in the menu's order: only the boat, the cards and the table change. Pirate comes first here.
+// page: the colour round the table on a screen wider than it.
+const THEMES = {
+  PROHIBITION: { label: 'Prohibition', table: 0x20594F, mat: 0x1A4B43, page: '#0a1f1b' },  // a wooden motorboat, art deco cards, green felt
+  PIRATE: { label: 'Pirate', table: 0x51341F, mat: 0x2C1B12, page: '#140c08' },             // a pirate ship, treasure map cards, dark planks
+};
+const THEME_KEY = 'rumrunner-theme';
+let theme = 'PIRATE';
+try { const saved = localStorage.getItem(THEME_KEY); if (THEMES[saved]) theme = saved; } catch (e) {}
+const pirate = () => theme === 'PIRATE';
+// draws something in a theme that may not be the chosen one
+function inTheme(t, draw) { const was = theme; theme = t; try { draw(); } finally { theme = was; } }
 
 // a colour: 0xRRGGBB, or with a strength (0-1); a string is used as it is
 const alpha = (n, a) => `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`;
 const C = v => typeof v === 'string' ? v : alpha(v, 1);
 const BLACK = a => `rgba(0,0,0,${a})`;
+const mix = (a, b, t) => [16, 8, 0].reduce((n, k) => n + (Math.round((a >> k & 255) + ((b >> k & 255) - (a >> k & 255)) * t) << k), 0);
 
 // A shape from its points: x, y for a line to it, or a curve's control point first
 function trace(p, pts) {
@@ -222,11 +245,34 @@ function blank(c, x, y, w, paper, edge) {
 }
 const between = (a, b, t) => a + (b - a) * t;
 
-// A card face up: a piece of a treasure map, worn at the edges, with a dotted trail to the suit. big: with the large
-// suit too, for a card that isn't covered. centred: 0 has the number in the corner, 1 over the suit in the middle.
-const TRAIL = (() => { const p = new Path2D(); p.moveTo(0.13, CARD_H * 0.9); p.quadraticCurveTo(0.19, CARD_H * 0.67, 0.41, CARD_H * 0.6); return p; })();
+// A card face up, in the theme's style. big: with the large suit too, for a card that isn't covered. centred: 0 has the
+// number in the corner, 1 over the suit in the middle (and nothing else), and between is on its way.
 function card(c, id, x, y, w, big, centred = 0) {
   const extras = big ? 1 - centred : 0;
+  if (pirate()) parchment(c, id, x, y, w, extras, centred);
+  else deco(c, id, x, y, w, extras, centred);
+}
+function rank(c, id, x, y, font, size, color) {
+  const r = RANK_TEXT[R.rankOf(id) - 1], ten = r.length > 1;
+  text(c, r, x, y, 0.5, font, ten ? size * 0.86 : size, color, ten ? -0.06 : 0);
+}
+// Art deco: gold rules top and bottom, and a fan round the large suit. extras: how strongly the large suit and its fan show.
+function deco(c, id, x, y, w, extras, centred) {
+  blank(c, x, y, w, PAPER, CARD_EDGE);
+  const h = w * CARD_H, gold = alpha(GOLD_DARK, 0.85), color = isRed(id) ? RED : INK, s = R.suitOf(id);
+  box(c, x + w * 0.1, y + w * 0.055, w * 0.8, w * 0.022, 0, gold);
+  box(c, x + w * 0.1, y + h - w * 0.075, w * 0.8, w * 0.022, 0, gold);
+  if (extras > 0) {
+    c.strokeStyle = alpha(GOLD_DARK, 0.75 * extras); c.lineWidth = w * 0.016; c.lineCap = 'round';
+    for (const r of [0.62, 0.72, 0.82]) { c.beginPath(); c.arc(x + w, y + h, r * w, Math.PI * 181 / 180, Math.PI * 269 / 180); c.stroke(); }
+    suit(c, s, x + w * 0.405, y + h - w * 0.615, w * 0.53, alpha(color, extras));
+  }
+  rank(c, id, x + w * between(0.28, 0.5, centred), y + w * between(0.41, 0.66, centred), RIGHTEOUS, w * between(0.44, 0.58, centred), color);
+  suit(c, s, x + w * between(0.13, 0.27, centred), y + w * between(0.47, 0.76, centred), w * between(0.3, 0.46, centred), color);
+}
+// A piece of a treasure map: worn at the edges, with a dotted trail to the suit
+const TRAIL = (() => { const p = new Path2D(); p.moveTo(0.13, CARD_H * 0.9); p.quadraticCurveTo(0.19, CARD_H * 0.67, 0.41, CARD_H * 0.6); return p; })();
+function parchment(c, id, x, y, w, extras, centred) {
   blank(c, x, y, w, WORN_DARK, WORN_EDGE);
   const h = w * CARD_H, a = w * 0.035, b = w * 0.08;
   box(c, x + a, y + a, w - 2 * a, h - 2 * a, w * 0.065, WORN);
@@ -241,8 +287,7 @@ function card(c, id, x, y, w, big, centred = 0) {
     c.restore();
     suit(c, s, x + w * 0.42, y + h - w * 0.6, w * 0.48, alpha(color, extras));
   }
-  const rank = RANK_TEXT[R.rankOf(id) - 1], ten = rank.length > 1, size = w * between(0.46, 0.66, centred);
-  text(c, rank, x + w * between(0.295, 0.5, centred), y + w * between(0.415, 0.62, centred), 0.5, MANIA, ten ? size * 0.86 : size, color, ten ? -0.06 : 0);
+  rank(c, id, x + w * between(0.295, 0.5, centred), y + w * between(0.415, 0.62, centred), MANIA, w * between(0.46, 0.66, centred), color);
   suit(c, s, x + w * between(0.155, 0.28, centred), y + w * between(0.515, 0.82, centred), w * between(0.28, 0.44, centred), color);
 }
 // a worn spot on a card's edge, along (along, down) and reaching in by (inX, inY)
@@ -271,19 +316,27 @@ function picture(key, w, h, paint) {
   return b;
 }
 
-// A card face down (a treasure map), shown at width w on its way to toW
+// A card face down (rows of fans, or a treasure map), shown at width w on its way to toW
 function back(c, x, y, w, toW) {
-  const b = picture('back' + Math.round(toW * PX * 4), toW * 1.06, toW * (CARD_H + 0.08), c => paintBack(c, toW * 0.02, toW * 0.02, toW));
+  const b = picture('back' + theme + Math.round(toW * PX * 4), toW * 1.06, toW * (CARD_H + 0.08), c => paintBack(c, toW * 0.02, toW * 0.02, toW));
   const s = w / toW;
   c.drawImage(b, x - w * 0.02, y - w * 0.02, b.width / PX * s, b.height / PX * s);
 }
 function paintBack(c, x, y, w) {
-  blank(c, x, y, w, PARCHMENT, WORN_EDGE);
+  blank(c, x, y, w, pirate() ? PARCHMENT : PAPER, pirate() ? WORN_EDGE : CARD_EDGE);
   const m = w * 0.07, l = x + m, t = y + m, wide = w - 2 * m, high = w * CARD_H - 2 * m;
   c.save();
   c.beginPath(); rrect(c, l, t, wide, high, w * 0.04); c.clip();
-  c.translate(l, t);
-  map(c, wide, high, w);
+  if (pirate()) {
+    c.translate(l, t);
+    map(c, wide, high, w);
+  } else {  // rows of fans
+    box(c, l, t, wide, high, 0, RED);
+    const r = wide / 4, rings = [1, 0.88, 0.62, 0.5, 0.24];
+    for (let j = 0; (j * 0.98 - 1) * r < high; j++) {
+      for (let i = -1; i < 5; i++) rings.forEach((k, n) => circle(c, l + r * (i * 2 + j % 2), t + j * r * 0.98, r * k, n % 2 === 0 ? SKY : RED));
+    }
+  }
   c.restore();
 }
 // A treasure map, w by h: an island in the sea, with a dotted trail to the X. s: the card's width.
@@ -434,10 +487,84 @@ function gull(c, x, y, size) {
 }
 
 // =====================================================================================================================
-// The pirate ship (Boats.java): two masts and dark sails, its bow to the left. About 380 units long, its deck at 0.
+// Each theme's boat (Boats.java). A boat is about 380 units long with its deck at 0: (x, y) is the stern or bow end of the
+// deck, u the size of a unit. cards: what stands in the cask on deck, or null for a stack of closed casks.
 // =====================================================================================================================
-const SHIP_HEIGHT = 244, SHIP_DRAFT = 58;
-function ship(c) {
+// how far each stands above its deck, where its middle is, and how far below the deck the water comes, in units
+const BOATS = { PIRATE: { height: 244, middle: 171, draft: 58 }, PROHIBITION: { height: 150, middle: 188, draft: 56 } };
+function drawBoat(c, t, x, y, u, cards) {
+  c.save(); c.translate(x, y); c.scale(u, u);
+  if (t === 'PIRATE') ship(c, cards);
+  else {
+    c.save(); rotateAt(c, -2.2, 190, 30);  // bow up, at speed
+    motorboat(c, cards);
+    c.restore();
+    foam(c);
+  }
+  c.restore();
+}
+// the boat by itself, neither under way nor in the water, its deck at (0, 0)
+function stillBoat(c, t) { if (t === 'PIRATE') ship(c, null); else motorboat(c, null); }
+// what's on deck
+function load(c, cards, x, ground, w) {
+  const width = caskWidth(cards.length, w, 0.54);
+  caskMouth(c, x, ground, width, w);
+  cards.forEach((id, i) => card(c, id, cardX(x, i, w, 0.54), cardY(ground, w), w, false));
+  cask(c, x, ground, width, w);
+}
+function stack(c, middle, ground, w) {
+  cask(c, middle - w - 3, ground, w, w * 0.95);
+  cask(c, middle + 3, ground, w, w * 0.95);
+  cask(c, middle - w * 0.45, ground - w * 0.95 * TUB_H, w * 0.9, w * 0.86);
+}
+
+// ---- Prohibition: a wooden rum-runner, its bow to the right ----
+const HULL = 0x7C3A1D, HULL_DARK = 0x5E2812, CABIN = 0x9A5229, GLASS = 0xBFDCD2;
+function motorboat(c, cards) {
+  stroke(c, GOLD_DARK, 2.6, [18, -2], [11, -46]);  // the flag
+  poly(c, RED, [11, -46], [-4, -52, -16, -44], [-12, -36, -22, -29], [-2, -34, 14, -29]);
+  poly(c, CABIN, [280, -10], [284, -38], [338, -42], [352, -24], [352, -16]);  // the low cabin
+  stroke(c, GOLD, 3, [282, -39], [339, -43]);
+  poly(c, CABIN, [214, 0], [214, -66], [276, -66], [292, -12]);  // the wheelhouse
+  poly(c, GLASS, [221, -58], [239, -58], [239, -36], [221, -36]);
+  poly(c, GLASS, [245, -58], [263, -58], [263, -36], [245, -36]);
+  poly(c, GLASS, [268, -58], [274, -58], [281, -36], [268, -36]);
+  poly(c, CREAM, [206, -74], [286, -74], [290, -66], [206, -66]);
+  stroke(c, GOLD, 3, [206, -66], [290, -66]);
+  stroke(c, GOLD_DARK, 3, [262, -75], [262, -82]);  // the searchlight
+  poly(c, GOLD, [252, -90], [266, -93], [272, -93], [272, -79], [266, -79], [252, -82]);
+  box(c, 271, -93, 4, 14, 1.5, PAPER);
+  stroke(c, INK, 2, [222, -74], [216, -112]);
+  if (cards) { load(c, cards, 30, 3, 56); cask(c, 172, 1, 34, 34); }
+  else stack(c, 92, 3, 62);
+
+  const hull = shape([2, -2], [150, 4, 230, -6], [320, -18, 388, -34], [380, 10, 366, 70], [26, 70], [8, 40, 2, -2]);
+  fillPath(c, hull, HULL);
+  c.save();
+  c.clip(hull);
+  for (let d = 12; d < 40; d += 11) {
+    stroke(c, alpha(HULL_DARK, 0.8), 1.6, [0, d - 1], [150, d + 5, 230, d - 5], [320, d - 15 + d * 0.1, 392, d - 30 + d * 0.3]);
+  }
+  poly(c, HULL_DARK, [0, 48], [200, 58, 392, 34], [392, 80], [0, 80]);
+  stroke(c, CREAM, 4, [0, 48], [200, 58, 392, 34]);
+  for (let i = 0; i < 3; i++) {  // speed stripes
+    stroke(c, GOLD, 2.6, [150 + i * 34, 16.5 + i * 4.9], [250 + i * 10, 14 + i * 5, 372 - i * 2, -6 + i * 8]);
+  }
+  c.restore();
+  stroke(c, GOLD, 5, [1, -2], [150, 4, 230, -6], [320, -18, 388, -34]);
+  stroke(c, GOLD, 4, [388, -34], [381, 4, 373, 36]);
+}
+function foam(c) {
+  poly(c, CREAM, [296, 66], [334, 60, 352, 44], [366, 30, 388, 30], [378, 38, 384, 44], [396, 40, 408, 46],
+    [396, 50, 400, 56], [412, 54, 424, 62], [404, 72, 296, 72]);
+  const shadow = alpha(SEA_LIGHT, 0.45);
+  stroke(c, shadow, 2.4, [330, 64], [356, 56, 370, 42]);
+  stroke(c, shadow, 2.4, [356, 66], [378, 62, 390, 52]);
+  poly(c, CREAM, [40, 66], [16, 50, -8, 52], [-16, 44, -34, 46], [-26, 52, -36, 56], [-50, 54, -60, 62], [-30, 72, 40, 72]);
+}
+
+// ---- Pirate: two masts and dark sails, its bow to the left ----
+function ship(c, cards) {
   const rope = alpha(INK, 0.55);
   for (const r of [[-40, -58, 92, -196], [92, -196, 214, -222], [214, -222, 372, -28], [92, -196, 40, -14], [214, -222, 290, -18]]) {
     stroke(c, rope, 1.3, [r[0], r[1]], [r[2], r[3]]);
@@ -454,11 +581,8 @@ function ship(c) {
   poly(c, NAVY, [282, -128], [316, -112, 352, -44], [310, -34, 282, -40]);  // the sail astern
   stroke(c, WOOD_DARK, 4.5, [220, -34], [356, -40]);
   stroke(c, WOOD_DARK, 4.5, [282, -130], [282, -38]);
-  // closed casks on deck
-  const middle = 181, ground = 2, w = 68;
-  cask(c, middle - w - 3, ground, w, w * 0.95);
-  cask(c, middle + 3, ground, w, w * 0.95);
-  cask(c, middle - w * 0.45, ground - w * 0.95 * TUB_H, w * 0.9, w * 0.86);
+  if (cards) load(c, cards, 181 - 52 * 1.19, 2, 52);
+  else stack(c, 181, 2, 68);
   stroke(c, WOOD_DARK, 5, [40, -12], [-42, -60]);
 
   const hull = shape([6, -18], [70, -12], [90, 0], [278, 0], [290, -22], [376, -34], [368, 10, 346, 70], [70, 70], [28, 40, 6, -18]);
@@ -494,9 +618,10 @@ function port(c, x, y, size) {
   box(c, x - 1.8, y - 1.8, size + 3.6, size + 3.6, 1.5, GOLD);
   box(c, x, y, size, size, 0, NAVY_DARK);
 }
-// The table top, from y down: a ship's planks
-function planks(c, y, w, h) {
-  box(c, 0, y, w, h, 0, TABLE);
+// The table top, from y down: felt, or a ship's planks
+function tableTop(c, y, w, h) {
+  box(c, 0, y, w, h, 0, THEMES[theme].table);
+  if (!pirate()) return;
   const wide = 64;
   for (let i = 0; i * wide < h; i++) {
     const top = y + 21 + i * wide;
@@ -512,14 +637,16 @@ function planks(c, y, w, h) {
   }
 }
 
-// The strip of sea above the table, with the ship on it (Seascape.java)
+// The strip of sea above the table, with the theme's boat on it (Seascape.java)
 class Seascape {
   constructor(l) {
+    this.theme = theme;
+    const p = pirate();
     this.w = l.w; this.sky = l.sky;
     this.s = Math.max(0.45, Math.min(1.3, (l.sky - l.top) / 94));
     this.sea = l.sky - 26 * this.s;
-    this.boatU = Math.min(0.265 * this.s, (this.sea - 5) / SHIP_HEIGHT);
-    this.boatX = l.sky < 90 ? l.w * 0.58 : l.w - 144 * this.s;
+    this.boatU = Math.min((p ? 0.265 : 0.39) * this.s, (this.sea - 5) / BOATS[theme].height);
+    this.boatX = l.sky < 90 ? l.w * 0.58 : l.w - (p ? 144 : 172) * this.s;
     this.boatY = this.sea - 3 * this.s;
   }
   behind(c) {
@@ -530,11 +657,7 @@ class Seascape {
     gull(c, w * 0.5 + 24 * s, sea - 56 * s, 7 * s);
     water(c, sea, sky, w, SEA_LIGHT, 3, 26, 0);
   }
-  boat(c) {
-    c.save(); c.translate(this.boatX, this.boatY); c.scale(this.boatU, this.boatU);
-    ship(c);
-    c.restore();
-  }
+  boat(c) { drawBoat(c, this.theme, this.boatX, this.boatY, this.boatU, null); }
   // all that's left after a sinking: one cask, bobbing. rise: 0 is under water, 1 is afloat.
   flotsam(c, rise, bob) {
     c.save();
@@ -546,7 +669,7 @@ class Seascape {
   }
   front(c) {
     const { w, sky, sea, s } = this;
-    water(c, sea - 3 * s + SHIP_DRAFT * this.boatU, sky, w, SEA, 4, 34, 8);
+    water(c, sea - 3 * s + BOATS[this.theme].draft * this.boatU, sky, w, SEA, 4, 34, 8);
     glint(c, 30, sky - 7 * s, 30);
     glint(c, 150, sky - 9 * s, 24);
   }
@@ -778,8 +901,8 @@ const table = {
     }
   },
 
-  // The game has just ended: the cannon salute if you won, or the sinking, after a wait for the last cards to land.
-  // Returns when each cannon fires, in milliseconds from now.
+  // The game has just ended: if you won, the fireworks or the cannon salute; if you lost, the sinking. After a wait for
+  // the last cards to land. Returns when each firework bursts or cannon fires, in milliseconds from now.
   finish(wait, won) {
     const yours = [];
     for (const k of this.casks) { if (k.owner !== HUMAN) continue; k.yours = yours.length; yours.push(k.g.to.slice()); }
@@ -874,7 +997,7 @@ const table = {
     for (const k of this.casks) moving = k.g.step(now) || (k.born && now - k.born < GROW) || moving;
 
     c.setTransform(PX, 0, 0, PX, 0, 0);
-    if (this.finale) this.finale.drawSea(c, t);
+    if (this.finale && this.finale.movesBoat()) this.finale.drawSea(c, t);
     for (let p = 0; p < 2; p++) this.drawMat(c, p);
     this.drawPiles(c);
     for (const id of this.backs) this.drawCard(c, this.cards[id], false);
@@ -947,7 +1070,7 @@ const table = {
     caskPicture(c, x, ground, width, w, k.g.to[3], k.g.to[2], !!k.steal);
     if (grown < 1) c.restore();
   },
-  // the parts that never change: the sea, the ship, the planks and the two sides
+  // the parts that never change: the sea, the boat, the table and the two sides
   paintScene() {
     const l = this.l, b = document.createElement('canvas');
     b.width = this.canvas.width; b.height = this.canvas.height;
@@ -957,13 +1080,13 @@ const table = {
     sea.behind(c);
     if (this.wrecked) sea.flotsam(c, 1, 0); else sea.boat(c);
     sea.front(c);
-    planks(c, sky, w, l.h - sky + 1);
+    tableTop(c, sky, w, l.h - sky + 1);
     box(c, 0, sky, w, 10, 0, WOOD_LIGHT);
     box(c, 0, sky + 9, w, 5, 0, WOOD_DARK);
     box(c, 0, sky + 14, w, 7, 0, BLACK(0x29 / 255));
     for (let p = 0; p < 2; p++) {
       const m = l.mat[p], name = p === HUMAN ? 'YOU' : 'COMPUTER';
-      box(c, m.left, m.top, m.width, m.height, 14, MAT);
+      box(c, m.left, m.top, m.width, m.height, 14, THEMES[theme].mat);
       const tag = textWidth(c, name, STENCIL, 15, 0.06) + 20;
       box(c, m.left + 8, m.top + 7, tag, 21, 6, p === HUMAN ? NAVY : RED);
       text(c, name, m.left + 8 + tag / 2, m.top + 23, 0.5, STENCIL, 15, CREAM, 0.06);
@@ -1041,10 +1164,16 @@ table.canvas.addEventListener('pointercancel', e => table.onUp(e, true));
 table.canvas.addEventListener('contextmenu', e => e.preventDefault());
 
 // =====================================================================================================================
-// When you win (Finale.java, the Pirate part): the ship fires its cannons, each shot sends gold flying out of one of
-// your casks, and then a broadside blows them all at once. Worked out from the time since it began, in seconds.
+// How a game ends (Finale.java). Win with Prohibition: night falls, with art deco fireworks and ticker tape. Win with
+// Pirate: the ship fires its cannons, each shot sends gold flying out of one of your casks, and then a broadside blows
+// them all at once. Lose: it says so as the sea fills the screen, your boat sinks, and the water drains away again.
+// Worked out from the time since it began, in seconds.
 // =====================================================================================================================
 const COINS = 26, PUFFS = 7, GUNS = 5, DUSK = 0x170D0A, DEEP = 0x0F3F4C;
+const TAPE = [GOLD, CREAM, 0xD9694F, 0x4FA3A5], BURSTS = [[GOLD, CREAM], [0xE0765B, GOLD], [CREAM, 0x57ACAE]];
+const FLIGHT = 0.35, BURN = 1.15;  // a firework's way up, and its burst
+// x, y, size, when each bursts (on a screen of 411 by 914)
+const FIREWORKS = [[92, 235, 105, 0.35], [312, 185, 120, 0.8], [200, 330, 125, 1.35], [335, 400, 95, 1.85], [75, 420, 100, 2.15], [215, 190, 135, 2.6]];
 const gentle = t => t * t * (3 - 2 * t);
 const clamp = v => Math.max(0, Math.min(1, v));
 const slowing = t => 1 - (1 - t) ** 3;
@@ -1052,14 +1181,21 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 class Finale {
   // casks: your casks, each as left, ground, card width, width
   constructor(sea, l, casks, won) {
-    this.sea = sea; this.w = l.w; this.h = l.h; this.tall = l.h / 914; this.won = won;
+    this.sea = sea; this.w = l.w; this.h = l.h; this.tall = l.h / 914; this.won = won; this.pirate = sea.theme === 'PIRATE';
     if (!won) {
       this.bangs = [];
       this.length = 6;
       // it looms as it sinks: to the same size however small it was up in its strip of sea
-      this.grown = Math.max(1, 0.57 * Math.min(1, 0.4 + 0.6 * this.tall) / sea.boatU);
+      this.grown = Math.max(1, (this.pirate ? 0.57 : 0.84) * Math.min(1, 0.4 + 0.6 * this.tall) / sea.boatU);
       this.boat = this.picture(this.grown);
       this.makeWater();
+      return;
+    }
+    if (!this.pirate) {
+      this.shells = FIREWORKS.map(f => f.slice());  // (not this.fireworks: that's the method that draws them)
+      this.bangs = this.shells.map(f => f[3]);
+      this.length = 5.9;
+      this.makeTape();
       return;
     }
     const shots = Math.max(5, casks.length);
@@ -1070,13 +1206,15 @@ class Finale {
     this.boat = this.picture(1);
     this.makeShots(casks);
   }
-  // the ship by itself, from a picture
+  // whether the boat moves, so drawSea draws the strip of sea in place of the still one
+  movesBoat() { return this.pirate || !this.won; }
+  // the boat by itself, from a picture
   picture(biggest) {
     const px = this.sea.boatU * PX * biggest, b = document.createElement('canvas');
     b.width = Math.max(1, Math.round((432 + 62) * px)); b.height = Math.max(1, Math.round((76 + 250) * px));
     const c = b.getContext('2d');
     c.scale(px, px); c.translate(62, 250);
-    ship(c);
+    stillBoat(c, this.sea.theme);
     return b;
   }
   // (x, y) is the middle of the boat, at the water
@@ -1144,7 +1282,7 @@ class Finale {
   portY() { return this.sea.boatY + 34 * this.sea.boatU; }
   // moves the canvas for drawing one of your casks, which jumps when it's hit
   jolt(c, cask, t) {
-    if (!this.won) return;
+    if (!this.won || !this.pirate) return;
     let up = 0, turn = 0;
     const k = this.targets[cask];
     if (!k) return;
@@ -1160,7 +1298,7 @@ class Finale {
   }
   // everything that goes over the table
   over(c, t) {
-    if (this.won) return this.salute(c, t);
+    if (this.won) return this.pirate ? this.salute(c, t) : this.fireworks(c, t);
     this.verdict(c, t);
     this.water(c, t);
   }
@@ -1220,12 +1358,92 @@ class Finale {
     circle(c, x, y, r * 0.36, alpha(PAPER, f));
   }
 
-  // ---- losing: YOU LOST, the sea comes in, the ship goes down, and it drains away ----
+  // ---- Prohibition: fireworks and ticker tape ----
+  makeTape() {
+    const w = this.w, tall = this.tall, flip = Math.random() < 0.5;  // not the same show every time
+    const size = Math.min(1, 0.35 + 0.65 * tall), wide = Math.min(1.8, w / 411);
+    for (const f of this.shells) {
+      f[0] = (flip ? 411 - f[0] : f[0]) / 411 * w + rnd(-14, 14);
+      f[1] = f[1] * tall + rnd(-12, 12) * tall;
+      f[2] *= size;
+    }
+    // x, when, speed, sway, its pace, start, width, height, spin
+    this.confetti = Array.from({ length: Math.round(150 * wide) }, () => [rnd(0, w), rnd(0.5, 2.4), rnd(280, 460) * tall, rnd(8, 30),
+      rnd(2, 5), rnd(0, 7), rnd(5, 10), rnd(8, 14), rnd(3, 8)]);
+    // x, when, speed, sway, length, start
+    const n = Math.round(13 * wide);
+    this.streamers = Array.from({ length: n }, (_, i) => [(i + rnd(0.25, 0.75)) * w / n, rnd(0.5, 2), rnd(340, 450) * tall, rnd(9, 17),
+      rnd(150, 300) * Math.min(1, tall + 0.2), rnd(0, 7)]);
+  }
+  fireworks(c, t) {
+    const night = clamp(t / 0.4) * clamp((5.2 - t) / 0.8);
+    c.fillStyle = alpha(NAVY_DARK, 0.62 * night); c.fillRect(0, 0, this.w, this.h);
+    this.shells.forEach((f, i) => {
+      const [color, other] = BURSTS[i % BURSTS.length];
+      if (t < f[3]) this.rocket(c, f[0], f[1], 1 + (t - f[3]) / FLIGHT);
+      else this.burst(c, f[0], f[1], f[2], (t - f[3]) / BURN, color, other);
+    });
+    this.streamers.forEach((s, i) => this.streamer(c, s, t - s[1], TAPE[i % TAPE.length]));
+    this.confetti.forEach((p, i) => {
+      const d = t - p[1], y = d * p[2] - 15;
+      if (d < 0 || y > this.h + 12) return;
+      c.save();
+      c.translate(p[0] + Math.sin(d * p[4] + p[5]) * p[3], y);
+      c.rotate(d * p[8] * 0.6 + p[5]);
+      c.scale(1, Math.cos(d * p[8] * 2 + p[5]));
+      c.fillStyle = C(TAPE[i % TAPE.length]);
+      c.fillRect(-p[6] / 2, -p[7] / 2, p[6], p[7]);
+      c.restore();
+    });
+  }
+  rocket(c, x, y, q) {
+    if (q < 0) return;
+    const from = this.h * 0.77, at = from + (y - from) * slowing(q);
+    c.strokeStyle = alpha(GOLD, 0.9); c.lineWidth = 2.5; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(x, at); c.lineTo(x, at + 26 * (1 - q) + 6); c.stroke();
+  }
+  // sixteen rays opening like a fan, long and short in turn, and two rings
+  burst(c, x, y, size, q, color, other) {
+    if (q >= 1) return;
+    const r = size * slowing(q), strong = 1 - q * q * Math.sqrt(q), wide = r * 0.075 * (1 - q * 0.6);
+    const long = new Path2D(), short = new Path2D();
+    for (let i = 0; i < 16; i++) {
+      const small = i % 2 === 1, a = i * Math.PI / 8, cos = Math.cos(a), sin = Math.sin(a);
+      const near = r * (0.25 + 0.45 * q), far = r * (small ? 0.78 : 1), end = far * 0.95, p = small ? short : long;
+      p.moveTo(x + cos * near, y + sin * near);
+      p.lineTo(x + cos * end + sin * wide, y + sin * end - cos * wide);
+      p.lineTo(x + cos * end - sin * wide, y + sin * end + cos * wide);
+      p.closePath();
+      circle(c, x + cos * (far + 3), y + sin * (far + 3), 3.4 * (1 - q * 0.4), alpha(small ? color : other, strong));
+    }
+    fillPath(c, long, alpha(color, strong));
+    fillPath(c, short, alpha(other, strong));
+    ring(c, x, y, r * 0.3, 2.4 * (1 - q * 0.5), alpha(other, strong));
+    ring(c, x, y, r * 0.45, 2.4 * (1 - q * 0.5), alpha(color, strong));
+    if (q < 0.25) circle(c, x, y, size * 0.17 * (1 - q * 4), PAPER);
+  }
+  // a curl of paper, darker where its back shows
+  streamer(c, s, d, color) {
+    const head = d * s[2] - 10;
+    if (d < 0 || head - s[4] > this.h) return;
+    const front = new Path2D(), back = new Path2D();
+    let px = 0, py = 0;
+    for (let k = 0; k <= s[4]; k += 5) {
+      const turn = k * 0.055 + s[5] + d * 2.4, x = s[0] + Math.sin(turn) * s[3] * (1 + k / s[4] * 0.8), y = head - k;
+      if (k > 0) { const p = Math.cos(turn) > 0 ? front : back; p.moveTo(px, py); p.lineTo(x, y); }
+      px = x; py = y;
+    }
+    c.lineWidth = 5.5; c.lineCap = 'round';
+    c.strokeStyle = C(mix(color, 0x000000, 0.28)); c.stroke(back);
+    c.strokeStyle = C(color); c.stroke(front);
+  }
+
+  // ---- losing: YOU LOST, the sea comes in, the boat goes down, and it drains away ----
   makeWater() {
     const w = this.w, h = this.h;
     this.bubbles = Array.from({ length: 46 }, () => [rnd(0, w), rnd(0, h), rnd(70, 180), rnd(1.5, 6.5), rnd(0, 7)]);  // x, where, speed, size, start
     this.trail = Array.from({ length: 34 }, () => [Math.random(), rnd(-88, 88), rnd(2, 8), rnd(0, 7), rnd(156, 312) * Math.min(1, this.tall)]);
-    // the ship under water: tinted with the sea
+    // the boat under water: tinted with the sea
     const m = document.createElement('canvas');
     m.width = this.boat.width; m.height = this.boat.height;
     const c = m.getContext('2d');
@@ -1245,15 +1463,15 @@ class Finale {
     text(c, 'YOU LOST', 0, 16, 0.5, STENCIL, 46, alpha(GOLD, strong));
     c.restore();
   }
-  // where the ship and the water's surface are
+  // where the boat and the water's surface are
   sinking(t) {
     const sea = this.sea, h = this.h;
     const tip = gentle(clamp((t - 0.15) / 1.1)), rising = gentle(clamp((t - 0.5) / 1.7)), top = sea.sea + 8 * sea.s, foot = h + 20;
     this.down = gentle(clamp((t - 0.9) / 3.3));
     this.drain = gentle(clamp((t - 4.6) / 1.3));
     this.surface = this.drain > 0 ? top + (foot - top) * this.drain : foot - (foot - top) * rising;
-    const stern = -1;  // the stern goes down first
-    this.tilt = stern * (-35.5 * tip + 19.5 * this.down) + Math.sin(t * 2.2) * 2.9 * (1 - tip * 0.6);
+    const stern = this.pirate ? -1 : 1;  // the stern goes down first
+    this.tilt = (this.pirate ? 0 : -2.2) + stern * (-35.5 * tip + 19.5 * this.down) + Math.sin(t * 2.2) * 2.9 * (1 - tip * 0.6);
     this.bx = this.homeX() + (this.w / 2 - this.homeX()) * this.down + Math.sin(t * 1.7) * 9 * this.down;
     this.by = this.homeY() + 10 * sea.s * tip + (h * 0.755 - this.homeY()) * this.down + this.drain * h * 0.35;
     this.size = 1 + (this.grown - 1) * this.down;
@@ -1599,7 +1817,7 @@ function gameOver() {
   }
   render();
   if (G.winner === HUMAN) { $('status').classList.remove('pop'); void $('status').offsetWidth; $('status').classList.add('pop'); }
-  // the cannons, or the sinking, unless the phone's animations are turned off
+  // the fireworks, the cannons or the sinking, unless the phone's animations are turned off
   if (!REDUCED.matches && !SELFTEST && (G.winner === HUMAN || G.winner === COMP)) {
     for (const bang of table.finish(G.winner === HUMAN ? 350 : 700, G.winner === HUMAN)) setTimeout(() => buzz('bang'), bang);
   }
@@ -1745,8 +1963,60 @@ function openMenu() {
     $('levels').appendChild(b);
   }
   sheet.hidden = false;
+  showThemes();
   requestAnimationFrame(() => sheet.classList.add('open'));
   $('backToGame').focus();
+}
+// The themes to choose from, each with a picture of itself (Sheet.java)
+const ROYALS = [23, 24, 25];  // J Q K of hearts
+function showThemes() {
+  const row = $('themes');
+  if (!row.children.length) {
+    for (const t of Object.keys(THEMES)) {
+      const b = document.createElement('button');
+      b.dataset.theme = t;
+      b.setAttribute('aria-label', THEMES[t].label + ' theme');
+      b.appendChild(document.createElement('canvas'));
+      b.onclick = () => { setTheme(t); showThemes(); };
+      row.appendChild(b);
+    }
+  }
+  for (const b of row.children) {
+    b.setAttribute('aria-pressed', b.dataset.theme === theme);
+    themePicture(b.firstChild, b.dataset.theme, b.dataset.theme === theme);
+  }
+}
+function themePicture(canvas, t, chosen) {
+  const dpr = Math.min(3, devicePixelRatio || 1), w = canvas.clientWidth || 180, mid = w / 2, u = t === 'PIRATE' ? 0.31 : 0.34;
+  canvas.width = Math.round(w * dpr); canvas.height = Math.round(150 * dpr);
+  const c = canvas.getContext('2d');
+  c.scale(dpr, dpr);
+  inTheme(t, () => {
+    c.save();
+    c.beginPath(); rrect(c, 2, 2, w - 4, 146, 12); c.clip();
+    box(c, 0, 0, w, 150, 0, SKY);
+    sun(c, mid, 62, 40);
+    water(c, 88, 150, w, SEA_LIGHT, 3, 26, 0);
+    drawBoat(c, t, mid - BOATS[t].middle * u, 85, u, ROYALS);
+    water(c, 85 + BOATS[t].draft * u, 150, w, SEA, 4, 34, 8);
+    box(c, 0, 118, w, 32, 0, THEMES[t].table);
+    c.restore();
+    outline(c, 2, 2, w - 4, 146, 12, chosen ? GOLD : SAND, chosen ? 4 : 1.5);
+    text(c, THEMES[t].label, mid, 140, 0.5, BOLD, 17, CREAM);
+    if (chosen) {
+      circle(c, w - 19, 19, 11, GOLD);
+      stroke(c, INK, 3, [w - 24, 19], [w - 20.5, 23], [w - 14, 15]);
+    }
+  });
+}
+// a new look, straight away (and remembered)
+function setTheme(t) {
+  theme = t;
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  document.body.style.background = THEMES[t].page;
+  pictures.clear();
+  table.scene = null; table.finale = null;
+  table.invalidate();
 }
 function closeMenu() {
   const sheet = $('sheet');
@@ -1762,13 +2032,18 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
 // ---- Off we go, once the fonts are in (the canvas can't wait for them by itself) ----
 { const lv = location.hash.match(/level=(\w+)/); if (SELFTEST && lv) chosenLevel = lv[1]; }
+{ const th = location.hash.match(/theme=(\w+)/); if (th && THEMES[th[1].toUpperCase()]) theme = th[1].toUpperCase(); }
+document.body.style.background = THEMES[theme].page;
 resize();
-const fonts = ["15px 'RR Stencil'", "600 15px 'RR Barlow'", "700 15px 'RR Barlow'", "15px 'RR Mania'"];
+const fonts = ["15px 'RR Stencil'", "600 15px 'RR Barlow'", "700 15px 'RR Barlow'", "15px 'RR Mania'", "15px 'RR Righteous'"];
 Promise.race([Promise.all(fonts.map(f => document.fonts.load(f))), new Promise(done => setTimeout(done, 2500))])
   .catch(() => {})
   .then(() => { firstPlayer = 1; newGame(); });
 // fonts that arrive late (a slow connection): draw everything again with them
-document.fonts.addEventListener('loadingdone', () => { if (layout) { pictures.clear(); table.scene = null; table.invalidate(); place(); } });
+document.fonts.addEventListener('loadingdone', () => {
+  if (layout) { pictures.clear(); table.scene = null; table.invalidate(); place(); }
+  if (!$('sheet').hidden) showThemes();
+});
 </script>
 </body>
 </html>

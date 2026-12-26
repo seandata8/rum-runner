@@ -7,7 +7,7 @@ cask with their own rum and roll it away. Your treasure is never truly yours, th
 safe.
 
 - **[Learn to play, step by step](https://seandata8.github.io/rum-runner/)**: an animated walkthrough of one short game
-- **[Play against the computer](https://seandata8.github.io/rum-runner/play.html)**: Beginner, Casual, Advanced or Expert, in the Android app's Pirate look (a pirate ship, treasure map cards, a cannon salute when you win)
+- **[Play against the computer](https://seandata8.github.io/rum-runner/play.html)**: Beginner, Casual, Advanced or Expert, in the Android app's two looks, chosen in the menu: Pirate (a pirate ship, treasure map cards, a cannon salute when you win) or Prohibition (a wooden motorboat, art deco cards, fireworks when you win)
 - **[Printable rules](rules-sheet/rum-runner-rules.pdf)**: everything on one page
 
 ## The rules
@@ -81,7 +81,7 @@ they draw more on their next turn).
 | | |
 |---|---|
 | `site/index.html` | The walkthrough. `node site/build.js` assembles the whole website in `_site/`. |
-| `game/play-template.html`, `game/fonts/` | The page to play against the computer, drawn on a canvas: a port of the Android app's Pirate theme. `node game/build-play.js` builds `game/play.html` from it, with the rules and the computer players inlined. Its fonts are open license (licenses beside them). |
+| `game/play-template.html`, `game/fonts/` | The page to play against the computer, drawn on a canvas: a port of the Android app's Pirate and Prohibition themes. `node game/build-play.js` builds `game/play.html` from it, with the rules and the computer players inlined. Its fonts are open license (licenses beside them). |
 | `game/play-classic-template.html` | The earlier, plain version of that page (with the "How the game swung" chart), built to `game/play-classic.html` by the same script and published as [play-classic.html](https://seandata8.github.io/rum-runner/play-classic.html). The Android app's rules check (`tools/check-rules.sh`) plays its games through this page. |
 | `game/rules.js` | The rules engine. |
 | `game/greedy.js`, `game/smart.js`, `game/learned.js`, `game/ai.js` | The computer players: Beginner (Casual, but half the time it discards a random card), Casual, Advanced and Expert (a small neural network trained on thousands of games of self-play, `game/results/learned-fun.json`). |
