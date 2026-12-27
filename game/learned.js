@@ -9,7 +9,7 @@
 const R = require('./rules.js');
 const { rankOf, suitOf, isJoker, key } = R;
 const { readiness } = require('./readiness.js');
-const { smart, extendsBy, optionScore, context, weightsFor } = require('./smart.js');
+const { smart, throwsBack, extendsBy, optionScore, context, weightsFor } = require('./smart.js');
 
 // ---- The position after a choice ----
 
@@ -167,24 +167,30 @@ function choiceFeatures(state, cfg, hand, options) {
 // random choice instead (for learning); record(x): called with the features of the position each choice leaves.
 function learned(cfg, model, { explore = 0, record = null, random = Math.random } = {}) {
   const base = smart(cfg);
+  // learning: exploring and recording (not when only looking ahead at what it would do)
+  const choose = (state, hand, taken, noPlay, learning) => {
+    const me = state.turn, options = R.finishes(state, cfg, hand, taken, noPlay);
+    if (!options.length) return { play: null, discard: null };
+    const out = options.find(o => {
+      const left = hand.length - (o.play ? o.play.cards.length : 0) - (o.discard === null ? 0 : 1);
+      return left === 0 && R.canGoOutWith(o.play, cfg, state.sides[me].length);
+    });
+    if (out) return out;
+    const xs = choiceFeatures(state, cfg, hand, options);
+    let best = 0;
+    if (learning && explore && random() < explore) best = Math.floor(random() * options.length);
+    else for (let i = 1, v0 = predict(model, xs[0]); i < options.length; i++) { const v = predict(model, xs[i]); if (v > v0) { v0 = v; best = i; } }
+    if (learning && record) record(xs[best]);
+    return options[best];
+  };
   return {
-    source: base.source,
-    keep: base.keep,
-    decide(state, cfg2, hand, taken, noPlay = false) {
-      const me = state.turn, options = R.finishes(state, cfg, hand, taken, noPlay);
-      if (!options.length) return { play: null, discard: null };
-      const out = options.find(o => {
-        const left = hand.length - (o.play ? o.play.cards.length : 0) - (o.discard === null ? 0 : 1);
-        return left === 0 && R.canGoOutWith(o.play, cfg, state.sides[me].length);
-      });
-      if (out) return out;
-      const xs = choiceFeatures(state, cfg, hand, options);
-      let best = 0;
-      if (explore && random() < explore) best = Math.floor(random() * options.length);
-      else for (let i = 1, v0 = predict(model, xs[0]); i < options.length; i++) { const v = predict(model, xs[i]); if (v > v0) { v0 = v; best = i; } }
-      if (record) record(xs[best]);
-      return options[best];
+    // Advanced's rule for taking the discard, but not a card it would throw straight back (by its own choice)
+    source(state, hand, need) {
+      return base.wantsDiscard(state, hand) && !throwsBack(state, cfg, hand, (s, h, t, np) => choose(s, h, t, np, false))
+        ? 'discard' : 'stock';
     },
+    keep: base.keep,
+    decide: (state, cfg2, hand, taken, noPlay = false) => choose(state, hand, taken, noPlay, true),
   };
 }
 

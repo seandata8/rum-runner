@@ -191,14 +191,37 @@ function optionScore(o, hand, ctx) {
   return score;
 }
 
+// Would taking the top discard just mean throwing it straight back? That is a pass: it changes nothing and looks odd,
+// so the computer draws from the stock instead. Only for the card that completes the draw (the discard comes next).
+// decideWith(state, hand, taken, noPlay) is the player's own choice of how to finish the turn.
+function throwsBack(state, cfg, hand, decideWith) {
+  const top = state.discard[state.discard.length - 1], me = state.turn;
+  if (top === undefined || hand.length !== R.target(state, me, cfg)) return false;
+  const s = { ...state, discard: state.discard.slice(0, -1) }, held = [...hand, top], taken = new Set([top]);
+  const choice = decideWith(s, held, taken, false);
+  if (choice.discard === top) return true;  // (also going out by discarding it: a card from the stock does that as well)
+  if (!choice.play) return false;
+  // a steal with one card leaves one card over the new target, discarded straight away
+  if (choice.play.kind !== 'steal') return false;
+  const sides = s.sides.map(side => side.filter(m => m !== choice.play.from));
+  sides[me] = [...sides[me], choice.play.meld];
+  const after = { ...s, sides }, rest = held.filter(c => !choice.play.cards.includes(c));
+  if (rest.length <= R.target(after, me, cfg)) return false;
+  return decideWith(after, rest, taken, true).discard === top;
+}
+
 // The player for one set of rules: { source, keep, decide }, called like greedy's
 function smart(cfg, overrides = {}) {
   const W = weightsFor(cfg, overrides);
+  // the top discard is worth taking: keeping it is worth at least takeAt
+  const wantsDiscard = (state, hand) => {
+    const top = state.discard[state.discard.length - 1];
+    return top !== undefined && keepValue(top, hand, context(state, state.turn, cfg, hand, W)) >= W.takeAt;
+  };
   return {
+    wantsDiscard,
     source(state, hand) {
-      const top = state.discard[state.discard.length - 1];
-      if (top === undefined) return 'stock';
-      return keepValue(top, hand, context(state, state.turn, cfg, hand, W)) >= W.takeAt ? 'discard' : 'stock';
+      return wantsDiscard(state, hand) && !throwsBack(state, cfg, hand, (s, h, t, np) => decide(s, cfg, h, t, np, W)) ? 'discard' : 'stock';
     },
     keep(state, hand, cards) {
       const ctx = context(state, state.turn, cfg, hand, W);
@@ -211,4 +234,4 @@ function smart(cfg, overrides = {}) {
 // The weights a player uses under these rules
 const weightsFor = (cfg, overrides = {}) => ({ ...WEIGHTS, ...(cfg.stealMin === 1 ? ONE_CARD : {}), ...overrides });
 
-module.exports = { smart, keepValue, danger, exposure, extendsBy, context, optionScore, weightsFor, WEIGHTS };
+module.exports = { smart, throwsBack, keepValue, danger, exposure, extendsBy, context, optionScore, weightsFor, WEIGHTS };
